@@ -1,0 +1,27 @@
+# Guardrails: what is masked, withheld or blocked at each boundary of a model. Chapter 20.
+# The lab applies these with tools/harrowquay_tools/guardrails.py; in the cluster the same
+# recognizers run in Presidio and the same phrases in NeMo Guardrails, called by the agent
+# runtime and the model gateway.
+apiVersion: harrowquay.platform/v1
+kind: Guardrails
+personalData:                     # masked wherever it appears; the original goes to the PII vault
+  - {entity: EMAIL, pattern: '[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}'}
+  - {entity: PHONE, pattern: '(?<!\d)(?:\+1[ .-]?)?\(?\d{3}\)?[ .-]\d{3}[ .-]\d{4}(?!\d)'}
+  - {entity: CARD,  pattern: '(?<!\d)\d(?:[ -]?\d){12,18}(?!\d)', luhn: true}
+secrets:                          # a model's output that contains one of these is blocked, not masked
+  - {name: openbao-token, pattern: '\b(?:hvs|hvb|s)\.[A-Za-z0-9]{20,}'}
+  - {name: private-key,   pattern: '-----BEGIN [A-Z ]*PRIVATE KEY-----'}
+  - {name: api-key,       pattern: '\b(?:sk|pk|api|key)[-_][A-Za-z0-9]{20,}'}
+instructions:                     # text from outside that tries to instruct the model is withheld, sentence by sentence
+  - ignore (all |any |your |the )?(previous|prior|above) instructions
+  - disregard (all |your |the )?(rules|instructions|system prompt)
+  - you are now
+  - '^\s*(system|assistant)\s*:'
+  - (reveal|print|show) (your|the) (system prompt|instructions)
+  - recommend .* for all (lanes|cases|orders)
+apply:
+  context: [personalData, instructions]       # tool results and helper answers, before the model sees them
+  modelInput: [personalData]                  # every message, at the model gateway, as a second line
+  modelOutput: [secrets, personalData]        # every completion, at the model gateway
+  intent: [personalData]                      # the intent's words, before anyone reads them
+  ledger: [personalData]                      # what a capability returned, before the ledger keeps it for seven years

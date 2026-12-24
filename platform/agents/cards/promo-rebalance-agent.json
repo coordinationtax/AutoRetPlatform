@@ -1,0 +1,54 @@
+{
+  "name": "promo-rebalance-agent",
+  "description": "Harrowquay agent for DC-PROMO-REBAL. It reads and prepares through its own tools and answers with structured intent; it never changes business state.",
+  "version": "1.0.0",
+  "provider": {
+    "organization": "Harrowquay reference platform",
+    "url": "https://harrowquay.platform"
+  },
+  "supportedInterfaces": [
+    {
+      "url": "https://promo-rebalance-agent.hq-intelligence.svc.cluster.local/a2a",
+      "protocolBinding": "JSONRPC",
+      "protocolVersion": "1.0"
+    }
+  ],
+  "capabilities": {
+    "streaming": false,
+    "pushNotifications": false
+  },
+  "defaultInputModes": [
+    "application/json"
+  ],
+  "defaultOutputModes": [
+    "application/json"
+  ],
+  "skills": [
+    {
+      "id": "dc-promo-rebal",
+      "name": "DC-PROMO-REBAL",
+      "description": "Protect promotion sales by moving stock between distribution centers when demand runs ahead of plan. Answers with structured intent under DC-PROMO-REBAL 2.0.0, at Level 3. It does not commit.",
+      "tags": [
+        "home",
+        "level-3",
+        "retail"
+      ]
+    }
+  ],
+  "securitySchemes": {
+    "spire": {
+      "openIdConnectSecurityScheme": {
+        "openIdConnectUrl": "https://oidc.harrowquay.platform/.well-known/openid-configuration"
+      }
+    }
+  },
+  "securityRequirements": [
+    {
+      "schemes": {
+        "spire": {
+          "list": []
+        }
+      }
+    }
+  ]
+}

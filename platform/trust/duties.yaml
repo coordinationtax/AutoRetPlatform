@@ -1,0 +1,9 @@
+# Separation of duties: roles one person may not hold together. Chapter 19.
+# `make trust-check` fails when anyone in platform/gateway/people.yaml holds a forbidden pair.
+apiVersion: harrowquay.platform/v1
+kind: Duties
+conflicts:
+  - roles: [platform-admin, merchandising-approver]
+    reason: whoever can change the platform's rules may not approve the decisions made under them
+  - roles: [platform-admin, transportation-approver]
+    reason: whoever can change the platform's rules may not approve the decisions made under them

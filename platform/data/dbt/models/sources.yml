@@ -1,0 +1,15 @@
+# Generated from platform/data/models.yaml and measures.yaml by `make meaning`. Do not edit by hand.
+version: 2
+sources:
+- name: retail_master
+  schema: retail_master
+  tables:
+  - name: products
+    description: The product master, owned by merchandising.
+  - name: locations
+    description: The location master, owned by network planning.
+- name: retail_raw
+  schema: retail_raw
+  tables:
+  - name: events
+    description: Every business event, as published (Chapter 7).

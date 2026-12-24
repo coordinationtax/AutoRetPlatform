@@ -1,0 +1,54 @@
+{
+  "name": "promise-truth-agent",
+  "description": "Harrowquay agent for DC-PROMISE-TRUTH. It reads and prepares through its own tools and answers with structured intent; it never changes business state.",
+  "version": "1.0.0",
+  "provider": {
+    "organization": "Harrowquay reference platform",
+    "url": "https://harrowquay.platform"
+  },
+  "supportedInterfaces": [
+    {
+      "url": "https://promise-truth-agent.hq-intelligence.svc.cluster.local/a2a",
+      "protocolBinding": "JSONRPC",
+      "protocolVersion": "1.0"
+    }
+  ],
+  "capabilities": {
+    "streaming": false,
+    "pushNotifications": false
+  },
+  "defaultInputModes": [
+    "application/json"
+  ],
+  "defaultOutputModes": [
+    "application/json"
+  ],
+  "skills": [
+    {
+      "id": "dc-promise-truth",
+      "name": "DC-PROMISE-TRUTH",
+      "description": "Tell customers the truth about delivery dates when supply changes after a decision has been made. Answers with structured intent under DC-PROMISE-TRUTH 1.0.0, at Level 4. It does not commit.",
+      "tags": [
+        "home",
+        "level-4",
+        "retail"
+      ]
+    }
+  ],
+  "securitySchemes": {
+    "spire": {
+      "openIdConnectSecurityScheme": {
+        "openIdConnectUrl": "https://oidc.harrowquay.platform/.well-known/openid-configuration"
+      }
+    }
+  },
+  "securityRequirements": [
+    {
+      "schemes": {
+        "spire": {
+          "list": []
+        }
+      }
+    }
+  ]
+}

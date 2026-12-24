@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.harrowquay.platform/events/retail.procurement.po.confirmed/v1.json",
+  "title": "retail.procurement.po.confirmed",
+  "description": "The supplier confirmed the full quantity ordered.",
+  "type": "object",
+  "required": [
+    "po",
+    "sku",
+    "ordered",
+    "confirmed",
+    "fillRate",
+    "due"
+  ],
+  "properties": {
+    "po": {
+      "type": "string"
+    },
+    "sku": {
+      "type": "string"
+    },
+    "ordered": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "confirmed": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "fillRate": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "due": {
+      "type": "string",
+      "format": "date"
+    }
+  }
+}

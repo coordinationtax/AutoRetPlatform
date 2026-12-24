@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.harrowquay.platform/events/retail.procurement.po.snapshot/v1.json",
+  "title": "retail.procurement.po.snapshot",
+  "description": "A purchase order as it stood when change capture started.",
+  "type": "object",
+  "required": [
+    "po",
+    "sku",
+    "destination",
+    "ordered",
+    "confirmed",
+    "status",
+    "due"
+  ],
+  "properties": {
+    "po": {
+      "type": "string"
+    },
+    "sku": {
+      "type": "string"
+    },
+    "destination": {
+      "type": "string"
+    },
+    "ordered": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "confirmed": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "status": {
+      "type": "string"
+    },
+    "due": {
+      "type": "string",
+      "format": "date"
+    }
+  }
+}

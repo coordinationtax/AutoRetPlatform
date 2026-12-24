@@ -1,0 +1,14 @@
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: decision-${{ values.name }}
+  title: ${{ values.decision | dump }}
+  annotations:
+    harrowquay.platform/requirement: AR-${{ values.name | upper }}-001
+    harrowquay.platform/contract: DC-${{ values.name | upper }}
+  tags: [delegated-decision, level-1]
+spec:
+  type: delegated-decision
+  lifecycle: experimental
+  owner: ${{ values.owner }}
+  system: harrowquay

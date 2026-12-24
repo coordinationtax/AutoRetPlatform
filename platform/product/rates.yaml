@@ -1,0 +1,12 @@
+# Internal rates the scorecard uses to put a price on a decision. Chapter 22.
+# These are illustrative numbers for the lab. Replace them with the rates your finance team sets:
+# the model rates should recover the GPUs' cost at your utilisation, the people rate is a loaded cost.
+apiVersion: harrowquay.platform/v1
+kind: Rates
+currency: USD
+models:                       # per million tokens, input and output, for the deployment that served the call
+  planner-a: {input: 0.60, output: 2.40}
+  planner-b: {input: 0.30, output: 1.20}
+  planner-c: {input: 0.60, output: 2.40}
+people:
+  approverHour: 85.00         # attention time: from first opening a task to answering it (Chapter 15)

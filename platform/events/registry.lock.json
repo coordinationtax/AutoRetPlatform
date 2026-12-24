@@ -1,0 +1,454 @@
+{
+  "events": {
+    "retail.oms.order.backordered": {
+      "version": 1,
+      "data": {
+        "required": [
+          "order",
+          "channel",
+          "sku",
+          "quantity",
+          "location"
+        ],
+        "properties": {
+          "order": {
+            "type": "string"
+          },
+          "channel": {
+            "type": "string"
+          },
+          "sku": {
+            "type": "string"
+          },
+          "quantity": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "location": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "retail.oms.order.reserved": {
+      "version": 1,
+      "data": {
+        "required": [
+          "order",
+          "channel",
+          "sku",
+          "quantity",
+          "location"
+        ],
+        "properties": {
+          "order": {
+            "type": "string"
+          },
+          "channel": {
+            "type": "string"
+          },
+          "sku": {
+            "type": "string"
+          },
+          "quantity": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "location": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "retail.oms.promise.published": {
+      "version": 1,
+      "data": {
+        "required": [
+          "sku",
+          "channel",
+          "extendDays"
+        ],
+        "properties": {
+          "sku": {
+            "type": "string"
+          },
+          "channel": {
+            "type": "string"
+          },
+          "extendDays": {
+            "type": "integer",
+            "minimum": 0
+          }
+        }
+      }
+    },
+    "retail.procurement.po.confirmed": {
+      "version": 1,
+      "data": {
+        "required": [
+          "po",
+          "sku",
+          "ordered",
+          "confirmed",
+          "fillRate",
+          "due"
+        ],
+        "properties": {
+          "po": {
+            "type": "string"
+          },
+          "sku": {
+            "type": "string"
+          },
+          "ordered": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "confirmed": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "fillRate": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "due": {
+            "type": "string",
+            "format": "date"
+          }
+        }
+      }
+    },
+    "retail.procurement.po.created": {
+      "version": 1,
+      "data": {
+        "required": [
+          "po",
+          "supplier",
+          "sku",
+          "quantity",
+          "valueUSD",
+          "destination",
+          "due"
+        ],
+        "properties": {
+          "po": {
+            "type": "string"
+          },
+          "supplier": {
+            "type": "string"
+          },
+          "sku": {
+            "type": "string"
+          },
+          "quantity": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "valueUSD": {
+            "type": "number",
+            "minimum": 0
+          },
+          "destination": {
+            "type": "string"
+          },
+          "due": {
+            "type": "string",
+            "format": "date"
+          }
+        }
+      }
+    },
+    "retail.procurement.po.short-confirmed": {
+      "version": 1,
+      "data": {
+        "required": [
+          "po",
+          "sku",
+          "ordered",
+          "confirmed",
+          "fillRate",
+          "due"
+        ],
+        "properties": {
+          "po": {
+            "type": "string"
+          },
+          "sku": {
+            "type": "string"
+          },
+          "ordered": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "confirmed": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "fillRate": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "due": {
+            "type": "string",
+            "format": "date"
+          }
+        }
+      }
+    },
+    "retail.procurement.po.snapshot": {
+      "version": 1,
+      "data": {
+        "required": [
+          "po",
+          "sku",
+          "destination",
+          "ordered",
+          "confirmed",
+          "status",
+          "due"
+        ],
+        "properties": {
+          "po": {
+            "type": "string"
+          },
+          "sku": {
+            "type": "string"
+          },
+          "destination": {
+            "type": "string"
+          },
+          "ordered": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "confirmed": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "status": {
+            "type": "string"
+          },
+          "due": {
+            "type": "string",
+            "format": "date"
+          }
+        }
+      }
+    },
+    "retail.tms.booking.cancelled": {
+      "version": 1,
+      "data": {
+        "required": [
+          "booking",
+          "reason"
+        ],
+        "properties": {
+          "booking": {
+            "type": "string"
+          },
+          "reason": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "retail.tms.booking.created": {
+      "version": 1,
+      "data": {
+        "required": [
+          "booking",
+          "origin",
+          "destination",
+          "service",
+          "units",
+          "costUSD",
+          "eta"
+        ],
+        "properties": {
+          "booking": {
+            "type": "string"
+          },
+          "origin": {
+            "type": "string"
+          },
+          "destination": {
+            "type": "string"
+          },
+          "service": {
+            "type": "string"
+          },
+          "units": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "costUSD": {
+            "type": "number",
+            "minimum": 0
+          },
+          "eta": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      }
+    },
+    "retail.wms.stock.held": {
+      "version": 1,
+      "data": {
+        "required": [
+          "sku",
+          "location",
+          "units",
+          "reason"
+        ],
+        "properties": {
+          "sku": {
+            "type": "string"
+          },
+          "location": {
+            "type": "string"
+          },
+          "units": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "reason": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "retail.wms.stock.released": {
+      "version": 1,
+      "data": {
+        "required": [
+          "sku",
+          "location",
+          "units",
+          "reason"
+        ],
+        "properties": {
+          "sku": {
+            "type": "string"
+          },
+          "location": {
+            "type": "string"
+          },
+          "units": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "reason": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "retail.wms.stock.snapshot": {
+      "version": 1,
+      "data": {
+        "required": [
+          "sku",
+          "location",
+          "onHand",
+          "reserved",
+          "held",
+          "inTransit"
+        ],
+        "properties": {
+          "sku": {
+            "type": "string"
+          },
+          "location": {
+            "type": "string"
+          },
+          "onHand": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "reserved": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "held": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "inTransit": {
+            "type": "integer",
+            "minimum": 0
+          }
+        }
+      }
+    },
+    "retail.wms.transfer.received": {
+      "version": 1,
+      "data": {
+        "required": [
+          "transfer",
+          "sku",
+          "location",
+          "units"
+        ],
+        "properties": {
+          "transfer": {
+            "type": "string"
+          },
+          "sku": {
+            "type": "string"
+          },
+          "location": {
+            "type": "string"
+          },
+          "units": {
+            "type": "integer",
+            "minimum": 1
+          }
+        }
+      }
+    },
+    "retail.wms.transfer.shipped": {
+      "version": 1,
+      "data": {
+        "required": [
+          "transfer",
+          "sku",
+          "from",
+          "to",
+          "units",
+          "booking"
+        ],
+        "properties": {
+          "transfer": {
+            "type": "string"
+          },
+          "sku": {
+            "type": "string"
+          },
+          "from": {
+            "type": "string"
+          },
+          "to": {
+            "type": "string"
+          },
+          "units": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "booking": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      }
+    }
+  }
+}

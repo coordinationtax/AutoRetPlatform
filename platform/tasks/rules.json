@@ -1,0 +1,7 @@
+{
+  "description": "How the task service treats people's answers. Chapter 15. Read by the Python lab (tools/harrowquay_tools/tasks.py) and the Go service (services/tasks).",
+  "dwell": {"baseSeconds": 20, "perActionSeconds": 10},
+  "reminders": [0.5, 0.8],
+  "claimEscalationWithinSeconds": 1800,
+  "flags": {"minimumDecisions": 10, "approvalRateAbove": 0.95, "medianDwellBelowSeconds": 45, "attestationFailuresAtLeast": 2}
+}

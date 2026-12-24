@@ -1,0 +1,20 @@
+apiVersion: harrowquay.platform/v1
+kind: Capability
+metadata: {name: expedite-purchase-order, version: 0.1.0, owner: procurement, system: procurement, status: planned}
+spec:
+  description: Ask a supplier to ship an open purchase order sooner, at a stated cost.
+  parameters:
+    type: object
+    required: [po, newDue]
+    properties: {po: {type: string}, newDue: {type: string}, expediteCostUSD: {type: number, minimum: 0}}
+  limitable: [expediteCostUSD]
+  classes:
+    recommend: {effects: Records the proposed expedite for a buyer; nothing is sent.}
+    prepare: {effects: Asks the supplier for a quote to expedite., events: [], expires: P1D, release: The quote lapses.}
+    commit:
+      effects: Accepts the supplier's expedite quote.
+      requires: prepare
+      idempotency: required
+      events: []
+      irreversible: An accepted expedite is a contract change with the supplier.
+      steps: [{do: accept the quote, compensate: none}]

@@ -1,0 +1,40 @@
+# Chapter 10: the capability map. Approved verbs and nouns, and the capabilities each of the
+# five decisions needs. A decision whose contract exists must list exactly its contract's tools.
+apiVersion: harrowquay.platform/v1
+kind: CapabilityMap
+metadata:
+  name: retail
+  version: 0.10.0
+
+verbs:
+  get: observe without changing anything
+  transfer: move stock between locations
+  publish: change what a channel tells customers
+  create: start a new business document
+  expedite: ask a counterparty to deliver sooner
+  request: ask a person or partner to act
+nouns:
+  inventory: stock at a location, as the warehouse holds it
+  on-hand-by-dc: on hand, reserved, held and available at each distribution center
+  available-to-promise: what a channel can promise now
+  delivery-promise: the delivery time a channel tells customers
+  purchase-order: an order to a supplier
+  purchase-order-status: where a purchase order stands with its supplier
+  supplier-terms: cost and lead time a supplier offers for a SKU
+  freight-options: the services on a lane, each with its cost and arrival
+  shelf-check: a store count of what is actually on the shelf
+  store-replenishment: stock sent from a distribution center to a store
+
+decisions:
+  - name: replenishment-release
+    contract: decisions/replenishment-release/contract.yaml
+    capabilities: [get-supplier-terms, create-purchase-order]
+  - name: promo-rebalance
+    contract: decisions/promo-rebalance/contract.yaml
+    capabilities: [get-available-to-promise, get-on-hand-by-dc, get-freight-options, transfer-inventory, publish-delivery-promise]
+  - name: supplier-disruption
+    capabilities: [get-purchase-order-status, get-supplier-terms, expedite-purchase-order, create-purchase-order]
+  - name: order-promise
+    capabilities: [get-available-to-promise, get-on-hand-by-dc, publish-delivery-promise]
+  - name: shelf-availability
+    capabilities: [get-on-hand-by-dc, request-shelf-check, create-store-replenishment]

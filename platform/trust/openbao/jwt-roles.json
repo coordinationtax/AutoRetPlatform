@@ -1,0 +1,132 @@
+{
+  "capability-gateway": {
+    "bound_audiences": [
+      "openbao"
+    ],
+    "bound_subject": "spiffe://harrowquay.platform/ns/hq-capability/sa/capability-gateway",
+    "role_type": "jwt",
+    "token_max_ttl": "1h",
+    "token_policies": [
+      "capability-gateway"
+    ],
+    "token_ttl": "15m",
+    "user_claim": "sub"
+  },
+  "case-service": {
+    "bound_audiences": [
+      "openbao"
+    ],
+    "bound_subject": "spiffe://harrowquay.platform/ns/hq-execution/sa/case-service",
+    "role_type": "jwt",
+    "token_max_ttl": "1h",
+    "token_policies": [
+      "case-service"
+    ],
+    "token_ttl": "15m",
+    "user_claim": "sub"
+  },
+  "debezium": {
+    "bound_audiences": [
+      "openbao"
+    ],
+    "bound_subject": "spiffe://harrowquay.platform/ns/hq-enterprise/sa/debezium",
+    "role_type": "jwt",
+    "token_max_ttl": "1h",
+    "token_policies": [
+      "debezium"
+    ],
+    "token_ttl": "15m",
+    "user_claim": "sub"
+  },
+  "freight-agent": {
+    "bound_audiences": [
+      "openbao"
+    ],
+    "bound_subject": "spiffe://harrowquay.platform/ns/hq-intelligence/sa/freight-agent",
+    "role_type": "jwt",
+    "token_max_ttl": "1h",
+    "token_policies": [
+      "freight-agent"
+    ],
+    "token_ttl": "15m",
+    "user_claim": "sub"
+  },
+  "ledger": {
+    "bound_audiences": [
+      "openbao"
+    ],
+    "bound_subject": "spiffe://harrowquay.platform/ns/hq-capability/sa/ledger",
+    "role_type": "jwt",
+    "token_max_ttl": "1h",
+    "token_policies": [
+      "ledger"
+    ],
+    "token_ttl": "15m",
+    "user_claim": "sub"
+  },
+  "litellm": {
+    "bound_audiences": [
+      "openbao"
+    ],
+    "bound_subject": "spiffe://harrowquay.platform/ns/hq-models/sa/litellm",
+    "role_type": "jwt",
+    "token_max_ttl": "1h",
+    "token_policies": [
+      "litellm"
+    ],
+    "token_ttl": "15m",
+    "user_claim": "sub"
+  },
+  "promise-truth-agent": {
+    "bound_audiences": [
+      "openbao"
+    ],
+    "bound_subject": "spiffe://harrowquay.platform/ns/hq-intelligence/sa/promise-truth-agent",
+    "role_type": "jwt",
+    "token_max_ttl": "1h",
+    "token_policies": [
+      "promise-truth-agent"
+    ],
+    "token_ttl": "15m",
+    "user_claim": "sub"
+  },
+  "promo-rebalance-agent": {
+    "bound_audiences": [
+      "openbao"
+    ],
+    "bound_subject": "spiffe://harrowquay.platform/ns/hq-intelligence/sa/promo-rebalance-agent",
+    "role_type": "jwt",
+    "token_max_ttl": "1h",
+    "token_policies": [
+      "promo-rebalance-agent"
+    ],
+    "token_ttl": "15m",
+    "user_claim": "sub"
+  },
+  "replenishment-agent": {
+    "bound_audiences": [
+      "openbao"
+    ],
+    "bound_subject": "spiffe://harrowquay.platform/ns/hq-intelligence/sa/replenishment-agent",
+    "role_type": "jwt",
+    "token_max_ttl": "1h",
+    "token_policies": [
+      "replenishment-agent"
+    ],
+    "token_ttl": "15m",
+    "user_claim": "sub"
+  },
+  "task-service": {
+    "bound_audiences": [
+      "openbao"
+    ],
+    "bound_subject": "spiffe://harrowquay.platform/ns/hq-execution/sa/task-service",
+    "role_type": "jwt",
+    "token_max_ttl": "1h",
+    "token_policies": [
+      "task-service"
+    ],
+    "token_ttl": "15m",
+    "user_claim": "sub"
+  }
+}

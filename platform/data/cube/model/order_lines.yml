@@ -1,0 +1,67 @@
+# Generated from platform/data/models.yaml and measures.yaml by `make meaning`. Do not edit by hand.
+cubes:
+- name: order_lines
+  sql_table: retail_marts.fct_order_lines
+  description: Customer demand and sales, one row per order line.
+  meta:
+    owner: ecommerce
+  dimensions:
+  - name: order_id
+    sql: order_id
+    type: string
+    primary_key: true
+  - name: sku
+    sql: sku
+    type: string
+  - name: location
+    sql: location
+    type: string
+  - name: channel
+    sql: channel
+    type: string
+  - name: category
+    sql: category
+    type: string
+  - name: status
+    sql: status
+    type: string
+  - name: event_time
+    sql: event_time
+    type: time
+  measures:
+  - name: units_demanded
+    description: Every unit customers ordered, whether or not it could be reserved. Demand, not sales.
+    meta:
+      owner: merchandising
+    sql: '{CUBE}.quantity'
+    type: sum
+  - name: units_sold
+    description: Units reserved against stock. Sales, which is demand capped by what was available.
+    meta:
+      owner: merchandising
+    sql: '{CUBE}.quantity'
+    type: sum
+    filters:
+    - sql: '{CUBE}.status = ''reserved'''
+  - name: units_backordered
+    description: Units ordered when nothing was available. Demand the stock could not meet.
+    meta:
+      owner: merchandising
+    sql: '{CUBE}.quantity'
+    type: sum
+    filters:
+    - sql: '{CUBE}.status = ''backordered'''
+  - name: fill_rate
+    description: Share of demanded units that were reserved.
+    meta:
+      owner: ecommerce
+    sql: 1.0 * {units_sold} / NULLIF({units_demanded}, 0)
+    type: number
+  - name: gross_margin_usd
+    description: Unit price minus unit cost, on units sold, at master-data price and cost.
+    meta:
+      owner: finance
+    sql: '{CUBE}.quantity * {CUBE}.unit_margin'
+    type: sum
+    filters:
+    - sql: '{CUBE}.status = ''reserved'''

@@ -1,0 +1,45 @@
+{
+  "people": {
+    "ana.torres": [],
+    "elena.ruiz": [
+      "merchandising-approver"
+    ],
+    "grace.lin": [
+      "suspend-decisions"
+    ],
+    "marcus.hale": [
+      "transportation-approver",
+      "merchandising-approver"
+    ],
+    "priya.nair": [
+      "suspend-decisions",
+      "platform-admin"
+    ],
+    "sam.okafor": [],
+    "tom.becker": [
+      "transportation-approver"
+    ]
+  },
+  "queues": {
+    "buyers-outdoor": {
+      "lead": "ana.torres",
+      "members": [
+        "ana.torres"
+      ]
+    },
+    "merchandising-planners": {
+      "lead": "elena.ruiz",
+      "members": [
+        "elena.ruiz",
+        "marcus.hale"
+      ]
+    },
+    "platform-oncall": {
+      "lead": "priya.nair",
+      "members": [
+        "priya.nair",
+        "sam.okafor"
+      ]
+    }
+  }
+}

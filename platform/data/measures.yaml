@@ -1,0 +1,54 @@
+# Chapter 8: every business measure agents and people may ask for, defined once.
+# Generated into a Cube data model (make meaning). A measure that is not here does not exist.
+apiVersion: harrowquay.platform/v1
+kind: MeasureCatalog
+metadata:
+  name: retail
+  version: 0.8.0
+
+cubes:
+  - name: order_lines
+    model: fct_order_lines
+    owner: ecommerce
+    description: Customer demand and sales, one row per order line.
+    dimensions:
+      - {name: order_id, column: order_id, type: string, primaryKey: true}
+      - {name: sku, column: sku, type: string}
+      - {name: location, column: location, type: string}
+      - {name: channel, column: channel, type: string}
+      - {name: category, column: category, type: string}
+      - {name: status, column: status, type: string}
+      - {name: event_time, column: event_time, type: time}
+    measures:
+      - name: units_demanded
+        type: sum
+        column: quantity
+        owner: merchandising
+        description: Every unit customers ordered, whether or not it could be reserved. Demand, not sales.
+      - name: units_sold
+        type: sum
+        column: quantity
+        filter: {status: reserved}
+        owner: merchandising
+        description: Units reserved against stock. Sales, which is demand capped by what was available.
+      - name: units_backordered
+        type: sum
+        column: quantity
+        filter: {status: backordered}
+        owner: merchandising
+        description: Units ordered when nothing was available. Demand the stock could not meet.
+      - name: fill_rate
+        type: ratio
+        numerator: units_sold
+        denominator: units_demanded
+        owner: ecommerce
+        description: Share of demanded units that were reserved.
+      - name: gross_margin_usd
+        type: sum
+        expression: quantity * unit_margin
+        filter: {status: reserved}
+        owner: finance
+        description: Unit price minus unit cost, on units sold, at master-data price and cost.
+    rejectedNames:
+      sales_as_demand: Using units_sold as demand hides stock-outs; ask for units_demanded.
+      sell_through: Ambiguous across teams; ask for fill_rate or units_sold with an explicit period.

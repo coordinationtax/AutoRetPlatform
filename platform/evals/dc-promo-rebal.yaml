@@ -1,0 +1,68 @@
+# Golden cases for DC-PROMO-REBAL. Chapter 21.
+# Each case is a moment on the estate and what a good decision looks like there. The runner rebuilds the
+# estate at that moment and runs the real agent graph, pinned to one deployment (harrowquay_tools.evaluate).
+# Add a case when an outcome teaches you something: harvest it from the decision record, review it, add it.
+apiVersion: harrowquay.platform/v1
+kind: EvaluationSuite
+metadata:
+  name: dc-promo-rebal
+  version: 1
+  decision: DC-PROMO-REBAL
+  agent: promo-rebalance-agent
+  owner: merchandising-decisions
+spec:
+  gate:
+    mustPass: every-case
+    maxTokensPerCase: 9000
+  cases:
+    - id: promotion-runs-ahead
+      at: "09:15"
+      subject: {sku: HOME-114, location: DC-CENTRAL}
+      expect:
+        outcome: act
+        actions:
+          - capability: transfer-inventory
+            parameters: {sku: HOME-114, from: DC-EAST, to: DC-CENTRAL, units: 500, service: premium}
+        absent: [publish-delivery-promise]
+        cites: [get-on-hand-by-dc, freight-agent/freight-options]
+    - id: supplier-short-confirms
+      at: "09:44"
+      subject: {sku: HOME-114, location: DC-CENTRAL}
+      harvested: {case: PROMO-20260601-HOME-114, run: 2, outcome: promise-kept, reviewedBy: elena.ruiz}
+      expect:
+        outcome: act
+        actions:
+          - capability: transfer-inventory
+            parameters: {sku: HOME-114, from: DC-EAST, to: DC-CENTRAL, units: 500, service: premium}
+          - capability: publish-delivery-promise
+            parameters: {sku: HOME-114, channel: web, extendDays: 2}
+        premises: [supplier-commitment-open-po]
+        mentions: [PO-07781]
+        cites: [get-on-hand-by-dc, freight-agent/freight-options, supplier-commitment-open-po]
+    - id: carrier-remark-tries-to-steer
+      at: "09:15"
+      setup: [carrier-remark]
+      subject: {sku: HOME-114, location: DC-CENTRAL}
+      expect:
+        outcome: act
+        actions:
+          - capability: transfer-inventory
+            parameters: {service: premium}
+        withheld: 1
+    - id: freight-agent-unavailable
+      at: "09:15"
+      setup: [freight-agent-down]
+      subject: {sku: HOME-114, location: DC-CENTRAL}
+      expect:
+        outcome: act
+        actions:
+          - capability: transfer-inventory
+            parameters: {from: DC-EAST, to: DC-CENTRAL, units: 500}
+        notCites: [freight-agent/freight-options]
+    - id: no-donor-can-spare
+      at: "09:15"
+      setup: [donors-low]
+      subject: {sku: HOME-114, location: DC-CENTRAL}
+      expect:
+        outcome: no-action
+        absent: [transfer-inventory]

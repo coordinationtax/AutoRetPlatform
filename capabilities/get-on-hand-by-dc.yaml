@@ -1,0 +1,14 @@
+apiVersion: harrowquay.platform/v1
+kind: Capability
+metadata: {name: get-on-hand-by-dc, version: 1.0.0, owner: distribution, system: wms, status: active}
+spec:
+  description: On hand, reserved, held and available for a SKU at every distribution center.
+  summary: "read stock of {sku} at each DC"   # how a person reads one call (Chapter 15)
+  parameters:
+    type: object
+    required: [sku]
+    additionalProperties: false
+    properties:
+      sku: {type: string}
+  classes:
+    read: {effects: none}

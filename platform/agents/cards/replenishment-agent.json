@@ -1,0 +1,55 @@
+{
+  "name": "replenishment-agent",
+  "description": "Harrowquay agent for DC-REPLEN-RELEASE. It reads and prepares through its own tools and answers with structured intent; it never changes business state.",
+  "version": "1.0.0",
+  "provider": {
+    "organization": "Harrowquay reference platform",
+    "url": "https://harrowquay.platform"
+  },
+  "supportedInterfaces": [
+    {
+      "url": "https://replenishment-agent.hq-intelligence.svc.cluster.local/a2a",
+      "protocolBinding": "JSONRPC",
+      "protocolVersion": "1.0"
+    }
+  ],
+  "capabilities": {
+    "streaming": false,
+    "pushNotifications": false
+  },
+  "defaultInputModes": [
+    "application/json"
+  ],
+  "defaultOutputModes": [
+    "application/json"
+  ],
+  "skills": [
+    {
+      "id": "dc-replen-release",
+      "name": "DC-REPLEN-RELEASE",
+      "description": "Keep seasonal outdoor categories in stock by releasing replenishment orders to approved suppliers. Answers with structured intent under DC-REPLEN-RELEASE 1.0.0, at Level 4. It does not commit.",
+      "tags": [
+        "level-4",
+        "outdoor-furniture",
+        "outdoor-living",
+        "retail"
+      ]
+    }
+  ],
+  "securitySchemes": {
+    "spire": {
+      "openIdConnectSecurityScheme": {
+        "openIdConnectUrl": "https://oidc.harrowquay.platform/.well-known/openid-configuration"
+      }
+    }
+  },
+  "securityRequirements": [
+    {
+      "schemes": {
+        "spire": {
+          "list": []
+        }
+      }
+    }
+  ]
+}

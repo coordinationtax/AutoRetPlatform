@@ -1,0 +1,16 @@
+apiVersion: harrowquay.platform/v1
+kind: Capability
+metadata: {name: get-freight-options, version: 1.0.0, owner: transportation, system: tms, status: active}
+spec:
+  description: The freight services on a lane, with what each would cost for a number of units and when it would arrive.
+  summary: "read the freight options for {units} units from {origin} to {destination}"   # Chapter 18
+  parameters:
+    type: object
+    required: [origin, destination, units]
+    additionalProperties: false
+    properties:
+      origin: {type: string}
+      destination: {type: string}
+      units: {type: integer, minimum: 1}
+  classes:
+    read: {effects: none}

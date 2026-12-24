@@ -1,0 +1,1307 @@
+# Generated from platform/blueprint.yaml by `make network`. Do not edit by hand.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: default-deny
+  namespace: hq-capability
+spec:
+  podSelector: {}
+  policyTypes:
+  - Ingress
+  - Egress
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: allow-dns
+  namespace: hq-capability
+spec:
+  podSelector: {}
+  policyTypes:
+  - Egress
+  egress:
+  - to:
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: kube-system
+      podSelector:
+        matchLabels:
+          k8s-app: kube-dns
+    ports:
+    - protocol: UDP
+      port: 53
+    - protocol: TCP
+      port: 53
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: allow-kubelet-probes
+  namespace: hq-capability
+spec:
+  podSelector: {}
+  policyTypes:
+  - Ingress
+  ingress:
+  - from:
+    - ipBlock:
+        cidr: 169.254.7.127/32
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: default-deny
+  namespace: hq-enterprise
+spec:
+  podSelector: {}
+  policyTypes:
+  - Ingress
+  - Egress
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: allow-dns
+  namespace: hq-enterprise
+spec:
+  podSelector: {}
+  policyTypes:
+  - Egress
+  egress:
+  - to:
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: kube-system
+      podSelector:
+        matchLabels:
+          k8s-app: kube-dns
+    ports:
+    - protocol: UDP
+      port: 53
+    - protocol: TCP
+      port: 53
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: allow-kubelet-probes
+  namespace: hq-enterprise
+spec:
+  podSelector: {}
+  policyTypes:
+  - Ingress
+  ingress:
+  - from:
+    - ipBlock:
+        cidr: 169.254.7.127/32
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: default-deny
+  namespace: hq-estate
+spec:
+  podSelector: {}
+  policyTypes:
+  - Ingress
+  - Egress
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: allow-dns
+  namespace: hq-estate
+spec:
+  podSelector: {}
+  policyTypes:
+  - Egress
+  egress:
+  - to:
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: kube-system
+      podSelector:
+        matchLabels:
+          k8s-app: kube-dns
+    ports:
+    - protocol: UDP
+      port: 53
+    - protocol: TCP
+      port: 53
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: allow-kubelet-probes
+  namespace: hq-estate
+spec:
+  podSelector: {}
+  policyTypes:
+  - Ingress
+  ingress:
+  - from:
+    - ipBlock:
+        cidr: 169.254.7.127/32
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: default-deny
+  namespace: hq-execution
+spec:
+  podSelector: {}
+  policyTypes:
+  - Ingress
+  - Egress
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: allow-dns
+  namespace: hq-execution
+spec:
+  podSelector: {}
+  policyTypes:
+  - Egress
+  egress:
+  - to:
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: kube-system
+      podSelector:
+        matchLabels:
+          k8s-app: kube-dns
+    ports:
+    - protocol: UDP
+      port: 53
+    - protocol: TCP
+      port: 53
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: allow-kubelet-probes
+  namespace: hq-execution
+spec:
+  podSelector: {}
+  policyTypes:
+  - Ingress
+  ingress:
+  - from:
+    - ipBlock:
+        cidr: 169.254.7.127/32
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: default-deny
+  namespace: hq-foundation
+spec:
+  podSelector: {}
+  policyTypes:
+  - Ingress
+  - Egress
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: allow-dns
+  namespace: hq-foundation
+spec:
+  podSelector: {}
+  policyTypes:
+  - Egress
+  egress:
+  - to:
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: kube-system
+      podSelector:
+        matchLabels:
+          k8s-app: kube-dns
+    ports:
+    - protocol: UDP
+      port: 53
+    - protocol: TCP
+      port: 53
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: allow-kubelet-probes
+  namespace: hq-foundation
+spec:
+  podSelector: {}
+  policyTypes:
+  - Ingress
+  ingress:
+  - from:
+    - ipBlock:
+        cidr: 169.254.7.127/32
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: default-deny
+  namespace: hq-intelligence
+spec:
+  podSelector: {}
+  policyTypes:
+  - Ingress
+  - Egress
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: allow-dns
+  namespace: hq-intelligence
+spec:
+  podSelector: {}
+  policyTypes:
+  - Egress
+  egress:
+  - to:
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: kube-system
+      podSelector:
+        matchLabels:
+          k8s-app: kube-dns
+    ports:
+    - protocol: UDP
+      port: 53
+    - protocol: TCP
+      port: 53
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: allow-kubelet-probes
+  namespace: hq-intelligence
+spec:
+  podSelector: {}
+  policyTypes:
+  - Ingress
+  ingress:
+  - from:
+    - ipBlock:
+        cidr: 169.254.7.127/32
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: default-deny
+  namespace: hq-trust
+spec:
+  podSelector: {}
+  policyTypes:
+  - Ingress
+  - Egress
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: allow-dns
+  namespace: hq-trust
+spec:
+  podSelector: {}
+  policyTypes:
+  - Egress
+  egress:
+  - to:
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: kube-system
+      podSelector:
+        matchLabels:
+          k8s-app: kube-dns
+    ports:
+    - protocol: UDP
+      port: 53
+    - protocol: TCP
+      port: 53
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: allow-kubelet-probes
+  namespace: hq-trust
+spec:
+  podSelector: {}
+  policyTypes:
+  - Ingress
+  ingress:
+  - from:
+    - ipBlock:
+        cidr: 169.254.7.127/32
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: component-agent-memory
+  namespace: hq-intelligence
+  labels:
+    harrowquay.platform/component: agent-memory
+spec:
+  podSelector:
+    matchLabels:
+      harrowquay.platform/component: agent-memory
+  policyTypes:
+  - Ingress
+  ingress:
+  - from:
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: hq-intelligence
+      podSelector:
+        matchLabels:
+          harrowquay.platform/component: agent-runtime
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: component-agent-protocol
+  namespace: hq-capability
+  labels:
+    harrowquay.platform/component: agent-protocol
+spec:
+  podSelector:
+    matchLabels:
+      harrowquay.platform/component: agent-protocol
+  policyTypes:
+  - Egress
+  - Ingress
+  egress:
+  - to:
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: hq-trust
+      podSelector:
+        matchLabels:
+          harrowquay.platform/component: workload-identity
+  ingress:
+  - from:
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: hq-intelligence
+      podSelector:
+        matchLabels:
+          harrowquay.platform/component: agent-runtime
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: component-agent-runtime
+  namespace: hq-intelligence
+  labels:
+    harrowquay.platform/component: agent-runtime
+spec:
+  podSelector:
+    matchLabels:
+      harrowquay.platform/component: agent-runtime
+  policyTypes:
+  - Egress
+  - Ingress
+  egress:
+  - to:
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: hq-intelligence
+      podSelector:
+        matchLabels:
+          harrowquay.platform/component: model-gateway
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: hq-intelligence
+      podSelector:
+        matchLabels:
+          harrowquay.platform/component: context-service
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: hq-capability
+      podSelector:
+        matchLabels:
+          harrowquay.platform/component: tool-server
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: hq-intelligence
+      podSelector:
+        matchLabels:
+          harrowquay.platform/component: agent-memory
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: hq-trust
+      podSelector:
+        matchLabels:
+          harrowquay.platform/component: guardrails
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: hq-capability
+      podSelector:
+        matchLabels:
+          harrowquay.platform/component: agent-protocol
+  ingress:
+  - from:
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: hq-execution
+      podSelector:
+        matchLabels:
+          harrowquay.platform/component: durable-workflows
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: component-capability-gateway
+  namespace: hq-capability
+  labels:
+    harrowquay.platform/component: capability-gateway
+spec:
+  podSelector:
+    matchLabels:
+      harrowquay.platform/component: capability-gateway
+  policyTypes:
+  - Egress
+  - Ingress
+  egress:
+  - to:
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: hq-estate
+      podSelector:
+        matchLabels:
+          harrowquay.platform/component: systems-of-record
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: hq-trust
+      podSelector:
+        matchLabels:
+          harrowquay.platform/component: policy-engine
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: hq-trust
+      podSelector:
+        matchLabels:
+          harrowquay.platform/component: decision-ledger
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: hq-trust
+      podSelector:
+        matchLabels:
+          harrowquay.platform/component: workload-identity
+  ingress:
+  - from:
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: hq-capability
+      podSelector:
+        matchLabels:
+          harrowquay.platform/component: tool-server
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: hq-execution
+      podSelector:
+        matchLabels:
+          harrowquay.platform/component: durable-workflows
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: hq-intelligence
+      podSelector:
+        matchLabels:
+          harrowquay.platform/component: context-service
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: component-case-service
+  namespace: hq-execution
+  labels:
+    harrowquay.platform/component: case-service
+spec:
+  podSelector:
+    matchLabels:
+      harrowquay.platform/component: case-service
+  policyTypes:
+  - Egress
+  - Ingress
+  egress:
+  - to:
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: hq-trust
+      podSelector:
+        matchLabels:
+          harrowquay.platform/component: decision-ledger
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: hq-capability
+      podSelector:
+        matchLabels:
+          harrowquay.platform/component: event-backbone
+  ingress:
+  - from:
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: hq-execution
+      podSelector:
+        matchLabels:
+          harrowquay.platform/component: durable-workflows
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: hq-execution
+      podSelector:
+        matchLabels:
+          harrowquay.platform/component: human-tasks
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: component-change-capture
+  namespace: hq-enterprise
+  labels:
+    harrowquay.platform/component: change-capture
+spec:
+  podSelector:
+    matchLabels:
+      harrowquay.platform/component: change-capture
+  policyTypes:
+  - Egress
+  egress:
+  - to:
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: hq-estate
+      podSelector:
+        matchLabels:
+          harrowquay.platform/component: systems-of-record
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: hq-capability
+      podSelector:
+        matchLabels:
+          harrowquay.platform/component: event-backbone
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: component-context-service
+  namespace: hq-intelligence
+  labels:
+    harrowquay.platform/component: context-service
+spec:
+  podSelector:
+    matchLabels:
+      harrowquay.platform/component: context-service
+  policyTypes:
+  - Egress
+  - Ingress
+  egress:
+  - to:
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: hq-enterprise
+      podSelector:
+        matchLabels:
+          harrowquay.platform/component: semantic-layer
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: hq-enterprise
+      podSelector:
+        matchLabels:
+          harrowquay.platform/component: lakehouse
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: hq-enterprise
+      podSelector:
+        matchLabels:
+          harrowquay.platform/component: metadata
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: hq-capability
+      podSelector:
+        matchLabels:
+          harrowquay.platform/component: capability-gateway
+  ingress:
+  - from:
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: hq-intelligence
+      podSelector:
+        matchLabels:
+          harrowquay.platform/component: agent-runtime
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: component-data-quality
+  namespace: hq-enterprise
+  labels:
+    harrowquay.platform/component: data-quality
+spec:
+  podSelector:
+    matchLabels:
+      harrowquay.platform/component: data-quality
+  policyTypes:
+  - Egress
+  egress:
+  - to:
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: hq-enterprise
+      podSelector:
+        matchLabels:
+          harrowquay.platform/component: lakehouse
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: component-decision-ledger
+  namespace: hq-trust
+  labels:
+    harrowquay.platform/component: decision-ledger
+spec:
+  podSelector:
+    matchLabels:
+      harrowquay.platform/component: decision-ledger
+  policyTypes:
+  - Ingress
+  ingress:
+  - from:
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: hq-capability
+      podSelector:
+        matchLabels:
+          harrowquay.platform/component: capability-gateway
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: hq-execution
+      podSelector:
+        matchLabels:
+          harrowquay.platform/component: case-service
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: hq-trust
+      podSelector:
+        matchLabels:
+          harrowquay.platform/component: evaluation
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: component-developer-portal
+  namespace: hq-foundation
+  labels:
+    harrowquay.platform/component: developer-portal
+spec:
+  podSelector:
+    matchLabels:
+      harrowquay.platform/component: developer-portal
+  policyTypes:
+  - Egress
+  - Ingress
+  egress:
+  - to:
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: hq-trust
+      podSelector:
+        matchLabels:
+          harrowquay.platform/component: human-identity
+  ingress:
+  - from:
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: hq-intelligence
+      podSelector:
+        matchLabels:
+          harrowquay.platform/component: registry
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: component-durable-workflows
+  namespace: hq-execution
+  labels:
+    harrowquay.platform/component: durable-workflows
+spec:
+  podSelector:
+    matchLabels:
+      harrowquay.platform/component: durable-workflows
+  policyTypes:
+  - Egress
+  egress:
+  - to:
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: hq-execution
+      podSelector:
+        matchLabels:
+          harrowquay.platform/component: case-service
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: hq-execution
+      podSelector:
+        matchLabels:
+          harrowquay.platform/component: human-tasks
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: hq-intelligence
+      podSelector:
+        matchLabels:
+          harrowquay.platform/component: agent-runtime
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: hq-capability
+      podSelector:
+        matchLabels:
+          harrowquay.platform/component: capability-gateway
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: hq-trust
+      podSelector:
+        matchLabels:
+          harrowquay.platform/component: workload-identity
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: component-evaluation
+  namespace: hq-trust
+  labels:
+    harrowquay.platform/component: evaluation
+spec:
+  podSelector:
+    matchLabels:
+      harrowquay.platform/component: evaluation
+  policyTypes:
+  - Egress
+  egress:
+  - to:
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: hq-trust
+      podSelector:
+        matchLabels:
+          harrowquay.platform/component: decision-ledger
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: component-event-backbone
+  namespace: hq-capability
+  labels:
+    harrowquay.platform/component: event-backbone
+spec:
+  podSelector:
+    matchLabels:
+      harrowquay.platform/component: event-backbone
+  policyTypes:
+  - Egress
+  - Ingress
+  egress:
+  - to:
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: hq-capability
+      podSelector:
+        matchLabels:
+          harrowquay.platform/component: schema-registry
+  ingress:
+  - from:
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: hq-enterprise
+      podSelector:
+        matchLabels:
+          harrowquay.platform/component: change-capture
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: hq-enterprise
+      podSelector:
+        matchLabels:
+          harrowquay.platform/component: streaming
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: hq-enterprise
+      podSelector:
+        matchLabels:
+          harrowquay.platform/component: lakehouse
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: hq-execution
+      podSelector:
+        matchLabels:
+          harrowquay.platform/component: case-service
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: component-guardrails
+  namespace: hq-trust
+  labels:
+    harrowquay.platform/component: guardrails
+spec:
+  podSelector:
+    matchLabels:
+      harrowquay.platform/component: guardrails
+  policyTypes:
+  - Ingress
+  ingress:
+  - from:
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: hq-intelligence
+      podSelector:
+        matchLabels:
+          harrowquay.platform/component: agent-runtime
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: component-human-identity
+  namespace: hq-trust
+  labels:
+    harrowquay.platform/component: human-identity
+spec:
+  podSelector:
+    matchLabels:
+      harrowquay.platform/component: human-identity
+  policyTypes:
+  - Ingress
+  ingress:
+  - from:
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: hq-foundation
+      podSelector:
+        matchLabels:
+          harrowquay.platform/component: developer-portal
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: hq-execution
+      podSelector:
+        matchLabels:
+          harrowquay.platform/component: human-tasks
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: component-human-tasks
+  namespace: hq-execution
+  labels:
+    harrowquay.platform/component: human-tasks
+spec:
+  podSelector:
+    matchLabels:
+      harrowquay.platform/component: human-tasks
+  policyTypes:
+  - Egress
+  - Ingress
+  egress:
+  - to:
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: hq-execution
+      podSelector:
+        matchLabels:
+          harrowquay.platform/component: case-service
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: hq-trust
+      podSelector:
+        matchLabels:
+          harrowquay.platform/component: human-identity
+  ingress:
+  - from:
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: hq-execution
+      podSelector:
+        matchLabels:
+          harrowquay.platform/component: durable-workflows
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: component-lakehouse
+  namespace: hq-enterprise
+  labels:
+    harrowquay.platform/component: lakehouse
+spec:
+  podSelector:
+    matchLabels:
+      harrowquay.platform/component: lakehouse
+  policyTypes:
+  - Egress
+  - Ingress
+  egress:
+  - to:
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: hq-capability
+      podSelector:
+        matchLabels:
+          harrowquay.platform/component: event-backbone
+  ingress:
+  - from:
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: hq-enterprise
+      podSelector:
+        matchLabels:
+          harrowquay.platform/component: streaming
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: hq-enterprise
+      podSelector:
+        matchLabels:
+          harrowquay.platform/component: semantic-layer
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: hq-enterprise
+      podSelector:
+        matchLabels:
+          harrowquay.platform/component: metadata
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: hq-enterprise
+      podSelector:
+        matchLabels:
+          harrowquay.platform/component: data-quality
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: hq-intelligence
+      podSelector:
+        matchLabels:
+          harrowquay.platform/component: context-service
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: component-metadata
+  namespace: hq-enterprise
+  labels:
+    harrowquay.platform/component: metadata
+spec:
+  podSelector:
+    matchLabels:
+      harrowquay.platform/component: metadata
+  policyTypes:
+  - Egress
+  - Ingress
+  egress:
+  - to:
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: hq-enterprise
+      podSelector:
+        matchLabels:
+          harrowquay.platform/component: lakehouse
+  ingress:
+  - from:
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: hq-intelligence
+      podSelector:
+        matchLabels:
+          harrowquay.platform/component: context-service
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: component-model-gateway
+  namespace: hq-intelligence
+  labels:
+    harrowquay.platform/component: model-gateway
+spec:
+  podSelector:
+    matchLabels:
+      harrowquay.platform/component: model-gateway
+  policyTypes:
+  - Egress
+  - Ingress
+  egress:
+  - to:
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: hq-intelligence
+      podSelector:
+        matchLabels:
+          harrowquay.platform/component: model-serving
+  ingress:
+  - from:
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: hq-intelligence
+      podSelector:
+        matchLabels:
+          harrowquay.platform/component: agent-runtime
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: component-model-serving
+  namespace: hq-intelligence
+  labels:
+    harrowquay.platform/component: model-serving
+spec:
+  podSelector:
+    matchLabels:
+      harrowquay.platform/component: model-serving
+  policyTypes:
+  - Ingress
+  ingress:
+  - from:
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: hq-intelligence
+      podSelector:
+        matchLabels:
+          harrowquay.platform/component: model-gateway
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: component-policy-engine
+  namespace: hq-trust
+  labels:
+    harrowquay.platform/component: policy-engine
+spec:
+  podSelector:
+    matchLabels:
+      harrowquay.platform/component: policy-engine
+  policyTypes:
+  - Ingress
+  ingress:
+  - from:
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: hq-capability
+      podSelector:
+        matchLabels:
+          harrowquay.platform/component: capability-gateway
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: component-registry
+  namespace: hq-intelligence
+  labels:
+    harrowquay.platform/component: registry
+spec:
+  podSelector:
+    matchLabels:
+      harrowquay.platform/component: registry
+  policyTypes:
+  - Egress
+  egress:
+  - to:
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: hq-foundation
+      podSelector:
+        matchLabels:
+          harrowquay.platform/component: developer-portal
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: component-schema-registry
+  namespace: hq-capability
+  labels:
+    harrowquay.platform/component: schema-registry
+spec:
+  podSelector:
+    matchLabels:
+      harrowquay.platform/component: schema-registry
+  policyTypes:
+  - Ingress
+  ingress:
+  - from:
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: hq-capability
+      podSelector:
+        matchLabels:
+          harrowquay.platform/component: event-backbone
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: component-secrets
+  namespace: hq-trust
+  labels:
+    harrowquay.platform/component: secrets
+spec:
+  podSelector:
+    matchLabels:
+      harrowquay.platform/component: secrets
+  policyTypes:
+  - Egress
+  egress:
+  - to:
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: hq-trust
+      podSelector:
+        matchLabels:
+          harrowquay.platform/component: workload-identity
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: component-semantic-layer
+  namespace: hq-enterprise
+  labels:
+    harrowquay.platform/component: semantic-layer
+spec:
+  podSelector:
+    matchLabels:
+      harrowquay.platform/component: semantic-layer
+  policyTypes:
+  - Egress
+  - Ingress
+  egress:
+  - to:
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: hq-enterprise
+      podSelector:
+        matchLabels:
+          harrowquay.platform/component: lakehouse
+  ingress:
+  - from:
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: hq-intelligence
+      podSelector:
+        matchLabels:
+          harrowquay.platform/component: context-service
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: component-streaming
+  namespace: hq-enterprise
+  labels:
+    harrowquay.platform/component: streaming
+spec:
+  podSelector:
+    matchLabels:
+      harrowquay.platform/component: streaming
+  policyTypes:
+  - Egress
+  egress:
+  - to:
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: hq-capability
+      podSelector:
+        matchLabels:
+          harrowquay.platform/component: event-backbone
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: hq-enterprise
+      podSelector:
+        matchLabels:
+          harrowquay.platform/component: lakehouse
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: component-systems-of-record
+  namespace: hq-estate
+  labels:
+    harrowquay.platform/component: systems-of-record
+spec:
+  podSelector:
+    matchLabels:
+      harrowquay.platform/component: systems-of-record
+  policyTypes:
+  - Ingress
+  ingress:
+  - from:
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: hq-enterprise
+      podSelector:
+        matchLabels:
+          harrowquay.platform/component: change-capture
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: hq-capability
+      podSelector:
+        matchLabels:
+          harrowquay.platform/component: capability-gateway
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: component-tool-server
+  namespace: hq-capability
+  labels:
+    harrowquay.platform/component: tool-server
+spec:
+  podSelector:
+    matchLabels:
+      harrowquay.platform/component: tool-server
+  policyTypes:
+  - Egress
+  - Ingress
+  egress:
+  - to:
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: hq-capability
+      podSelector:
+        matchLabels:
+          harrowquay.platform/component: capability-gateway
+  ingress:
+  - from:
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: hq-intelligence
+      podSelector:
+        matchLabels:
+          harrowquay.platform/component: agent-runtime
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: component-workload-identity
+  namespace: hq-trust
+  labels:
+    harrowquay.platform/component: workload-identity
+spec:
+  podSelector:
+    matchLabels:
+      harrowquay.platform/component: workload-identity
+  policyTypes:
+  - Ingress
+  ingress:
+  - from:
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: hq-capability
+      podSelector:
+        matchLabels:
+          harrowquay.platform/component: capability-gateway
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: hq-capability
+      podSelector:
+        matchLabels:
+          harrowquay.platform/component: agent-protocol
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: hq-execution
+      podSelector:
+        matchLabels:
+          harrowquay.platform/component: durable-workflows
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: hq-trust
+      podSelector:
+        matchLabels:
+          harrowquay.platform/component: secrets

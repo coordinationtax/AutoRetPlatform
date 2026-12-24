@@ -1,0 +1,2070 @@
+[
+  {
+    "name": "DC-PROMISE-TRUTH: get-available-to-promise read is allowed",
+    "expect": "allow",
+    "input": {
+      "request": {
+        "apiVersion": "harrowquay.platform/v1",
+        "kind": "ActionRequest",
+        "metadata": {
+          "caseId": "CONFORMANCE",
+          "requirement": "AR-PROMISE-TRUTH-001",
+          "contractVersion": "1.0.0",
+          "idempotencyKey": "CONFORMANCE/get-available-to-promise/read",
+          "requestedBy": "spiffe://harrowquay.platform/ns/hq-execution/sa/conformance"
+        },
+        "spec": {
+          "capability": "get-available-to-promise",
+          "class": "read",
+          "parameters": {},
+          "intentRef": "CONFORMANCE/intent/1",
+          "approvals": []
+        }
+      },
+      "context": {
+        "inventoryConfidence": 0.9
+      },
+      "caseTotals": {},
+      "contract": "DC-PROMISE-TRUTH"
+    }
+  },
+  {
+    "name": "DC-PROMISE-TRUTH: get-available-to-promise commit is not in the contract",
+    "expect": "deny",
+    "input": {
+      "request": {
+        "apiVersion": "harrowquay.platform/v1",
+        "kind": "ActionRequest",
+        "metadata": {
+          "caseId": "CONFORMANCE",
+          "requirement": "AR-PROMISE-TRUTH-001",
+          "contractVersion": "1.0.0",
+          "idempotencyKey": "CONFORMANCE/get-available-to-promise/commit",
+          "requestedBy": "spiffe://harrowquay.platform/ns/hq-execution/sa/conformance"
+        },
+        "spec": {
+          "capability": "get-available-to-promise",
+          "class": "commit",
+          "parameters": {},
+          "intentRef": "CONFORMANCE/intent/1",
+          "approvals": []
+        }
+      },
+      "context": {
+        "inventoryConfidence": 0.9
+      },
+      "caseTotals": {},
+      "contract": "DC-PROMISE-TRUTH"
+    }
+  },
+  {
+    "name": "DC-PROMISE-TRUTH: publish-delivery-promise commit at every limit is allowed",
+    "expect": "allow",
+    "input": {
+      "request": {
+        "apiVersion": "harrowquay.platform/v1",
+        "kind": "ActionRequest",
+        "metadata": {
+          "caseId": "CONFORMANCE",
+          "requirement": "AR-PROMISE-TRUTH-001",
+          "contractVersion": "1.0.0",
+          "idempotencyKey": "CONFORMANCE/publish-delivery-promise/commit",
+          "requestedBy": "spiffe://harrowquay.platform/ns/hq-execution/sa/conformance"
+        },
+        "spec": {
+          "capability": "publish-delivery-promise",
+          "class": "commit",
+          "parameters": {
+            "extendDays": 3
+          },
+          "intentRef": "CONFORMANCE/intent/1",
+          "approvals": []
+        }
+      },
+      "context": {
+        "inventoryConfidence": 0.9
+      },
+      "caseTotals": {},
+      "contract": "DC-PROMISE-TRUTH"
+    }
+  },
+  {
+    "name": "DC-PROMISE-TRUTH: publish-delivery-promise commit with extendDays over limit is denied",
+    "expect": "deny",
+    "input": {
+      "request": {
+        "apiVersion": "harrowquay.platform/v1",
+        "kind": "ActionRequest",
+        "metadata": {
+          "caseId": "CONFORMANCE",
+          "requirement": "AR-PROMISE-TRUTH-001",
+          "contractVersion": "1.0.0",
+          "idempotencyKey": "CONFORMANCE/publish-delivery-promise/commit",
+          "requestedBy": "spiffe://harrowquay.platform/ns/hq-execution/sa/conformance"
+        },
+        "spec": {
+          "capability": "publish-delivery-promise",
+          "class": "commit",
+          "parameters": {
+            "extendDays": 4
+          },
+          "intentRef": "CONFORMANCE/intent/1",
+          "approvals": []
+        }
+      },
+      "context": {
+        "inventoryConfidence": 0.9
+      },
+      "caseTotals": {},
+      "contract": "DC-PROMISE-TRUTH"
+    }
+  },
+  {
+    "name": "DC-PROMISE-TRUTH: publish-delivery-promise commit without extendDays is denied",
+    "expect": "deny",
+    "input": {
+      "request": {
+        "apiVersion": "harrowquay.platform/v1",
+        "kind": "ActionRequest",
+        "metadata": {
+          "caseId": "CONFORMANCE",
+          "requirement": "AR-PROMISE-TRUTH-001",
+          "contractVersion": "1.0.0",
+          "idempotencyKey": "CONFORMANCE/publish-delivery-promise/commit",
+          "requestedBy": "spiffe://harrowquay.platform/ns/hq-execution/sa/conformance"
+        },
+        "spec": {
+          "capability": "publish-delivery-promise",
+          "class": "commit",
+          "parameters": {},
+          "intentRef": "CONFORMANCE/intent/1",
+          "approvals": []
+        }
+      },
+      "context": {
+        "inventoryConfidence": 0.9
+      },
+      "caseTotals": {},
+      "contract": "DC-PROMISE-TRUTH"
+    }
+  },
+  {
+    "name": "DC-PROMISE-TRUTH: publish-delivery-promise commit taking the case over its extendDays limit is denied",
+    "expect": "deny",
+    "input": {
+      "request": {
+        "apiVersion": "harrowquay.platform/v1",
+        "kind": "ActionRequest",
+        "metadata": {
+          "caseId": "CONFORMANCE",
+          "requirement": "AR-PROMISE-TRUTH-001",
+          "contractVersion": "1.0.0",
+          "idempotencyKey": "CONFORMANCE/publish-delivery-promise/commit",
+          "requestedBy": "spiffe://harrowquay.platform/ns/hq-execution/sa/conformance"
+        },
+        "spec": {
+          "capability": "publish-delivery-promise",
+          "class": "commit",
+          "parameters": {
+            "extendDays": 3
+          },
+          "intentRef": "CONFORMANCE/intent/1",
+          "approvals": []
+        }
+      },
+      "context": {
+        "inventoryConfidence": 0.9
+      },
+      "caseTotals": {
+        "extendDays": 1
+      },
+      "contract": "DC-PROMISE-TRUTH"
+    }
+  },
+  {
+    "name": "DC-PROMISE-TRUTH: publish-delivery-promise commit with inventoryConfidence below minimum is denied",
+    "expect": "deny",
+    "input": {
+      "request": {
+        "apiVersion": "harrowquay.platform/v1",
+        "kind": "ActionRequest",
+        "metadata": {
+          "caseId": "CONFORMANCE",
+          "requirement": "AR-PROMISE-TRUTH-001",
+          "contractVersion": "1.0.0",
+          "idempotencyKey": "CONFORMANCE/publish-delivery-promise/commit",
+          "requestedBy": "spiffe://harrowquay.platform/ns/hq-execution/sa/conformance"
+        },
+        "spec": {
+          "capability": "publish-delivery-promise",
+          "class": "commit",
+          "parameters": {
+            "extendDays": 3
+          },
+          "intentRef": "CONFORMANCE/intent/1",
+          "approvals": []
+        }
+      },
+      "context": {
+        "inventoryConfidence": 0.89
+      },
+      "caseTotals": {},
+      "contract": "DC-PROMISE-TRUTH"
+    }
+  },
+  {
+    "name": "DC-PROMISE-TRUTH: publish-delivery-promise commit without inventoryConfidence is denied",
+    "expect": "deny",
+    "input": {
+      "request": {
+        "apiVersion": "harrowquay.platform/v1",
+        "kind": "ActionRequest",
+        "metadata": {
+          "caseId": "CONFORMANCE",
+          "requirement": "AR-PROMISE-TRUTH-001",
+          "contractVersion": "1.0.0",
+          "idempotencyKey": "CONFORMANCE/publish-delivery-promise/commit",
+          "requestedBy": "spiffe://harrowquay.platform/ns/hq-execution/sa/conformance"
+        },
+        "spec": {
+          "capability": "publish-delivery-promise",
+          "class": "commit",
+          "parameters": {
+            "extendDays": 3
+          },
+          "intentRef": "CONFORMANCE/intent/1",
+          "approvals": []
+        }
+      },
+      "context": {},
+      "caseTotals": {},
+      "contract": "DC-PROMISE-TRUTH"
+    }
+  },
+  {
+    "name": "DC-PROMISE-TRUTH: publish-delivery-promise prepare at every limit is allowed",
+    "expect": "allow",
+    "input": {
+      "request": {
+        "apiVersion": "harrowquay.platform/v1",
+        "kind": "ActionRequest",
+        "metadata": {
+          "caseId": "CONFORMANCE",
+          "requirement": "AR-PROMISE-TRUTH-001",
+          "contractVersion": "1.0.0",
+          "idempotencyKey": "CONFORMANCE/publish-delivery-promise/prepare",
+          "requestedBy": "spiffe://harrowquay.platform/ns/hq-execution/sa/conformance"
+        },
+        "spec": {
+          "capability": "publish-delivery-promise",
+          "class": "prepare",
+          "parameters": {
+            "extendDays": 3
+          },
+          "intentRef": "CONFORMANCE/intent/1",
+          "approvals": []
+        }
+      },
+      "context": {
+        "inventoryConfidence": 0.9
+      },
+      "caseTotals": {},
+      "contract": "DC-PROMISE-TRUTH"
+    }
+  },
+  {
+    "name": "DC-PROMISE-TRUTH: publish-delivery-promise prepare with extendDays over limit is denied",
+    "expect": "deny",
+    "input": {
+      "request": {
+        "apiVersion": "harrowquay.platform/v1",
+        "kind": "ActionRequest",
+        "metadata": {
+          "caseId": "CONFORMANCE",
+          "requirement": "AR-PROMISE-TRUTH-001",
+          "contractVersion": "1.0.0",
+          "idempotencyKey": "CONFORMANCE/publish-delivery-promise/prepare",
+          "requestedBy": "spiffe://harrowquay.platform/ns/hq-execution/sa/conformance"
+        },
+        "spec": {
+          "capability": "publish-delivery-promise",
+          "class": "prepare",
+          "parameters": {
+            "extendDays": 4
+          },
+          "intentRef": "CONFORMANCE/intent/1",
+          "approvals": []
+        }
+      },
+      "context": {
+        "inventoryConfidence": 0.9
+      },
+      "caseTotals": {},
+      "contract": "DC-PROMISE-TRUTH"
+    }
+  },
+  {
+    "name": "DC-PROMISE-TRUTH: publish-delivery-promise prepare without extendDays is denied",
+    "expect": "deny",
+    "input": {
+      "request": {
+        "apiVersion": "harrowquay.platform/v1",
+        "kind": "ActionRequest",
+        "metadata": {
+          "caseId": "CONFORMANCE",
+          "requirement": "AR-PROMISE-TRUTH-001",
+          "contractVersion": "1.0.0",
+          "idempotencyKey": "CONFORMANCE/publish-delivery-promise/prepare",
+          "requestedBy": "spiffe://harrowquay.platform/ns/hq-execution/sa/conformance"
+        },
+        "spec": {
+          "capability": "publish-delivery-promise",
+          "class": "prepare",
+          "parameters": {},
+          "intentRef": "CONFORMANCE/intent/1",
+          "approvals": []
+        }
+      },
+      "context": {
+        "inventoryConfidence": 0.9
+      },
+      "caseTotals": {},
+      "contract": "DC-PROMISE-TRUTH"
+    }
+  },
+  {
+    "name": "DC-PROMISE-TRUTH: unknown capability is denied",
+    "expect": "deny",
+    "input": {
+      "request": {
+        "apiVersion": "harrowquay.platform/v1",
+        "kind": "ActionRequest",
+        "metadata": {
+          "caseId": "CONFORMANCE",
+          "requirement": "AR-PROMISE-TRUTH-001",
+          "contractVersion": "1.0.0",
+          "idempotencyKey": "CONFORMANCE/delete-everything/commit",
+          "requestedBy": "spiffe://harrowquay.platform/ns/hq-execution/sa/conformance"
+        },
+        "spec": {
+          "capability": "delete-everything",
+          "class": "commit",
+          "parameters": {},
+          "intentRef": "CONFORMANCE/intent/1",
+          "approvals": []
+        }
+      },
+      "context": {
+        "inventoryConfidence": 0.9
+      },
+      "caseTotals": {},
+      "contract": "DC-PROMISE-TRUTH"
+    }
+  },
+  {
+    "name": "DC-PROMISE-TRUTH: a request under another contract version is denied",
+    "expect": "deny",
+    "input": {
+      "request": {
+        "apiVersion": "harrowquay.platform/v1",
+        "kind": "ActionRequest",
+        "metadata": {
+          "caseId": "CONFORMANCE",
+          "requirement": "AR-PROMISE-TRUTH-001",
+          "contractVersion": "0.0.1",
+          "idempotencyKey": "CONFORMANCE/get-available-to-promise/read",
+          "requestedBy": "spiffe://harrowquay.platform/ns/hq-execution/sa/conformance"
+        },
+        "spec": {
+          "capability": "get-available-to-promise",
+          "class": "read",
+          "parameters": {},
+          "intentRef": "CONFORMANCE/intent/1",
+          "approvals": []
+        }
+      },
+      "context": {
+        "inventoryConfidence": 0.9
+      },
+      "caseTotals": {},
+      "contract": "DC-PROMISE-TRUTH"
+    }
+  },
+  {
+    "name": "DC-PROMO-REBAL: get-available-to-promise read is allowed",
+    "expect": "allow",
+    "input": {
+      "request": {
+        "apiVersion": "harrowquay.platform/v1",
+        "kind": "ActionRequest",
+        "metadata": {
+          "caseId": "CONFORMANCE",
+          "requirement": "AR-PROMO-REBAL-001",
+          "contractVersion": "2.0.0",
+          "idempotencyKey": "CONFORMANCE/get-available-to-promise/read",
+          "requestedBy": "spiffe://harrowquay.platform/ns/hq-execution/sa/conformance"
+        },
+        "spec": {
+          "capability": "get-available-to-promise",
+          "class": "read",
+          "parameters": {},
+          "intentRef": "CONFORMANCE/intent/1",
+          "approvals": []
+        }
+      },
+      "context": {
+        "inventoryConfidence": 0.9
+      },
+      "caseTotals": {},
+      "contract": "DC-PROMO-REBAL"
+    }
+  },
+  {
+    "name": "DC-PROMO-REBAL: get-available-to-promise commit is not in the contract",
+    "expect": "deny",
+    "input": {
+      "request": {
+        "apiVersion": "harrowquay.platform/v1",
+        "kind": "ActionRequest",
+        "metadata": {
+          "caseId": "CONFORMANCE",
+          "requirement": "AR-PROMO-REBAL-001",
+          "contractVersion": "2.0.0",
+          "idempotencyKey": "CONFORMANCE/get-available-to-promise/commit",
+          "requestedBy": "spiffe://harrowquay.platform/ns/hq-execution/sa/conformance"
+        },
+        "spec": {
+          "capability": "get-available-to-promise",
+          "class": "commit",
+          "parameters": {},
+          "intentRef": "CONFORMANCE/intent/1",
+          "approvals": [
+            {
+              "role": "merchandising-approver",
+              "by": "tester",
+              "at": "2026-06-01T09:00:00-05:00"
+            },
+            {
+              "role": "transportation-approver",
+              "by": "tester",
+              "at": "2026-06-01T09:00:00-05:00"
+            }
+          ]
+        }
+      },
+      "context": {
+        "inventoryConfidence": 0.9
+      },
+      "caseTotals": {},
+      "contract": "DC-PROMO-REBAL"
+    }
+  },
+  {
+    "name": "DC-PROMO-REBAL: get-on-hand-by-dc read is allowed",
+    "expect": "allow",
+    "input": {
+      "request": {
+        "apiVersion": "harrowquay.platform/v1",
+        "kind": "ActionRequest",
+        "metadata": {
+          "caseId": "CONFORMANCE",
+          "requirement": "AR-PROMO-REBAL-001",
+          "contractVersion": "2.0.0",
+          "idempotencyKey": "CONFORMANCE/get-on-hand-by-dc/read",
+          "requestedBy": "spiffe://harrowquay.platform/ns/hq-execution/sa/conformance"
+        },
+        "spec": {
+          "capability": "get-on-hand-by-dc",
+          "class": "read",
+          "parameters": {},
+          "intentRef": "CONFORMANCE/intent/1",
+          "approvals": []
+        }
+      },
+      "context": {
+        "inventoryConfidence": 0.9
+      },
+      "caseTotals": {},
+      "contract": "DC-PROMO-REBAL"
+    }
+  },
+  {
+    "name": "DC-PROMO-REBAL: get-on-hand-by-dc commit is not in the contract",
+    "expect": "deny",
+    "input": {
+      "request": {
+        "apiVersion": "harrowquay.platform/v1",
+        "kind": "ActionRequest",
+        "metadata": {
+          "caseId": "CONFORMANCE",
+          "requirement": "AR-PROMO-REBAL-001",
+          "contractVersion": "2.0.0",
+          "idempotencyKey": "CONFORMANCE/get-on-hand-by-dc/commit",
+          "requestedBy": "spiffe://harrowquay.platform/ns/hq-execution/sa/conformance"
+        },
+        "spec": {
+          "capability": "get-on-hand-by-dc",
+          "class": "commit",
+          "parameters": {},
+          "intentRef": "CONFORMANCE/intent/1",
+          "approvals": [
+            {
+              "role": "merchandising-approver",
+              "by": "tester",
+              "at": "2026-06-01T09:00:00-05:00"
+            },
+            {
+              "role": "transportation-approver",
+              "by": "tester",
+              "at": "2026-06-01T09:00:00-05:00"
+            }
+          ]
+        }
+      },
+      "context": {
+        "inventoryConfidence": 0.9
+      },
+      "caseTotals": {},
+      "contract": "DC-PROMO-REBAL"
+    }
+  },
+  {
+    "name": "DC-PROMO-REBAL: transfer-inventory commit at every limit is allowed",
+    "expect": "allow",
+    "input": {
+      "request": {
+        "apiVersion": "harrowquay.platform/v1",
+        "kind": "ActionRequest",
+        "metadata": {
+          "caseId": "CONFORMANCE",
+          "requirement": "AR-PROMO-REBAL-001",
+          "contractVersion": "2.0.0",
+          "idempotencyKey": "CONFORMANCE/transfer-inventory/commit",
+          "requestedBy": "spiffe://harrowquay.platform/ns/hq-execution/sa/conformance"
+        },
+        "spec": {
+          "capability": "transfer-inventory",
+          "class": "commit",
+          "parameters": {
+            "units": 1000,
+            "freightCostUSD": 20000
+          },
+          "intentRef": "CONFORMANCE/intent/1",
+          "approvals": [
+            {
+              "role": "merchandising-approver",
+              "by": "tester",
+              "at": "2026-06-01T09:00:00-05:00"
+            },
+            {
+              "role": "transportation-approver",
+              "by": "tester",
+              "at": "2026-06-01T09:00:00-05:00"
+            }
+          ]
+        }
+      },
+      "context": {
+        "inventoryConfidence": 0.9
+      },
+      "caseTotals": {},
+      "contract": "DC-PROMO-REBAL"
+    }
+  },
+  {
+    "name": "DC-PROMO-REBAL: transfer-inventory commit with units over limit is denied",
+    "expect": "deny",
+    "input": {
+      "request": {
+        "apiVersion": "harrowquay.platform/v1",
+        "kind": "ActionRequest",
+        "metadata": {
+          "caseId": "CONFORMANCE",
+          "requirement": "AR-PROMO-REBAL-001",
+          "contractVersion": "2.0.0",
+          "idempotencyKey": "CONFORMANCE/transfer-inventory/commit",
+          "requestedBy": "spiffe://harrowquay.platform/ns/hq-execution/sa/conformance"
+        },
+        "spec": {
+          "capability": "transfer-inventory",
+          "class": "commit",
+          "parameters": {
+            "units": 1001,
+            "freightCostUSD": 20000
+          },
+          "intentRef": "CONFORMANCE/intent/1",
+          "approvals": [
+            {
+              "role": "merchandising-approver",
+              "by": "tester",
+              "at": "2026-06-01T09:00:00-05:00"
+            },
+            {
+              "role": "transportation-approver",
+              "by": "tester",
+              "at": "2026-06-01T09:00:00-05:00"
+            }
+          ]
+        }
+      },
+      "context": {
+        "inventoryConfidence": 0.9
+      },
+      "caseTotals": {},
+      "contract": "DC-PROMO-REBAL"
+    }
+  },
+  {
+    "name": "DC-PROMO-REBAL: transfer-inventory commit without units is denied",
+    "expect": "deny",
+    "input": {
+      "request": {
+        "apiVersion": "harrowquay.platform/v1",
+        "kind": "ActionRequest",
+        "metadata": {
+          "caseId": "CONFORMANCE",
+          "requirement": "AR-PROMO-REBAL-001",
+          "contractVersion": "2.0.0",
+          "idempotencyKey": "CONFORMANCE/transfer-inventory/commit",
+          "requestedBy": "spiffe://harrowquay.platform/ns/hq-execution/sa/conformance"
+        },
+        "spec": {
+          "capability": "transfer-inventory",
+          "class": "commit",
+          "parameters": {
+            "freightCostUSD": 20000
+          },
+          "intentRef": "CONFORMANCE/intent/1",
+          "approvals": [
+            {
+              "role": "merchandising-approver",
+              "by": "tester",
+              "at": "2026-06-01T09:00:00-05:00"
+            },
+            {
+              "role": "transportation-approver",
+              "by": "tester",
+              "at": "2026-06-01T09:00:00-05:00"
+            }
+          ]
+        }
+      },
+      "context": {
+        "inventoryConfidence": 0.9
+      },
+      "caseTotals": {},
+      "contract": "DC-PROMO-REBAL"
+    }
+  },
+  {
+    "name": "DC-PROMO-REBAL: transfer-inventory commit with freightCostUSD over limit is denied",
+    "expect": "deny",
+    "input": {
+      "request": {
+        "apiVersion": "harrowquay.platform/v1",
+        "kind": "ActionRequest",
+        "metadata": {
+          "caseId": "CONFORMANCE",
+          "requirement": "AR-PROMO-REBAL-001",
+          "contractVersion": "2.0.0",
+          "idempotencyKey": "CONFORMANCE/transfer-inventory/commit",
+          "requestedBy": "spiffe://harrowquay.platform/ns/hq-execution/sa/conformance"
+        },
+        "spec": {
+          "capability": "transfer-inventory",
+          "class": "commit",
+          "parameters": {
+            "units": 1000,
+            "freightCostUSD": 20001
+          },
+          "intentRef": "CONFORMANCE/intent/1",
+          "approvals": [
+            {
+              "role": "merchandising-approver",
+              "by": "tester",
+              "at": "2026-06-01T09:00:00-05:00"
+            },
+            {
+              "role": "transportation-approver",
+              "by": "tester",
+              "at": "2026-06-01T09:00:00-05:00"
+            }
+          ]
+        }
+      },
+      "context": {
+        "inventoryConfidence": 0.9
+      },
+      "caseTotals": {},
+      "contract": "DC-PROMO-REBAL"
+    }
+  },
+  {
+    "name": "DC-PROMO-REBAL: transfer-inventory commit without freightCostUSD is denied",
+    "expect": "deny",
+    "input": {
+      "request": {
+        "apiVersion": "harrowquay.platform/v1",
+        "kind": "ActionRequest",
+        "metadata": {
+          "caseId": "CONFORMANCE",
+          "requirement": "AR-PROMO-REBAL-001",
+          "contractVersion": "2.0.0",
+          "idempotencyKey": "CONFORMANCE/transfer-inventory/commit",
+          "requestedBy": "spiffe://harrowquay.platform/ns/hq-execution/sa/conformance"
+        },
+        "spec": {
+          "capability": "transfer-inventory",
+          "class": "commit",
+          "parameters": {
+            "units": 1000
+          },
+          "intentRef": "CONFORMANCE/intent/1",
+          "approvals": [
+            {
+              "role": "merchandising-approver",
+              "by": "tester",
+              "at": "2026-06-01T09:00:00-05:00"
+            },
+            {
+              "role": "transportation-approver",
+              "by": "tester",
+              "at": "2026-06-01T09:00:00-05:00"
+            }
+          ]
+        }
+      },
+      "context": {
+        "inventoryConfidence": 0.9
+      },
+      "caseTotals": {},
+      "contract": "DC-PROMO-REBAL"
+    }
+  },
+  {
+    "name": "DC-PROMO-REBAL: transfer-inventory commit without approvals is denied",
+    "expect": "deny",
+    "input": {
+      "request": {
+        "apiVersion": "harrowquay.platform/v1",
+        "kind": "ActionRequest",
+        "metadata": {
+          "caseId": "CONFORMANCE",
+          "requirement": "AR-PROMO-REBAL-001",
+          "contractVersion": "2.0.0",
+          "idempotencyKey": "CONFORMANCE/transfer-inventory/commit",
+          "requestedBy": "spiffe://harrowquay.platform/ns/hq-execution/sa/conformance"
+        },
+        "spec": {
+          "capability": "transfer-inventory",
+          "class": "commit",
+          "parameters": {
+            "units": 1000,
+            "freightCostUSD": 20000
+          },
+          "intentRef": "CONFORMANCE/intent/1",
+          "approvals": []
+        }
+      },
+      "context": {
+        "inventoryConfidence": 0.9
+      },
+      "caseTotals": {},
+      "contract": "DC-PROMO-REBAL"
+    }
+  },
+  {
+    "name": "DC-PROMO-REBAL: transfer-inventory commit without merchandising-approver is denied",
+    "expect": "deny",
+    "input": {
+      "request": {
+        "apiVersion": "harrowquay.platform/v1",
+        "kind": "ActionRequest",
+        "metadata": {
+          "caseId": "CONFORMANCE",
+          "requirement": "AR-PROMO-REBAL-001",
+          "contractVersion": "2.0.0",
+          "idempotencyKey": "CONFORMANCE/transfer-inventory/commit",
+          "requestedBy": "spiffe://harrowquay.platform/ns/hq-execution/sa/conformance"
+        },
+        "spec": {
+          "capability": "transfer-inventory",
+          "class": "commit",
+          "parameters": {
+            "units": 1000,
+            "freightCostUSD": 20000
+          },
+          "intentRef": "CONFORMANCE/intent/1",
+          "approvals": [
+            {
+              "role": "transportation-approver",
+              "by": "tester",
+              "at": "2026-06-01T09:00:00-05:00"
+            }
+          ]
+        }
+      },
+      "context": {
+        "inventoryConfidence": 0.9
+      },
+      "caseTotals": {},
+      "contract": "DC-PROMO-REBAL"
+    }
+  },
+  {
+    "name": "DC-PROMO-REBAL: transfer-inventory commit without transportation-approver is denied",
+    "expect": "deny",
+    "input": {
+      "request": {
+        "apiVersion": "harrowquay.platform/v1",
+        "kind": "ActionRequest",
+        "metadata": {
+          "caseId": "CONFORMANCE",
+          "requirement": "AR-PROMO-REBAL-001",
+          "contractVersion": "2.0.0",
+          "idempotencyKey": "CONFORMANCE/transfer-inventory/commit",
+          "requestedBy": "spiffe://harrowquay.platform/ns/hq-execution/sa/conformance"
+        },
+        "spec": {
+          "capability": "transfer-inventory",
+          "class": "commit",
+          "parameters": {
+            "units": 1000,
+            "freightCostUSD": 20000
+          },
+          "intentRef": "CONFORMANCE/intent/1",
+          "approvals": [
+            {
+              "role": "merchandising-approver",
+              "by": "tester",
+              "at": "2026-06-01T09:00:00-05:00"
+            }
+          ]
+        }
+      },
+      "context": {
+        "inventoryConfidence": 0.9
+      },
+      "caseTotals": {},
+      "contract": "DC-PROMO-REBAL"
+    }
+  },
+  {
+    "name": "DC-PROMO-REBAL: transfer-inventory commit taking the case over its freightCostUSD limit is denied",
+    "expect": "deny",
+    "input": {
+      "request": {
+        "apiVersion": "harrowquay.platform/v1",
+        "kind": "ActionRequest",
+        "metadata": {
+          "caseId": "CONFORMANCE",
+          "requirement": "AR-PROMO-REBAL-001",
+          "contractVersion": "2.0.0",
+          "idempotencyKey": "CONFORMANCE/transfer-inventory/commit",
+          "requestedBy": "spiffe://harrowquay.platform/ns/hq-execution/sa/conformance"
+        },
+        "spec": {
+          "capability": "transfer-inventory",
+          "class": "commit",
+          "parameters": {
+            "units": 1000,
+            "freightCostUSD": 20000
+          },
+          "intentRef": "CONFORMANCE/intent/1",
+          "approvals": [
+            {
+              "role": "merchandising-approver",
+              "by": "tester",
+              "at": "2026-06-01T09:00:00-05:00"
+            },
+            {
+              "role": "transportation-approver",
+              "by": "tester",
+              "at": "2026-06-01T09:00:00-05:00"
+            }
+          ]
+        }
+      },
+      "context": {
+        "inventoryConfidence": 0.9
+      },
+      "caseTotals": {
+        "freightCostUSD": 10001
+      },
+      "contract": "DC-PROMO-REBAL"
+    }
+  },
+  {
+    "name": "DC-PROMO-REBAL: transfer-inventory commit with inventoryConfidence below minimum is denied",
+    "expect": "deny",
+    "input": {
+      "request": {
+        "apiVersion": "harrowquay.platform/v1",
+        "kind": "ActionRequest",
+        "metadata": {
+          "caseId": "CONFORMANCE",
+          "requirement": "AR-PROMO-REBAL-001",
+          "contractVersion": "2.0.0",
+          "idempotencyKey": "CONFORMANCE/transfer-inventory/commit",
+          "requestedBy": "spiffe://harrowquay.platform/ns/hq-execution/sa/conformance"
+        },
+        "spec": {
+          "capability": "transfer-inventory",
+          "class": "commit",
+          "parameters": {
+            "units": 1000,
+            "freightCostUSD": 20000
+          },
+          "intentRef": "CONFORMANCE/intent/1",
+          "approvals": [
+            {
+              "role": "merchandising-approver",
+              "by": "tester",
+              "at": "2026-06-01T09:00:00-05:00"
+            },
+            {
+              "role": "transportation-approver",
+              "by": "tester",
+              "at": "2026-06-01T09:00:00-05:00"
+            }
+          ]
+        }
+      },
+      "context": {
+        "inventoryConfidence": 0.89
+      },
+      "caseTotals": {},
+      "contract": "DC-PROMO-REBAL"
+    }
+  },
+  {
+    "name": "DC-PROMO-REBAL: transfer-inventory commit without inventoryConfidence is denied",
+    "expect": "deny",
+    "input": {
+      "request": {
+        "apiVersion": "harrowquay.platform/v1",
+        "kind": "ActionRequest",
+        "metadata": {
+          "caseId": "CONFORMANCE",
+          "requirement": "AR-PROMO-REBAL-001",
+          "contractVersion": "2.0.0",
+          "idempotencyKey": "CONFORMANCE/transfer-inventory/commit",
+          "requestedBy": "spiffe://harrowquay.platform/ns/hq-execution/sa/conformance"
+        },
+        "spec": {
+          "capability": "transfer-inventory",
+          "class": "commit",
+          "parameters": {
+            "units": 1000,
+            "freightCostUSD": 20000
+          },
+          "intentRef": "CONFORMANCE/intent/1",
+          "approvals": [
+            {
+              "role": "merchandising-approver",
+              "by": "tester",
+              "at": "2026-06-01T09:00:00-05:00"
+            },
+            {
+              "role": "transportation-approver",
+              "by": "tester",
+              "at": "2026-06-01T09:00:00-05:00"
+            }
+          ]
+        }
+      },
+      "context": {},
+      "caseTotals": {},
+      "contract": "DC-PROMO-REBAL"
+    }
+  },
+  {
+    "name": "DC-PROMO-REBAL: transfer-inventory prepare at every limit is allowed",
+    "expect": "allow",
+    "input": {
+      "request": {
+        "apiVersion": "harrowquay.platform/v1",
+        "kind": "ActionRequest",
+        "metadata": {
+          "caseId": "CONFORMANCE",
+          "requirement": "AR-PROMO-REBAL-001",
+          "contractVersion": "2.0.0",
+          "idempotencyKey": "CONFORMANCE/transfer-inventory/prepare",
+          "requestedBy": "spiffe://harrowquay.platform/ns/hq-execution/sa/conformance"
+        },
+        "spec": {
+          "capability": "transfer-inventory",
+          "class": "prepare",
+          "parameters": {
+            "units": 1000,
+            "freightCostUSD": 20000
+          },
+          "intentRef": "CONFORMANCE/intent/1",
+          "approvals": []
+        }
+      },
+      "context": {
+        "inventoryConfidence": 0.9
+      },
+      "caseTotals": {},
+      "contract": "DC-PROMO-REBAL"
+    }
+  },
+  {
+    "name": "DC-PROMO-REBAL: transfer-inventory prepare with units over limit is denied",
+    "expect": "deny",
+    "input": {
+      "request": {
+        "apiVersion": "harrowquay.platform/v1",
+        "kind": "ActionRequest",
+        "metadata": {
+          "caseId": "CONFORMANCE",
+          "requirement": "AR-PROMO-REBAL-001",
+          "contractVersion": "2.0.0",
+          "idempotencyKey": "CONFORMANCE/transfer-inventory/prepare",
+          "requestedBy": "spiffe://harrowquay.platform/ns/hq-execution/sa/conformance"
+        },
+        "spec": {
+          "capability": "transfer-inventory",
+          "class": "prepare",
+          "parameters": {
+            "units": 1001,
+            "freightCostUSD": 20000
+          },
+          "intentRef": "CONFORMANCE/intent/1",
+          "approvals": []
+        }
+      },
+      "context": {
+        "inventoryConfidence": 0.9
+      },
+      "caseTotals": {},
+      "contract": "DC-PROMO-REBAL"
+    }
+  },
+  {
+    "name": "DC-PROMO-REBAL: transfer-inventory prepare without units is denied",
+    "expect": "deny",
+    "input": {
+      "request": {
+        "apiVersion": "harrowquay.platform/v1",
+        "kind": "ActionRequest",
+        "metadata": {
+          "caseId": "CONFORMANCE",
+          "requirement": "AR-PROMO-REBAL-001",
+          "contractVersion": "2.0.0",
+          "idempotencyKey": "CONFORMANCE/transfer-inventory/prepare",
+          "requestedBy": "spiffe://harrowquay.platform/ns/hq-execution/sa/conformance"
+        },
+        "spec": {
+          "capability": "transfer-inventory",
+          "class": "prepare",
+          "parameters": {
+            "freightCostUSD": 20000
+          },
+          "intentRef": "CONFORMANCE/intent/1",
+          "approvals": []
+        }
+      },
+      "context": {
+        "inventoryConfidence": 0.9
+      },
+      "caseTotals": {},
+      "contract": "DC-PROMO-REBAL"
+    }
+  },
+  {
+    "name": "DC-PROMO-REBAL: transfer-inventory prepare with freightCostUSD over limit is denied",
+    "expect": "deny",
+    "input": {
+      "request": {
+        "apiVersion": "harrowquay.platform/v1",
+        "kind": "ActionRequest",
+        "metadata": {
+          "caseId": "CONFORMANCE",
+          "requirement": "AR-PROMO-REBAL-001",
+          "contractVersion": "2.0.0",
+          "idempotencyKey": "CONFORMANCE/transfer-inventory/prepare",
+          "requestedBy": "spiffe://harrowquay.platform/ns/hq-execution/sa/conformance"
+        },
+        "spec": {
+          "capability": "transfer-inventory",
+          "class": "prepare",
+          "parameters": {
+            "units": 1000,
+            "freightCostUSD": 20001
+          },
+          "intentRef": "CONFORMANCE/intent/1",
+          "approvals": []
+        }
+      },
+      "context": {
+        "inventoryConfidence": 0.9
+      },
+      "caseTotals": {},
+      "contract": "DC-PROMO-REBAL"
+    }
+  },
+  {
+    "name": "DC-PROMO-REBAL: transfer-inventory prepare without freightCostUSD is denied",
+    "expect": "deny",
+    "input": {
+      "request": {
+        "apiVersion": "harrowquay.platform/v1",
+        "kind": "ActionRequest",
+        "metadata": {
+          "caseId": "CONFORMANCE",
+          "requirement": "AR-PROMO-REBAL-001",
+          "contractVersion": "2.0.0",
+          "idempotencyKey": "CONFORMANCE/transfer-inventory/prepare",
+          "requestedBy": "spiffe://harrowquay.platform/ns/hq-execution/sa/conformance"
+        },
+        "spec": {
+          "capability": "transfer-inventory",
+          "class": "prepare",
+          "parameters": {
+            "units": 1000
+          },
+          "intentRef": "CONFORMANCE/intent/1",
+          "approvals": []
+        }
+      },
+      "context": {
+        "inventoryConfidence": 0.9
+      },
+      "caseTotals": {},
+      "contract": "DC-PROMO-REBAL"
+    }
+  },
+  {
+    "name": "DC-PROMO-REBAL: publish-delivery-promise commit at every limit is allowed",
+    "expect": "allow",
+    "input": {
+      "request": {
+        "apiVersion": "harrowquay.platform/v1",
+        "kind": "ActionRequest",
+        "metadata": {
+          "caseId": "CONFORMANCE",
+          "requirement": "AR-PROMO-REBAL-001",
+          "contractVersion": "2.0.0",
+          "idempotencyKey": "CONFORMANCE/publish-delivery-promise/commit",
+          "requestedBy": "spiffe://harrowquay.platform/ns/hq-execution/sa/conformance"
+        },
+        "spec": {
+          "capability": "publish-delivery-promise",
+          "class": "commit",
+          "parameters": {
+            "extendDays": 3
+          },
+          "intentRef": "CONFORMANCE/intent/1",
+          "approvals": [
+            {
+              "role": "merchandising-approver",
+              "by": "tester",
+              "at": "2026-06-01T09:00:00-05:00"
+            },
+            {
+              "role": "transportation-approver",
+              "by": "tester",
+              "at": "2026-06-01T09:00:00-05:00"
+            }
+          ]
+        }
+      },
+      "context": {
+        "inventoryConfidence": 0.9
+      },
+      "caseTotals": {},
+      "contract": "DC-PROMO-REBAL"
+    }
+  },
+  {
+    "name": "DC-PROMO-REBAL: publish-delivery-promise commit with extendDays over limit is denied",
+    "expect": "deny",
+    "input": {
+      "request": {
+        "apiVersion": "harrowquay.platform/v1",
+        "kind": "ActionRequest",
+        "metadata": {
+          "caseId": "CONFORMANCE",
+          "requirement": "AR-PROMO-REBAL-001",
+          "contractVersion": "2.0.0",
+          "idempotencyKey": "CONFORMANCE/publish-delivery-promise/commit",
+          "requestedBy": "spiffe://harrowquay.platform/ns/hq-execution/sa/conformance"
+        },
+        "spec": {
+          "capability": "publish-delivery-promise",
+          "class": "commit",
+          "parameters": {
+            "extendDays": 4
+          },
+          "intentRef": "CONFORMANCE/intent/1",
+          "approvals": [
+            {
+              "role": "merchandising-approver",
+              "by": "tester",
+              "at": "2026-06-01T09:00:00-05:00"
+            },
+            {
+              "role": "transportation-approver",
+              "by": "tester",
+              "at": "2026-06-01T09:00:00-05:00"
+            }
+          ]
+        }
+      },
+      "context": {
+        "inventoryConfidence": 0.9
+      },
+      "caseTotals": {},
+      "contract": "DC-PROMO-REBAL"
+    }
+  },
+  {
+    "name": "DC-PROMO-REBAL: publish-delivery-promise commit without extendDays is denied",
+    "expect": "deny",
+    "input": {
+      "request": {
+        "apiVersion": "harrowquay.platform/v1",
+        "kind": "ActionRequest",
+        "metadata": {
+          "caseId": "CONFORMANCE",
+          "requirement": "AR-PROMO-REBAL-001",
+          "contractVersion": "2.0.0",
+          "idempotencyKey": "CONFORMANCE/publish-delivery-promise/commit",
+          "requestedBy": "spiffe://harrowquay.platform/ns/hq-execution/sa/conformance"
+        },
+        "spec": {
+          "capability": "publish-delivery-promise",
+          "class": "commit",
+          "parameters": {},
+          "intentRef": "CONFORMANCE/intent/1",
+          "approvals": [
+            {
+              "role": "merchandising-approver",
+              "by": "tester",
+              "at": "2026-06-01T09:00:00-05:00"
+            },
+            {
+              "role": "transportation-approver",
+              "by": "tester",
+              "at": "2026-06-01T09:00:00-05:00"
+            }
+          ]
+        }
+      },
+      "context": {
+        "inventoryConfidence": 0.9
+      },
+      "caseTotals": {},
+      "contract": "DC-PROMO-REBAL"
+    }
+  },
+  {
+    "name": "DC-PROMO-REBAL: publish-delivery-promise commit without approvals is denied",
+    "expect": "deny",
+    "input": {
+      "request": {
+        "apiVersion": "harrowquay.platform/v1",
+        "kind": "ActionRequest",
+        "metadata": {
+          "caseId": "CONFORMANCE",
+          "requirement": "AR-PROMO-REBAL-001",
+          "contractVersion": "2.0.0",
+          "idempotencyKey": "CONFORMANCE/publish-delivery-promise/commit",
+          "requestedBy": "spiffe://harrowquay.platform/ns/hq-execution/sa/conformance"
+        },
+        "spec": {
+          "capability": "publish-delivery-promise",
+          "class": "commit",
+          "parameters": {
+            "extendDays": 3
+          },
+          "intentRef": "CONFORMANCE/intent/1",
+          "approvals": []
+        }
+      },
+      "context": {
+        "inventoryConfidence": 0.9
+      },
+      "caseTotals": {},
+      "contract": "DC-PROMO-REBAL"
+    }
+  },
+  {
+    "name": "DC-PROMO-REBAL: publish-delivery-promise commit without merchandising-approver is denied",
+    "expect": "deny",
+    "input": {
+      "request": {
+        "apiVersion": "harrowquay.platform/v1",
+        "kind": "ActionRequest",
+        "metadata": {
+          "caseId": "CONFORMANCE",
+          "requirement": "AR-PROMO-REBAL-001",
+          "contractVersion": "2.0.0",
+          "idempotencyKey": "CONFORMANCE/publish-delivery-promise/commit",
+          "requestedBy": "spiffe://harrowquay.platform/ns/hq-execution/sa/conformance"
+        },
+        "spec": {
+          "capability": "publish-delivery-promise",
+          "class": "commit",
+          "parameters": {
+            "extendDays": 3
+          },
+          "intentRef": "CONFORMANCE/intent/1",
+          "approvals": [
+            {
+              "role": "transportation-approver",
+              "by": "tester",
+              "at": "2026-06-01T09:00:00-05:00"
+            }
+          ]
+        }
+      },
+      "context": {
+        "inventoryConfidence": 0.9
+      },
+      "caseTotals": {},
+      "contract": "DC-PROMO-REBAL"
+    }
+  },
+  {
+    "name": "DC-PROMO-REBAL: publish-delivery-promise commit without transportation-approver is denied",
+    "expect": "deny",
+    "input": {
+      "request": {
+        "apiVersion": "harrowquay.platform/v1",
+        "kind": "ActionRequest",
+        "metadata": {
+          "caseId": "CONFORMANCE",
+          "requirement": "AR-PROMO-REBAL-001",
+          "contractVersion": "2.0.0",
+          "idempotencyKey": "CONFORMANCE/publish-delivery-promise/commit",
+          "requestedBy": "spiffe://harrowquay.platform/ns/hq-execution/sa/conformance"
+        },
+        "spec": {
+          "capability": "publish-delivery-promise",
+          "class": "commit",
+          "parameters": {
+            "extendDays": 3
+          },
+          "intentRef": "CONFORMANCE/intent/1",
+          "approvals": [
+            {
+              "role": "merchandising-approver",
+              "by": "tester",
+              "at": "2026-06-01T09:00:00-05:00"
+            }
+          ]
+        }
+      },
+      "context": {
+        "inventoryConfidence": 0.9
+      },
+      "caseTotals": {},
+      "contract": "DC-PROMO-REBAL"
+    }
+  },
+  {
+    "name": "DC-PROMO-REBAL: publish-delivery-promise commit with inventoryConfidence below minimum is denied",
+    "expect": "deny",
+    "input": {
+      "request": {
+        "apiVersion": "harrowquay.platform/v1",
+        "kind": "ActionRequest",
+        "metadata": {
+          "caseId": "CONFORMANCE",
+          "requirement": "AR-PROMO-REBAL-001",
+          "contractVersion": "2.0.0",
+          "idempotencyKey": "CONFORMANCE/publish-delivery-promise/commit",
+          "requestedBy": "spiffe://harrowquay.platform/ns/hq-execution/sa/conformance"
+        },
+        "spec": {
+          "capability": "publish-delivery-promise",
+          "class": "commit",
+          "parameters": {
+            "extendDays": 3
+          },
+          "intentRef": "CONFORMANCE/intent/1",
+          "approvals": [
+            {
+              "role": "merchandising-approver",
+              "by": "tester",
+              "at": "2026-06-01T09:00:00-05:00"
+            },
+            {
+              "role": "transportation-approver",
+              "by": "tester",
+              "at": "2026-06-01T09:00:00-05:00"
+            }
+          ]
+        }
+      },
+      "context": {
+        "inventoryConfidence": 0.89
+      },
+      "caseTotals": {},
+      "contract": "DC-PROMO-REBAL"
+    }
+  },
+  {
+    "name": "DC-PROMO-REBAL: publish-delivery-promise commit without inventoryConfidence is denied",
+    "expect": "deny",
+    "input": {
+      "request": {
+        "apiVersion": "harrowquay.platform/v1",
+        "kind": "ActionRequest",
+        "metadata": {
+          "caseId": "CONFORMANCE",
+          "requirement": "AR-PROMO-REBAL-001",
+          "contractVersion": "2.0.0",
+          "idempotencyKey": "CONFORMANCE/publish-delivery-promise/commit",
+          "requestedBy": "spiffe://harrowquay.platform/ns/hq-execution/sa/conformance"
+        },
+        "spec": {
+          "capability": "publish-delivery-promise",
+          "class": "commit",
+          "parameters": {
+            "extendDays": 3
+          },
+          "intentRef": "CONFORMANCE/intent/1",
+          "approvals": [
+            {
+              "role": "merchandising-approver",
+              "by": "tester",
+              "at": "2026-06-01T09:00:00-05:00"
+            },
+            {
+              "role": "transportation-approver",
+              "by": "tester",
+              "at": "2026-06-01T09:00:00-05:00"
+            }
+          ]
+        }
+      },
+      "context": {},
+      "caseTotals": {},
+      "contract": "DC-PROMO-REBAL"
+    }
+  },
+  {
+    "name": "DC-PROMO-REBAL: publish-delivery-promise prepare at every limit is allowed",
+    "expect": "allow",
+    "input": {
+      "request": {
+        "apiVersion": "harrowquay.platform/v1",
+        "kind": "ActionRequest",
+        "metadata": {
+          "caseId": "CONFORMANCE",
+          "requirement": "AR-PROMO-REBAL-001",
+          "contractVersion": "2.0.0",
+          "idempotencyKey": "CONFORMANCE/publish-delivery-promise/prepare",
+          "requestedBy": "spiffe://harrowquay.platform/ns/hq-execution/sa/conformance"
+        },
+        "spec": {
+          "capability": "publish-delivery-promise",
+          "class": "prepare",
+          "parameters": {
+            "extendDays": 3
+          },
+          "intentRef": "CONFORMANCE/intent/1",
+          "approvals": []
+        }
+      },
+      "context": {
+        "inventoryConfidence": 0.9
+      },
+      "caseTotals": {},
+      "contract": "DC-PROMO-REBAL"
+    }
+  },
+  {
+    "name": "DC-PROMO-REBAL: publish-delivery-promise prepare with extendDays over limit is denied",
+    "expect": "deny",
+    "input": {
+      "request": {
+        "apiVersion": "harrowquay.platform/v1",
+        "kind": "ActionRequest",
+        "metadata": {
+          "caseId": "CONFORMANCE",
+          "requirement": "AR-PROMO-REBAL-001",
+          "contractVersion": "2.0.0",
+          "idempotencyKey": "CONFORMANCE/publish-delivery-promise/prepare",
+          "requestedBy": "spiffe://harrowquay.platform/ns/hq-execution/sa/conformance"
+        },
+        "spec": {
+          "capability": "publish-delivery-promise",
+          "class": "prepare",
+          "parameters": {
+            "extendDays": 4
+          },
+          "intentRef": "CONFORMANCE/intent/1",
+          "approvals": []
+        }
+      },
+      "context": {
+        "inventoryConfidence": 0.9
+      },
+      "caseTotals": {},
+      "contract": "DC-PROMO-REBAL"
+    }
+  },
+  {
+    "name": "DC-PROMO-REBAL: publish-delivery-promise prepare without extendDays is denied",
+    "expect": "deny",
+    "input": {
+      "request": {
+        "apiVersion": "harrowquay.platform/v1",
+        "kind": "ActionRequest",
+        "metadata": {
+          "caseId": "CONFORMANCE",
+          "requirement": "AR-PROMO-REBAL-001",
+          "contractVersion": "2.0.0",
+          "idempotencyKey": "CONFORMANCE/publish-delivery-promise/prepare",
+          "requestedBy": "spiffe://harrowquay.platform/ns/hq-execution/sa/conformance"
+        },
+        "spec": {
+          "capability": "publish-delivery-promise",
+          "class": "prepare",
+          "parameters": {},
+          "intentRef": "CONFORMANCE/intent/1",
+          "approvals": []
+        }
+      },
+      "context": {
+        "inventoryConfidence": 0.9
+      },
+      "caseTotals": {},
+      "contract": "DC-PROMO-REBAL"
+    }
+  },
+  {
+    "name": "DC-PROMO-REBAL: get-freight-options read is allowed",
+    "expect": "allow",
+    "input": {
+      "request": {
+        "apiVersion": "harrowquay.platform/v1",
+        "kind": "ActionRequest",
+        "metadata": {
+          "caseId": "CONFORMANCE",
+          "requirement": "AR-PROMO-REBAL-001",
+          "contractVersion": "2.0.0",
+          "idempotencyKey": "CONFORMANCE/get-freight-options/read",
+          "requestedBy": "spiffe://harrowquay.platform/ns/hq-execution/sa/conformance"
+        },
+        "spec": {
+          "capability": "get-freight-options",
+          "class": "read",
+          "parameters": {},
+          "intentRef": "CONFORMANCE/intent/1",
+          "approvals": []
+        }
+      },
+      "context": {
+        "inventoryConfidence": 0.9
+      },
+      "caseTotals": {},
+      "contract": "DC-PROMO-REBAL"
+    }
+  },
+  {
+    "name": "DC-PROMO-REBAL: get-freight-options commit is not in the contract",
+    "expect": "deny",
+    "input": {
+      "request": {
+        "apiVersion": "harrowquay.platform/v1",
+        "kind": "ActionRequest",
+        "metadata": {
+          "caseId": "CONFORMANCE",
+          "requirement": "AR-PROMO-REBAL-001",
+          "contractVersion": "2.0.0",
+          "idempotencyKey": "CONFORMANCE/get-freight-options/commit",
+          "requestedBy": "spiffe://harrowquay.platform/ns/hq-execution/sa/conformance"
+        },
+        "spec": {
+          "capability": "get-freight-options",
+          "class": "commit",
+          "parameters": {},
+          "intentRef": "CONFORMANCE/intent/1",
+          "approvals": [
+            {
+              "role": "merchandising-approver",
+              "by": "tester",
+              "at": "2026-06-01T09:00:00-05:00"
+            },
+            {
+              "role": "transportation-approver",
+              "by": "tester",
+              "at": "2026-06-01T09:00:00-05:00"
+            }
+          ]
+        }
+      },
+      "context": {
+        "inventoryConfidence": 0.9
+      },
+      "caseTotals": {},
+      "contract": "DC-PROMO-REBAL"
+    }
+  },
+  {
+    "name": "DC-PROMO-REBAL: unknown capability is denied",
+    "expect": "deny",
+    "input": {
+      "request": {
+        "apiVersion": "harrowquay.platform/v1",
+        "kind": "ActionRequest",
+        "metadata": {
+          "caseId": "CONFORMANCE",
+          "requirement": "AR-PROMO-REBAL-001",
+          "contractVersion": "2.0.0",
+          "idempotencyKey": "CONFORMANCE/delete-everything/commit",
+          "requestedBy": "spiffe://harrowquay.platform/ns/hq-execution/sa/conformance"
+        },
+        "spec": {
+          "capability": "delete-everything",
+          "class": "commit",
+          "parameters": {},
+          "intentRef": "CONFORMANCE/intent/1",
+          "approvals": [
+            {
+              "role": "merchandising-approver",
+              "by": "tester",
+              "at": "2026-06-01T09:00:00-05:00"
+            },
+            {
+              "role": "transportation-approver",
+              "by": "tester",
+              "at": "2026-06-01T09:00:00-05:00"
+            }
+          ]
+        }
+      },
+      "context": {
+        "inventoryConfidence": 0.9
+      },
+      "caseTotals": {},
+      "contract": "DC-PROMO-REBAL"
+    }
+  },
+  {
+    "name": "DC-PROMO-REBAL: a request under another contract version is denied",
+    "expect": "deny",
+    "input": {
+      "request": {
+        "apiVersion": "harrowquay.platform/v1",
+        "kind": "ActionRequest",
+        "metadata": {
+          "caseId": "CONFORMANCE",
+          "requirement": "AR-PROMO-REBAL-001",
+          "contractVersion": "0.0.1",
+          "idempotencyKey": "CONFORMANCE/get-available-to-promise/read",
+          "requestedBy": "spiffe://harrowquay.platform/ns/hq-execution/sa/conformance"
+        },
+        "spec": {
+          "capability": "get-available-to-promise",
+          "class": "read",
+          "parameters": {},
+          "intentRef": "CONFORMANCE/intent/1",
+          "approvals": []
+        }
+      },
+      "context": {
+        "inventoryConfidence": 0.9
+      },
+      "caseTotals": {},
+      "contract": "DC-PROMO-REBAL"
+    }
+  },
+  {
+    "name": "DC-REPLEN-RELEASE: get-supplier-terms read is allowed",
+    "expect": "allow",
+    "input": {
+      "request": {
+        "apiVersion": "harrowquay.platform/v1",
+        "kind": "ActionRequest",
+        "metadata": {
+          "caseId": "CONFORMANCE",
+          "requirement": "AR-REPLEN-RELEASE-001",
+          "contractVersion": "1.0.0",
+          "idempotencyKey": "CONFORMANCE/get-supplier-terms/read",
+          "requestedBy": "spiffe://harrowquay.platform/ns/hq-execution/sa/conformance"
+        },
+        "spec": {
+          "capability": "get-supplier-terms",
+          "class": "read",
+          "parameters": {},
+          "intentRef": "CONFORMANCE/intent/1",
+          "approvals": []
+        }
+      },
+      "context": {
+        "forecastConfidence": 0.8
+      },
+      "caseTotals": {},
+      "contract": "DC-REPLEN-RELEASE"
+    }
+  },
+  {
+    "name": "DC-REPLEN-RELEASE: get-supplier-terms commit is not in the contract",
+    "expect": "deny",
+    "input": {
+      "request": {
+        "apiVersion": "harrowquay.platform/v1",
+        "kind": "ActionRequest",
+        "metadata": {
+          "caseId": "CONFORMANCE",
+          "requirement": "AR-REPLEN-RELEASE-001",
+          "contractVersion": "1.0.0",
+          "idempotencyKey": "CONFORMANCE/get-supplier-terms/commit",
+          "requestedBy": "spiffe://harrowquay.platform/ns/hq-execution/sa/conformance"
+        },
+        "spec": {
+          "capability": "get-supplier-terms",
+          "class": "commit",
+          "parameters": {},
+          "intentRef": "CONFORMANCE/intent/1",
+          "approvals": []
+        }
+      },
+      "context": {
+        "forecastConfidence": 0.8
+      },
+      "caseTotals": {},
+      "contract": "DC-REPLEN-RELEASE"
+    }
+  },
+  {
+    "name": "DC-REPLEN-RELEASE: create-purchase-order commit at every limit is allowed",
+    "expect": "allow",
+    "input": {
+      "request": {
+        "apiVersion": "harrowquay.platform/v1",
+        "kind": "ActionRequest",
+        "metadata": {
+          "caseId": "CONFORMANCE",
+          "requirement": "AR-REPLEN-RELEASE-001",
+          "contractVersion": "1.0.0",
+          "idempotencyKey": "CONFORMANCE/create-purchase-order/commit",
+          "requestedBy": "spiffe://harrowquay.platform/ns/hq-execution/sa/conformance"
+        },
+        "spec": {
+          "capability": "create-purchase-order",
+          "class": "commit",
+          "parameters": {
+            "orderValueUSD": 25000
+          },
+          "intentRef": "CONFORMANCE/intent/1",
+          "approvals": []
+        }
+      },
+      "context": {
+        "forecastConfidence": 0.8
+      },
+      "caseTotals": {},
+      "contract": "DC-REPLEN-RELEASE"
+    }
+  },
+  {
+    "name": "DC-REPLEN-RELEASE: create-purchase-order commit with orderValueUSD over limit is denied",
+    "expect": "deny",
+    "input": {
+      "request": {
+        "apiVersion": "harrowquay.platform/v1",
+        "kind": "ActionRequest",
+        "metadata": {
+          "caseId": "CONFORMANCE",
+          "requirement": "AR-REPLEN-RELEASE-001",
+          "contractVersion": "1.0.0",
+          "idempotencyKey": "CONFORMANCE/create-purchase-order/commit",
+          "requestedBy": "spiffe://harrowquay.platform/ns/hq-execution/sa/conformance"
+        },
+        "spec": {
+          "capability": "create-purchase-order",
+          "class": "commit",
+          "parameters": {
+            "orderValueUSD": 25001
+          },
+          "intentRef": "CONFORMANCE/intent/1",
+          "approvals": []
+        }
+      },
+      "context": {
+        "forecastConfidence": 0.8
+      },
+      "caseTotals": {},
+      "contract": "DC-REPLEN-RELEASE"
+    }
+  },
+  {
+    "name": "DC-REPLEN-RELEASE: create-purchase-order commit without orderValueUSD is denied",
+    "expect": "deny",
+    "input": {
+      "request": {
+        "apiVersion": "harrowquay.platform/v1",
+        "kind": "ActionRequest",
+        "metadata": {
+          "caseId": "CONFORMANCE",
+          "requirement": "AR-REPLEN-RELEASE-001",
+          "contractVersion": "1.0.0",
+          "idempotencyKey": "CONFORMANCE/create-purchase-order/commit",
+          "requestedBy": "spiffe://harrowquay.platform/ns/hq-execution/sa/conformance"
+        },
+        "spec": {
+          "capability": "create-purchase-order",
+          "class": "commit",
+          "parameters": {},
+          "intentRef": "CONFORMANCE/intent/1",
+          "approvals": []
+        }
+      },
+      "context": {
+        "forecastConfidence": 0.8
+      },
+      "caseTotals": {},
+      "contract": "DC-REPLEN-RELEASE"
+    }
+  },
+  {
+    "name": "DC-REPLEN-RELEASE: create-purchase-order commit taking the case over its orderValueUSD limit is denied",
+    "expect": "deny",
+    "input": {
+      "request": {
+        "apiVersion": "harrowquay.platform/v1",
+        "kind": "ActionRequest",
+        "metadata": {
+          "caseId": "CONFORMANCE",
+          "requirement": "AR-REPLEN-RELEASE-001",
+          "contractVersion": "1.0.0",
+          "idempotencyKey": "CONFORMANCE/create-purchase-order/commit",
+          "requestedBy": "spiffe://harrowquay.platform/ns/hq-execution/sa/conformance"
+        },
+        "spec": {
+          "capability": "create-purchase-order",
+          "class": "commit",
+          "parameters": {
+            "orderValueUSD": 25000
+          },
+          "intentRef": "CONFORMANCE/intent/1",
+          "approvals": []
+        }
+      },
+      "context": {
+        "forecastConfidence": 0.8
+      },
+      "caseTotals": {
+        "orderValueUSD": 25001
+      },
+      "contract": "DC-REPLEN-RELEASE"
+    }
+  },
+  {
+    "name": "DC-REPLEN-RELEASE: create-purchase-order commit with forecastConfidence below minimum is denied",
+    "expect": "deny",
+    "input": {
+      "request": {
+        "apiVersion": "harrowquay.platform/v1",
+        "kind": "ActionRequest",
+        "metadata": {
+          "caseId": "CONFORMANCE",
+          "requirement": "AR-REPLEN-RELEASE-001",
+          "contractVersion": "1.0.0",
+          "idempotencyKey": "CONFORMANCE/create-purchase-order/commit",
+          "requestedBy": "spiffe://harrowquay.platform/ns/hq-execution/sa/conformance"
+        },
+        "spec": {
+          "capability": "create-purchase-order",
+          "class": "commit",
+          "parameters": {
+            "orderValueUSD": 25000
+          },
+          "intentRef": "CONFORMANCE/intent/1",
+          "approvals": []
+        }
+      },
+      "context": {
+        "forecastConfidence": 0.79
+      },
+      "caseTotals": {},
+      "contract": "DC-REPLEN-RELEASE"
+    }
+  },
+  {
+    "name": "DC-REPLEN-RELEASE: create-purchase-order commit without forecastConfidence is denied",
+    "expect": "deny",
+    "input": {
+      "request": {
+        "apiVersion": "harrowquay.platform/v1",
+        "kind": "ActionRequest",
+        "metadata": {
+          "caseId": "CONFORMANCE",
+          "requirement": "AR-REPLEN-RELEASE-001",
+          "contractVersion": "1.0.0",
+          "idempotencyKey": "CONFORMANCE/create-purchase-order/commit",
+          "requestedBy": "spiffe://harrowquay.platform/ns/hq-execution/sa/conformance"
+        },
+        "spec": {
+          "capability": "create-purchase-order",
+          "class": "commit",
+          "parameters": {
+            "orderValueUSD": 25000
+          },
+          "intentRef": "CONFORMANCE/intent/1",
+          "approvals": []
+        }
+      },
+      "context": {},
+      "caseTotals": {},
+      "contract": "DC-REPLEN-RELEASE"
+    }
+  },
+  {
+    "name": "DC-REPLEN-RELEASE: create-purchase-order prepare at every limit is allowed",
+    "expect": "allow",
+    "input": {
+      "request": {
+        "apiVersion": "harrowquay.platform/v1",
+        "kind": "ActionRequest",
+        "metadata": {
+          "caseId": "CONFORMANCE",
+          "requirement": "AR-REPLEN-RELEASE-001",
+          "contractVersion": "1.0.0",
+          "idempotencyKey": "CONFORMANCE/create-purchase-order/prepare",
+          "requestedBy": "spiffe://harrowquay.platform/ns/hq-execution/sa/conformance"
+        },
+        "spec": {
+          "capability": "create-purchase-order",
+          "class": "prepare",
+          "parameters": {
+            "orderValueUSD": 25000
+          },
+          "intentRef": "CONFORMANCE/intent/1",
+          "approvals": []
+        }
+      },
+      "context": {
+        "forecastConfidence": 0.8
+      },
+      "caseTotals": {},
+      "contract": "DC-REPLEN-RELEASE"
+    }
+  },
+  {
+    "name": "DC-REPLEN-RELEASE: create-purchase-order prepare with orderValueUSD over limit is denied",
+    "expect": "deny",
+    "input": {
+      "request": {
+        "apiVersion": "harrowquay.platform/v1",
+        "kind": "ActionRequest",
+        "metadata": {
+          "caseId": "CONFORMANCE",
+          "requirement": "AR-REPLEN-RELEASE-001",
+          "contractVersion": "1.0.0",
+          "idempotencyKey": "CONFORMANCE/create-purchase-order/prepare",
+          "requestedBy": "spiffe://harrowquay.platform/ns/hq-execution/sa/conformance"
+        },
+        "spec": {
+          "capability": "create-purchase-order",
+          "class": "prepare",
+          "parameters": {
+            "orderValueUSD": 25001
+          },
+          "intentRef": "CONFORMANCE/intent/1",
+          "approvals": []
+        }
+      },
+      "context": {
+        "forecastConfidence": 0.8
+      },
+      "caseTotals": {},
+      "contract": "DC-REPLEN-RELEASE"
+    }
+  },
+  {
+    "name": "DC-REPLEN-RELEASE: create-purchase-order prepare without orderValueUSD is denied",
+    "expect": "deny",
+    "input": {
+      "request": {
+        "apiVersion": "harrowquay.platform/v1",
+        "kind": "ActionRequest",
+        "metadata": {
+          "caseId": "CONFORMANCE",
+          "requirement": "AR-REPLEN-RELEASE-001",
+          "contractVersion": "1.0.0",
+          "idempotencyKey": "CONFORMANCE/create-purchase-order/prepare",
+          "requestedBy": "spiffe://harrowquay.platform/ns/hq-execution/sa/conformance"
+        },
+        "spec": {
+          "capability": "create-purchase-order",
+          "class": "prepare",
+          "parameters": {},
+          "intentRef": "CONFORMANCE/intent/1",
+          "approvals": []
+        }
+      },
+      "context": {
+        "forecastConfidence": 0.8
+      },
+      "caseTotals": {},
+      "contract": "DC-REPLEN-RELEASE"
+    }
+  },
+  {
+    "name": "DC-REPLEN-RELEASE: unknown capability is denied",
+    "expect": "deny",
+    "input": {
+      "request": {
+        "apiVersion": "harrowquay.platform/v1",
+        "kind": "ActionRequest",
+        "metadata": {
+          "caseId": "CONFORMANCE",
+          "requirement": "AR-REPLEN-RELEASE-001",
+          "contractVersion": "1.0.0",
+          "idempotencyKey": "CONFORMANCE/delete-everything/commit",
+          "requestedBy": "spiffe://harrowquay.platform/ns/hq-execution/sa/conformance"
+        },
+        "spec": {
+          "capability": "delete-everything",
+          "class": "commit",
+          "parameters": {},
+          "intentRef": "CONFORMANCE/intent/1",
+          "approvals": []
+        }
+      },
+      "context": {
+        "forecastConfidence": 0.8
+      },
+      "caseTotals": {},
+      "contract": "DC-REPLEN-RELEASE"
+    }
+  },
+  {
+    "name": "DC-REPLEN-RELEASE: a request under another contract version is denied",
+    "expect": "deny",
+    "input": {
+      "request": {
+        "apiVersion": "harrowquay.platform/v1",
+        "kind": "ActionRequest",
+        "metadata": {
+          "caseId": "CONFORMANCE",
+          "requirement": "AR-REPLEN-RELEASE-001",
+          "contractVersion": "0.0.1",
+          "idempotencyKey": "CONFORMANCE/get-supplier-terms/read",
+          "requestedBy": "spiffe://harrowquay.platform/ns/hq-execution/sa/conformance"
+        },
+        "spec": {
+          "capability": "get-supplier-terms",
+          "class": "read",
+          "parameters": {},
+          "intentRef": "CONFORMANCE/intent/1",
+          "approvals": []
+        }
+      },
+      "context": {
+        "forecastConfidence": 0.8
+      },
+      "caseTotals": {},
+      "contract": "DC-REPLEN-RELEASE"
+    }
+  }
+]

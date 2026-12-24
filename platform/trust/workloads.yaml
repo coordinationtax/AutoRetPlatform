@@ -1,0 +1,13 @@
+# Platform workloads that are not callers of the capability gateway. Chapter 19.
+# Callers (agents, helpers, workflows, readers, delegates) are in platform/gateway/callers.yaml.
+# Together they are every workload identity SPIRE issues: one SPIFFE ID per service account.
+apiVersion: harrowquay.platform/v1
+kind: Workloads
+trustDomain: harrowquay.platform
+workloads:
+  - {name: capability-gateway, namespace: hq-capability, purpose: checks and records every action; the only workload that holds system credentials}
+  - {name: ledger,             namespace: hq-capability, purpose: the decision ledger (Chapter 11)}
+  - {name: case-service,       namespace: hq-execution,  purpose: cases and their decision clocks (Chapter 13)}
+  - {name: task-service,       namespace: hq-execution,  purpose: approvals and escalations (Chapter 15)}
+  - {name: litellm,            namespace: hq-models,     purpose: the model gateway (Chapter 17)}
+  - {name: debezium,           namespace: hq-enterprise, purpose: change data capture from the estate (Chapter 7)}

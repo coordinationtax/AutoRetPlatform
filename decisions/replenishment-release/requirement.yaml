@@ -1,0 +1,34 @@
+# Architecture requirement for releasing replenishment purchase orders. Level 4:
+# the agent acts on its own, but only within limits finance has written down.
+apiVersion: harrowquay.platform/v1
+kind: ArchitectureRequirement
+metadata:
+  id: AR-REPLEN-RELEASE-001
+  decision: Release replenishment purchase orders for seasonal categories
+  businessOwner: merchandising-director-outdoor
+spec:
+  clockTargets:
+    detection: PT1H
+    context: PT1H
+    decision: PT15M
+    execution: PT1H
+    verification: P3D
+  authority:
+    autonomyLevel: 4
+    capabilityClasses: [read, recommend, prepare, commit]
+    limits:
+      maxOrderValueUSD: 25000
+      maxCaseValueUSD: 50000
+      minForecastConfidence: 0.8
+  context:
+    - fact: demand-forecast-by-sku
+      authority: demand-planning
+      maxAge: PT6H
+    - fact: on-hand-and-on-order
+      authority: warehouse-management
+      maxAge: PT1H
+  fallback:
+    queue: buyers-outdoor
+  evidence:
+    ledger: required
+    clockTimestamps: required

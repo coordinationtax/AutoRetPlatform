@@ -1,0 +1,77 @@
+# A proposed promotion of the rebalancing decision from Level 3 to Level 4,
+# submitted as a minor version. The bump check refuses it: changing autonomy is major.
+apiVersion: harrowquay.platform/v1
+kind: DecisionContract
+metadata:
+  id: DC-PROMO-REBAL
+  version: 1.1.0
+  requirement: AR-PROMO-REBAL-001
+  owner: merchandising-director-home
+  approvals:
+  - role: business-owner
+    by: elena.ruiz
+    at: '2026-06-10T10:00:00-05:00'
+  - role: platform-architecture
+    by: priya.nair
+    at: '2026-06-10T10:05:00-05:00'
+  - role: risk
+    by: risk-office
+    at: '2026-06-10T11:30:00-05:00'
+spec:
+  purpose: Protect promotion sales by moving stock between distribution centers when
+    demand runs ahead of plan.
+  scope:
+    categories:
+    - home
+    locations:
+    - DC-EAST
+    - DC-CENTRAL
+    - DC-WEST
+    channels:
+    - web
+    - stores
+    horizon: P7D
+  contextMinimums:
+    inventoryConfidence: 0.9
+  policy:
+    prohibitions:
+    - Never move stock that is reserved for a confirmed customer order.
+    - Never move stock under a quality hold or recall.
+  authority:
+    autonomyLevel: 4
+    approvers: []
+  tools:
+  - capability: get-available-to-promise
+    classes:
+    - read
+  - capability: get-on-hand-by-dc
+    classes:
+    - read
+  - capability: transfer-inventory
+    classes:
+    - prepare
+    - commit
+    limits:
+      units: 600
+      freightCostUSD: 8000
+  - capability: publish-delivery-promise
+    classes:
+    - prepare
+    - commit
+    limits:
+      extendDays: 3
+  caseLimits:
+    freightCostUSD: 30000
+  verification:
+    event: inventory-received
+    within: P2D
+  escalation:
+    queue: merchandising-planners
+    respondWithin: PT1H
+    triggers:
+    - any limit exceeded
+    - approval not given within the decision interval
+    - policy refusal
+  audit:
+    ledger: required
+    retainYears: 7

@@ -1,0 +1,26 @@
+# Chapter 13: which business events open which cases, and which events verify them.
+# The case starter reads the event stream; one event opens at most one case, and an event
+# for a case that is already open is attached to it instead.
+apiVersion: harrowquay.platform/v1
+kind: CaseTriggers
+triggers:
+  - decision: DC-PROMO-REBAL
+    events: [retail.oms.order.reserved]
+    # The merchandising planners' threshold for the promotion week: available units at the
+    # DC that serves the order's channel, after the reservation.
+    when: {availableBelow: 175}
+    caseId: "PROMO-{date}-{sku}"
+  - decision: DC-REPLEN-RELEASE
+    events: [retail.procurement.po.short-confirmed]
+    when: {inScope: true}          # the SKU's category must be in the contract's scope
+    caseId: "REPLEN-{date}-{sku}"
+  - decision: DC-PROMISE-TRUTH       # Chapter 23: the supply under a committed decision changed
+    events: [retail.procurement.po.short-confirmed]
+    # A case of the rebalancing decision for the same SKU that has not yet committed will recheck its
+    # own premises and decide again (Chapter 14); this decision is for after the commit.
+    when: {inScope: true, unlessDeciding: DC-PROMO-REBAL}
+    caseId: "PROMISE-{date}-{sku}"
+verifications:                     # a contract's verification event, as event types and the key to match
+  inventory-received: {types: [retail.wms.transfer.received], correlate: transfer}
+  promise-published: {types: [retail.oms.promise.published], correlate: sku}
+  purchase-order-acknowledged: {types: [retail.procurement.po.confirmed, retail.procurement.po.short-confirmed], correlate: po}

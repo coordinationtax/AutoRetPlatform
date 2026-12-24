@@ -1,0 +1,8 @@
+# Escalation queues: who works each one, and who is paged when nobody claims a task in time.
+# Every decision contract's escalation.queue must be here (`make tasks-check`). Chapter 15.
+apiVersion: harrowquay.platform/v1
+kind: TaskQueues
+queues:
+  merchandising-planners: {members: [elena.ruiz, marcus.hale], lead: elena.ruiz}
+  buyers-outdoor: {members: [ana.torres], lead: ana.torres}
+  platform-oncall: {members: [priya.nair, sam.okafor], lead: priya.nair}    # failed compensations (Chapter 14)

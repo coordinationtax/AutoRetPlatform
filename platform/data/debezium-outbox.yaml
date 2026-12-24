@@ -1,0 +1,37 @@
+# Generated from platform/data/truths.yaml by `make truths`. Do not edit by hand.
+apiVersion: kafka.strimzi.io/v1
+kind: KafkaConnector
+metadata:
+  name: retail-estate-outbox
+  namespace: hq-enterprise
+  labels:
+    strimzi.io/cluster: harrowquay-connect
+    app.kubernetes.io/part-of: harrowquay
+spec:
+  class: io.debezium.connector.postgresql.PostgresConnector
+  tasksMax: 1
+  config:
+    database.hostname: retail-estate-db.hq-estate.svc
+    database.port: 5432
+    database.dbname: estate
+    database.user: ${secrets:hq-enterprise/estate-cdc:username}
+    database.password: ${secrets:hq-enterprise/estate-cdc:password}
+    plugin.name: pgoutput
+    topic.prefix: retail-estate
+    table.include.list: public.outbox
+    tombstones.on.delete: false
+    transforms: outbox,specversion,contenttype
+    transforms.outbox.type: io.debezium.transforms.outbox.EventRouter
+    transforms.outbox.table.field.event.id: id
+    transforms.outbox.table.field.event.key: subject
+    transforms.outbox.table.field.event.payload: data
+    transforms.outbox.table.expand.json.payload: true
+    transforms.outbox.route.by.field: domain
+    transforms.outbox.route.topic.replacement: retail.${routedByValue}
+    transforms.outbox.table.fields.additional.placement: id:header:ce_id,type:header:ce_type,source:header:ce_source,subject:header:ce_subject,time:header:ce_time
+    transforms.specversion.type: org.apache.kafka.connect.transforms.InsertHeader
+    transforms.specversion.header: ce_specversion
+    transforms.specversion.value.literal: '1.0'
+    transforms.contenttype.type: org.apache.kafka.connect.transforms.InsertHeader
+    transforms.contenttype.header: content-type
+    transforms.contenttype.value.literal: application/json

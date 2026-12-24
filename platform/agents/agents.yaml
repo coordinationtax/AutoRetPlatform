@@ -1,0 +1,46 @@
+# The agents Harrowquay runs, one per decision contract. Chapter 16.
+# An agent is a graph (tools/harrowquay_tools/agent_runtime.py), a model alias, instructions and a budget.
+# What it may touch is not here: the tool server derives its tools from the contract (Chapter 12).
+# A helper answers other agents' questions over A2A and never proposes (Chapter 18). `delegates`
+# names the helpers' skills an agent may ask; `skills` names what a helper offers and to whom.
+apiVersion: harrowquay.platform/v1
+kind: AgentSet
+agents:
+  promo-rebalance-agent:
+    decision: DC-PROMO-REBAL
+    model: planner                 # an alias the model gateway serves (Chapter 17); the lab serves it with LabModel
+    instructions: prompts/promo-rebalance.md
+    budget: {steps: 24, modelCalls: 6, repairs: 2}
+    delegates: [freight-agent/freight-options]
+  replenishment-agent:
+    decision: DC-REPLEN-RELEASE
+    model: planner
+    instructions: prompts/replenishment.md
+    budget: {steps: 24, modelCalls: 6, repairs: 2}
+  promise-truth-agent:
+    decision: DC-PROMISE-TRUTH       # Chapter 23
+    model: planner
+    instructions: prompts/promise-truth.md
+    budget: {steps: 12, modelCalls: 4, repairs: 2}
+  freight-agent:
+    kind: helper
+    model: planner
+    instructions: prompts/freight.md
+    budget: {steps: 12, modelCalls: 3, repairs: 1}
+    skills:
+      - id: freight-options
+        description: Freight services on a lane, with cost and arrival for a number of units, and which one to use.
+        input:
+          type: object
+          required: [origin, destination, units]
+          additionalProperties: false
+          properties:
+            origin: {type: string}
+            destination: {type: string}
+            units: {type: integer, minimum: 1, maximum: 5000}
+        reads: [get-freight-options]
+        askedBy: [promo-rebalance-agent]
+delegation:                        # platform-wide limits on asking (Chapter 18)
+  maxDepth: 1                      # a helper may not ask another agent
+  maxPerRun: 2                     # questions one agent run may ask
+  expiresSeconds: 300              # a delegation token's life

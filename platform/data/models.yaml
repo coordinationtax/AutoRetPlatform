@@ -1,0 +1,69 @@
+# Chapter 8: the models between raw events and business measures, and the contract each keeps.
+# One file, three outputs (make meaning): dbt models and tests for Trino in production,
+# SQLite SQL for the lab lakehouse, and the lineage graph. Column tests are the data contract.
+apiVersion: harrowquay.platform/v1
+kind: ModelCatalog
+metadata:
+  name: retail
+  version: 0.8.0
+
+sources:
+  raw_events:
+    table: events
+    dbt: {source: retail_raw, table: events}
+    truth: analytical
+    description: Every business event, as published (Chapter 7).
+  master_products:
+    table: master_products
+    dbt: {source: retail_master, table: products}
+    truth: master
+    estateTable: products
+    columns: [sku, name, category, unit_cost, unit_price]
+    description: The product master, owned by merchandising.
+  master_locations:
+    table: master_locations
+    dbt: {source: retail_master, table: locations}
+    truth: master
+    estateTable: locations
+    columns: [id, kind, serves_channel]
+    description: The location master, owned by network planning.
+
+models:
+  - name: stg_order_lines
+    layer: staging
+    description: One row per customer order line, reserved or backordered, each event counted once.
+    from: raw_events
+    eventTypes:
+      retail.oms.order.reserved: reserved
+      retail.oms.order.backordered: backordered
+    columns:
+      - {name: order_id,   json: order,    type: varchar, tests: [not_null, unique]}
+      - {name: sku,        json: sku,      type: varchar, tests: [not_null, {relationships: master_products.sku}]}
+      - {name: location,   json: location, type: varchar, tests: [not_null, {relationships: master_locations.id}]}
+      - {name: channel,    json: channel,  type: varchar, tests: [not_null, {accepted_values: [web, stores]}]}
+      - {name: quantity,   json: quantity, type: integer, tests: [not_null]}
+      - {name: status,     status: true,   type: varchar, tests: [not_null, {accepted_values: [reserved, backordered]}]}
+      - {name: event_time, field: event_time, type: timestamp, tests: [not_null]}
+      - {name: event_id,   field: event_id, type: varchar, tests: [not_null, unique]}
+
+  - name: fct_order_lines
+    layer: mart
+    description: Order lines with the product master's price and cost at the time of loading.
+    refs: [stg_order_lines, master_products]
+    sql: |
+      SELECT l.order_id, l.sku, l.location, l.channel, l.quantity, l.status, l.event_time,
+             p.category, p.unit_price, p.unit_cost, p.unit_price - p.unit_cost AS unit_margin
+      FROM {{ stg_order_lines }} l
+      JOIN {{ master_products }} p ON p.sku = l.sku
+    columns:
+      - {name: order_id,    type: varchar, tests: [not_null, unique]}
+      - {name: sku,         type: varchar, tests: [not_null]}
+      - {name: location,    type: varchar, tests: [not_null]}
+      - {name: channel,     type: varchar, tests: [not_null]}
+      - {name: quantity,    type: integer, tests: [not_null]}
+      - {name: status,      type: varchar, tests: [not_null]}
+      - {name: event_time,  type: timestamp, tests: [not_null]}
+      - {name: category,    type: varchar, tests: [not_null]}
+      - {name: unit_price,  type: double,  tests: [not_null]}
+      - {name: unit_cost,   type: double,  tests: [not_null]}
+      - {name: unit_margin, type: double,  tests: [not_null]}

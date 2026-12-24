@@ -1,0 +1,13 @@
+# Generated from platform/data/models.yaml and measures.yaml by `make meaning`. Do not edit by hand.
+name: harrowquay_retail
+version: 0.8.0
+config-version: 2
+profile: harrowquay
+model-paths:
+- models
+models:
+  harrowquay_retail:
+    staging:
+      +materialized: view
+    marts:
+      +materialized: table

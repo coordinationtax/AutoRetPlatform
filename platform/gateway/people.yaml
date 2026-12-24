@@ -1,0 +1,13 @@
+# People and the roles they hold, as the gateway sees them. In production these are
+# groups in the human identity provider (Keycloak); the lab keeps them here.
+# Chapter 11.
+apiVersion: harrowquay.platform/v1
+kind: GatewayPeople
+people:
+  elena.ruiz: [merchandising-approver]
+  tom.becker: [transportation-approver]
+  marcus.hale: [transportation-approver, merchandising-approver]
+  ana.torres: []                       # outdoor buyer; works the buyers-outdoor queue (Chapter 15)
+  sam.okafor: []                       # data engineering; owns the systems-of-record credentials (Chapter 19)
+  grace.lin: [suspend-decisions]
+  priya.nair: [suspend-decisions, platform-admin]   # leads the platform team (Chapter 19)

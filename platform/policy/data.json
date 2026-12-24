@@ -1,0 +1,124 @@
+{
+  "harrowquay": {
+    "contracts": {
+      "DC-PROMISE-TRUTH": {
+        "approvers": [],
+        "autonomyLevel": 4,
+        "capabilities": {
+          "get-available-to-promise": {
+            "classes": [
+              "read"
+            ],
+            "limits": {}
+          },
+          "publish-delivery-promise": {
+            "classes": [
+              "commit",
+              "prepare"
+            ],
+            "limits": {
+              "extendDays": 3
+            }
+          }
+        },
+        "caseLimits": {
+          "extendDays": 3
+        },
+        "contextMinimums": {
+          "inventoryConfidence": 0.9
+        },
+        "contract": "DC-PROMISE-TRUTH",
+        "escalationQueue": "merchandising-planners",
+        "requirement": "AR-PROMISE-TRUTH-001",
+        "version": "1.0.0"
+      },
+      "DC-PROMO-REBAL": {
+        "approvers": [
+          "merchandising-approver",
+          "transportation-approver"
+        ],
+        "autonomyLevel": 3,
+        "capabilities": {
+          "get-available-to-promise": {
+            "classes": [
+              "read"
+            ],
+            "limits": {}
+          },
+          "get-freight-options": {
+            "classes": [
+              "read"
+            ],
+            "limits": {}
+          },
+          "get-on-hand-by-dc": {
+            "classes": [
+              "read"
+            ],
+            "limits": {}
+          },
+          "publish-delivery-promise": {
+            "classes": [
+              "commit",
+              "prepare"
+            ],
+            "limits": {
+              "extendDays": 3
+            }
+          },
+          "transfer-inventory": {
+            "classes": [
+              "commit",
+              "prepare"
+            ],
+            "limits": {
+              "freightCostUSD": 20000,
+              "units": 1000
+            }
+          }
+        },
+        "caseLimits": {
+          "freightCostUSD": 30000
+        },
+        "contextMinimums": {
+          "inventoryConfidence": 0.9
+        },
+        "contract": "DC-PROMO-REBAL",
+        "escalationQueue": "merchandising-planners",
+        "requirement": "AR-PROMO-REBAL-001",
+        "version": "2.0.0"
+      },
+      "DC-REPLEN-RELEASE": {
+        "approvers": [],
+        "autonomyLevel": 4,
+        "capabilities": {
+          "create-purchase-order": {
+            "classes": [
+              "commit",
+              "prepare"
+            ],
+            "limits": {
+              "orderValueUSD": 25000
+            }
+          },
+          "get-supplier-terms": {
+            "classes": [
+              "read"
+            ],
+            "limits": {}
+          }
+        },
+        "caseLimits": {
+          "orderValueUSD": 50000
+        },
+        "contextMinimums": {
+          "forecastConfidence": 0.8
+        },
+        "contract": "DC-REPLEN-RELEASE",
+        "escalationQueue": "buyers-outdoor",
+        "requirement": "AR-REPLEN-RELEASE-001",
+        "version": "1.0.0"
+      }
+    }
+  }
+}

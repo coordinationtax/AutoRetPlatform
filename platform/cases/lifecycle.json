@@ -1,0 +1,21 @@
+{
+  "description": "The case lifecycle. Chapters 13 and 14. Read by the Python lab (tools/harrowquay_tools/cases.py) and by the Go case service (services/cases); the tests hold both to it.",
+  "initial": "opened",
+  "states": {
+    "opened":            {"next": ["gathering-context", "escalated"]},
+    "gathering-context": {"next": ["deciding", "escalated"]},
+    "deciding":          {"next": ["awaiting-approval", "committing", "closed", "escalated"]},
+    "awaiting-approval": {"next": ["committing", "deciding", "escalated"]},
+    "committing":        {"next": ["verifying", "escalated"]},
+    "verifying":         {"next": ["closed", "escalated"]},
+    "closed":            {"next": [], "outcomes": ["verified", "no-action"]},
+    "escalated":         {"next": []}
+  },
+  "stamps": {
+    "deciding": "context_ready",
+    "committing": "decision_made",
+    "verifying": "actions_committed",
+    "closed:verified": "outcome_verified",
+    "closed:no-action": "decision_made"
+  }
+}

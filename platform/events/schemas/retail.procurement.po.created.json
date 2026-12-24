@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.harrowquay.platform/events/retail.procurement.po.created/v1.json",
+  "title": "retail.procurement.po.created",
+  "description": "A purchase order was sent to a supplier.",
+  "type": "object",
+  "required": [
+    "po",
+    "supplier",
+    "sku",
+    "quantity",
+    "valueUSD",
+    "destination",
+    "due"
+  ],
+  "properties": {
+    "po": {
+      "type": "string"
+    },
+    "supplier": {
+      "type": "string"
+    },
+    "sku": {
+      "type": "string"
+    },
+    "quantity": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "valueUSD": {
+      "type": "number",
+      "minimum": 0
+    },
+    "destination": {
+      "type": "string"
+    },
+    "due": {
+      "type": "string",
+      "format": "date"
+    }
+  }
+}

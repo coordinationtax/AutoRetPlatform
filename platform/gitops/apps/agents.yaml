@@ -1,0 +1,38 @@
+# Chapter 6: one Application per folder under agents/, created by the new-agent golden path.
+# Adding a folder in a merged pull request deploys the agent; deleting it removes the agent.
+apiVersion: argoproj.io/v1alpha1
+kind: ApplicationSet
+metadata:
+  name: harrowquay-agents
+  namespace: argocd
+  annotations:
+    argocd.argoproj.io/sync-wave: '2'
+spec:
+  goTemplate: true
+  goTemplateOptions: ["missingkey=error"]
+  generators:
+  - git:
+      repoURL: https://github.com/your-org/harrowquay.git
+      revision: main
+      directories:
+      - path: agents/*
+  template:
+    metadata:
+      name: 'agent-{{.path.basename}}'
+      labels:
+        harrowquay.platform/kind: agent
+    spec:
+      project: default
+      source:
+        repoURL: https://github.com/your-org/harrowquay.git
+        targetRevision: main
+        path: '{{.path.path}}'
+      destination:
+        server: https://kubernetes.default.svc
+        namespace: hq-intelligence
+      syncPolicy:
+        automated:
+          prune: true
+          selfHeal: true
+        syncOptions:
+        - ServerSideApply=true

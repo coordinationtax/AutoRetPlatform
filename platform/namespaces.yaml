@@ -1,0 +1,84 @@
+# Generated from platform/blueprint.yaml by `make namespaces`. Do not edit by hand.
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: hq-foundation
+  labels:
+    app.kubernetes.io/part-of: harrowquay
+    harrowquay.platform/plane: foundation
+    harrowquay.platform/tide: none
+    pod-security.kubernetes.io/enforce: restricted
+    pod-security.kubernetes.io/warn: restricted
+    istio.io/dataplane-mode: ambient
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: hq-enterprise
+  labels:
+    app.kubernetes.io/part-of: harrowquay
+    harrowquay.platform/plane: enterprise
+    harrowquay.platform/tide: Enterprise
+    pod-security.kubernetes.io/enforce: restricted
+    pod-security.kubernetes.io/warn: restricted
+    istio.io/dataplane-mode: ambient
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: hq-capability
+  labels:
+    app.kubernetes.io/part-of: harrowquay
+    harrowquay.platform/plane: capability
+    harrowquay.platform/tide: Deliver
+    pod-security.kubernetes.io/enforce: restricted
+    pod-security.kubernetes.io/warn: restricted
+    istio.io/dataplane-mode: ambient
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: hq-execution
+  labels:
+    app.kubernetes.io/part-of: harrowquay
+    harrowquay.platform/plane: execution
+    harrowquay.platform/tide: Initiate
+    pod-security.kubernetes.io/enforce: restricted
+    pod-security.kubernetes.io/warn: restricted
+    istio.io/dataplane-mode: ambient
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: hq-intelligence
+  labels:
+    app.kubernetes.io/part-of: harrowquay
+    harrowquay.platform/plane: intelligence
+    harrowquay.platform/tide: Think
+    pod-security.kubernetes.io/enforce: restricted
+    pod-security.kubernetes.io/warn: restricted
+    istio.io/dataplane-mode: ambient
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: hq-trust
+  labels:
+    app.kubernetes.io/part-of: harrowquay
+    harrowquay.platform/plane: trust
+    harrowquay.platform/tide: Governance
+    pod-security.kubernetes.io/enforce: restricted
+    pod-security.kubernetes.io/warn: restricted
+    istio.io/dataplane-mode: ambient
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: hq-estate
+  labels:
+    app.kubernetes.io/part-of: harrowquay
+    harrowquay.platform/plane: enterprise
+    harrowquay.platform/tide: Enterprise
+    pod-security.kubernetes.io/enforce: restricted
+    pod-security.kubernetes.io/warn: restricted
+    istio.io/dataplane-mode: ambient

@@ -1,0 +1,6 @@
+{"case_id": "PROMO-20260601-HOME-114-REPLAY", "requirement": "AR-PROMO-REBAL-001", "event": "change_observed", "at": "2026-06-01T08:02:00-05:00", "note": "Illustrative replay of Monday on the platform"}
+{"case_id": "PROMO-20260601-HOME-114-REPLAY", "requirement": "AR-PROMO-REBAL-001", "event": "event_registered", "at": "2026-06-01T08:10:00-05:00"}
+{"case_id": "PROMO-20260601-HOME-114-REPLAY", "requirement": "AR-PROMO-REBAL-001", "event": "context_ready", "at": "2026-06-01T08:25:00-05:00"}
+{"case_id": "PROMO-20260601-HOME-114-REPLAY", "requirement": "AR-PROMO-REBAL-001", "event": "decision_made", "at": "2026-06-01T09:05:00-05:00"}
+{"case_id": "PROMO-20260601-HOME-114-REPLAY", "requirement": "AR-PROMO-REBAL-001", "event": "actions_committed", "at": "2026-06-01T11:40:00-05:00"}
+{"case_id": "PROMO-20260601-HOME-114-REPLAY", "requirement": "AR-PROMO-REBAL-001", "event": "outcome_verified", "at": "2026-06-02T06:40:00-05:00"}

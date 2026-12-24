@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "harrowquay-tools"
+version = "0.1.0"
+description = "Command-line tools for the Harrowquay reference platform"
+requires-python = ">=3.11"
+license = "Apache-2.0"
+dependencies = ["PyYAML>=6.0", "jsonschema>=4.18"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+# Chapter 12: the tool server on the wire (Model Context Protocol over streamable HTTP)
+mcp = ["mcp>=2.3", "uvicorn>=0.30"]
+# Chapter 13: run the decision workflow on Temporal instead of the lab engine
+temporal = ["temporalio>=1.7"]
+# Chapter 16: the agent graph on LangGraph, with PostgreSQL checkpoints
+agents = ["langgraph>=1.2,<2", "langgraph-checkpoint-postgres>=2"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+# Only these two folders are Python packages; everything else in the repository is configuration and data.
+[tool.setuptools]
+packages = ["harrowquay_tools", "harrowquay_estate"]
+
+[tool.setuptools.package-dir]
+harrowquay_tools = "tools/harrowquay_tools"
+harrowquay_estate = "estate/harrowquay_estate"

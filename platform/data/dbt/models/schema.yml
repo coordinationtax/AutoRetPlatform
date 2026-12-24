@@ -1,0 +1,112 @@
+# Generated from platform/data/models.yaml and measures.yaml by `make meaning`. Do not edit by hand.
+version: 2
+models:
+- name: stg_order_lines
+  description: One row per customer order line, reserved or backordered, each event counted once.
+  config:
+    contract:
+      enforced: true
+  columns:
+  - name: order_id
+    data_type: varchar
+    data_tests:
+    - not_null
+    - unique
+  - name: sku
+    data_type: varchar
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: source('retail_master', 'products')
+          field: sku
+  - name: location
+    data_type: varchar
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: source('retail_master', 'locations')
+          field: id
+  - name: channel
+    data_type: varchar
+    data_tests:
+    - not_null
+    - accepted_values:
+        arguments:
+          values:
+          - web
+          - stores
+  - name: quantity
+    data_type: integer
+    data_tests:
+    - not_null
+  - name: status
+    data_type: varchar
+    data_tests:
+    - not_null
+    - accepted_values:
+        arguments:
+          values:
+          - reserved
+          - backordered
+  - name: event_time
+    data_type: timestamp(6) with time zone
+    data_tests:
+    - not_null
+  - name: event_id
+    data_type: varchar
+    data_tests:
+    - not_null
+    - unique
+- name: fct_order_lines
+  description: Order lines with the product master's price and cost at the time of loading.
+  config:
+    contract:
+      enforced: true
+  columns:
+  - name: order_id
+    data_type: varchar
+    data_tests:
+    - not_null
+    - unique
+  - name: sku
+    data_type: varchar
+    data_tests:
+    - not_null
+  - name: location
+    data_type: varchar
+    data_tests:
+    - not_null
+  - name: channel
+    data_type: varchar
+    data_tests:
+    - not_null
+  - name: quantity
+    data_type: integer
+    data_tests:
+    - not_null
+  - name: status
+    data_type: varchar
+    data_tests:
+    - not_null
+  - name: event_time
+    data_type: timestamp(6) with time zone
+    data_tests:
+    - not_null
+  - name: category
+    data_type: varchar
+    data_tests:
+    - not_null
+  - name: unit_price
+    data_type: double
+    data_tests:
+    - not_null
+  - name: unit_cost
+    data_type: double
+    data_tests:
+    - not_null
+  - name: unit_margin
+    data_type: double
+    data_tests:
+    - not_null

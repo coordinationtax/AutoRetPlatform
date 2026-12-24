@@ -1,0 +1,11 @@
+# A three-node Kubernetes cluster for the Harrowquay lab, created with kind.
+#   kind create cluster --config lab/kind-config.yaml
+kind: Cluster
+apiVersion: kind.x-k8s.io/v1alpha4
+name: harrowquay-lab
+nodes:
+  - role: control-plane
+  - role: worker
+    labels: {harrowquay.platform/pool: platform}
+  - role: worker
+    labels: {harrowquay.platform/pool: estate}

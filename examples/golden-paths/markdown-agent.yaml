@@ -1,0 +1,5 @@
+name: markdown-agent
+decision: markdown-release
+owner: pricing-team
+image: registry.local/pricing/markdown-agent
+version: 0.1.0

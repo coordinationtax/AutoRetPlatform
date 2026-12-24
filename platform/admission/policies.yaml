@@ -1,0 +1,138 @@
+# Generated from platform/blueprint.yaml by `make admission`. Do not edit by hand.
+apiVersion: admissionregistration.k8s.io/v1
+kind: ValidatingAdmissionPolicy
+metadata:
+  name: harrowquay-require-component-label
+spec:
+  failurePolicy: Fail
+  matchConstraints:
+    resourceRules:
+    - apiGroups:
+      - ''
+      apiVersions:
+      - v1
+      operations:
+      - CREATE
+      - UPDATE
+      resources:
+      - pods
+  validations:
+  - expression: has(object.metadata.labels) && 'harrowquay.platform/component' in object.metadata.labels && 'app.kubernetes.io/name' in object.metadata.labels
+    message: every Harrowquay pod needs the harrowquay.platform/component and app.kubernetes.io/name labels
+---
+apiVersion: admissionregistration.k8s.io/v1
+kind: ValidatingAdmissionPolicyBinding
+metadata:
+  name: harrowquay-require-component-label
+spec:
+  policyName: harrowquay-require-component-label
+  validationActions:
+  - Deny
+  matchResources:
+    namespaceSelector:
+      matchLabels:
+        app.kubernetes.io/part-of: harrowquay
+---
+apiVersion: admissionregistration.k8s.io/v1
+kind: ValidatingAdmissionPolicy
+metadata:
+  name: harrowquay-component-in-its-plane
+spec:
+  failurePolicy: Fail
+  matchConstraints:
+    resourceRules:
+    - apiGroups:
+      - ''
+      apiVersions:
+      - v1
+      operations:
+      - CREATE
+      - UPDATE
+      resources:
+      - pods
+  validations:
+  - expression: '!has(object.metadata.labels) || !(''harrowquay.platform/component'' in object.metadata.labels) || (object.metadata.labels[''harrowquay.platform/component''] in {''agent-memory'': ''hq-intelligence'', ''agent-protocol'': ''hq-capability'', ''agent-runtime'': ''hq-intelligence'', ''capability-gateway'': ''hq-capability'', ''case-service'': ''hq-execution'', ''change-capture'': ''hq-enterprise'', ''context-service'': ''hq-intelligence'', ''data-quality'': ''hq-enterprise'', ''decision-ledger'': ''hq-trust'', ''developer-portal'': ''hq-foundation'', ''durable-workflows'': ''hq-execution'', ''evaluation'': ''hq-trust'', ''event-backbone'': ''hq-capability'', ''guardrails'': ''hq-trust'', ''human-identity'': ''hq-trust'', ''human-tasks'': ''hq-execution'', ''lakehouse'': ''hq-enterprise'', ''metadata'': ''hq-enterprise'', ''model-gateway'': ''hq-intelligence'', ''model-serving'': ''hq-intelligence'', ''observability'': ''hq-trust'', ''policy-engine'': ''hq-trust'', ''registry'':
+      ''hq-intelligence'', ''schema-registry'': ''hq-capability'', ''secrets'': ''hq-trust'', ''semantic-layer'': ''hq-enterprise'', ''streaming'': ''hq-enterprise'', ''systems-of-record'': ''hq-estate'', ''tool-server'': ''hq-capability'', ''workload-identity'': ''hq-trust''} && {''agent-memory'': ''hq-intelligence'', ''agent-protocol'': ''hq-capability'', ''agent-runtime'': ''hq-intelligence'', ''capability-gateway'': ''hq-capability'', ''case-service'': ''hq-execution'', ''change-capture'': ''hq-enterprise'', ''context-service'': ''hq-intelligence'', ''data-quality'': ''hq-enterprise'', ''decision-ledger'': ''hq-trust'', ''developer-portal'': ''hq-foundation'', ''durable-workflows'': ''hq-execution'', ''evaluation'': ''hq-trust'', ''event-backbone'': ''hq-capability'', ''guardrails'': ''hq-trust'', ''human-identity'': ''hq-trust'', ''human-tasks'': ''hq-execution'', ''lakehouse'': ''hq-enterprise'', ''metadata'': ''hq-enterprise'', ''model-gateway'': ''hq-intelligence'', ''model-serving'':
+      ''hq-intelligence'', ''observability'': ''hq-trust'', ''policy-engine'': ''hq-trust'', ''registry'': ''hq-intelligence'', ''schema-registry'': ''hq-capability'', ''secrets'': ''hq-trust'', ''semantic-layer'': ''hq-enterprise'', ''streaming'': ''hq-enterprise'', ''systems-of-record'': ''hq-estate'', ''tool-server'': ''hq-capability'', ''workload-identity'': ''hq-trust''}[object.metadata.labels[''harrowquay.platform/component'']] == namespaceObject.metadata.name)'
+    message: a component may only run in the namespace the blueprint assigns it
+---
+apiVersion: admissionregistration.k8s.io/v1
+kind: ValidatingAdmissionPolicyBinding
+metadata:
+  name: harrowquay-component-in-its-plane
+spec:
+  policyName: harrowquay-component-in-its-plane
+  validationActions:
+  - Deny
+  matchResources:
+    namespaceSelector:
+      matchLabels:
+        app.kubernetes.io/part-of: harrowquay
+---
+apiVersion: admissionregistration.k8s.io/v1
+kind: ValidatingAdmissionPolicy
+metadata:
+  name: harrowquay-pinned-images
+spec:
+  failurePolicy: Fail
+  matchConstraints:
+    resourceRules:
+    - apiGroups:
+      - ''
+      apiVersions:
+      - v1
+      operations:
+      - CREATE
+      - UPDATE
+      resources:
+      - pods
+  validations:
+  - expression: object.spec.containers.all(c, c.image.contains(':') && !c.image.endsWith(':latest')) && (!has(object.spec.initContainers) || object.spec.initContainers.all(c, c.image.contains(':') && !c.image.endsWith(':latest')))
+    message: images must be pinned to a tag or digest other than latest
+---
+apiVersion: admissionregistration.k8s.io/v1
+kind: ValidatingAdmissionPolicyBinding
+metadata:
+  name: harrowquay-pinned-images
+spec:
+  policyName: harrowquay-pinned-images
+  validationActions:
+  - Deny
+  matchResources:
+    namespaceSelector:
+      matchLabels:
+        app.kubernetes.io/part-of: harrowquay
+---
+apiVersion: admissionregistration.k8s.io/v1
+kind: ValidatingAdmissionPolicy
+metadata:
+  name: harrowquay-memory-limits
+spec:
+  failurePolicy: Fail
+  matchConstraints:
+    resourceRules:
+    - apiGroups:
+      - ''
+      apiVersions:
+      - v1
+      operations:
+      - CREATE
+      - UPDATE
+      resources:
+      - pods
+  validations:
+  - expression: object.spec.containers.all(c, has(c.resources) && has(c.resources.limits) && 'memory' in c.resources.limits) && (!has(object.spec.initContainers) || object.spec.initContainers.all(c, has(c.resources) && has(c.resources.limits) && 'memory' in c.resources.limits))
+    message: every container needs a memory limit
+---
+apiVersion: admissionregistration.k8s.io/v1
+kind: ValidatingAdmissionPolicyBinding
+metadata:
+  name: harrowquay-memory-limits
+spec:
+  policyName: harrowquay-memory-limits
+  validationActions:
+  - Deny
+  matchResources:
+    namespaceSelector:
+      matchLabels:
+        app.kubernetes.io/part-of: harrowquay

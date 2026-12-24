@@ -1,0 +1,54 @@
+{
+  "name": "freight-agent",
+  "description": "Harrowquay helper agent. It answers questions from other agents with quoted evidence, reads only get-freight-options, and never proposes or changes anything.",
+  "version": "1.0.0",
+  "provider": {
+    "organization": "Harrowquay reference platform",
+    "url": "https://harrowquay.platform"
+  },
+  "supportedInterfaces": [
+    {
+      "url": "https://freight-agent.hq-intelligence.svc.cluster.local/a2a",
+      "protocolBinding": "JSONRPC",
+      "protocolVersion": "1.0"
+    }
+  ],
+  "capabilities": {
+    "streaming": false,
+    "pushNotifications": false
+  },
+  "defaultInputModes": [
+    "application/json"
+  ],
+  "defaultOutputModes": [
+    "application/json"
+  ],
+  "skills": [
+    {
+      "id": "freight-options",
+      "name": "freight-options",
+      "description": "Freight services on a lane, with cost and arrival for a number of units, and which one to use. Asked by promo-rebalance-agent.",
+      "tags": [
+        "helper",
+        "read-only",
+        "retail"
+      ]
+    }
+  ],
+  "securitySchemes": {
+    "spire": {
+      "openIdConnectSecurityScheme": {
+        "openIdConnectUrl": "https://oidc.harrowquay.platform/.well-known/openid-configuration"
+      }
+    }
+  },
+  "securityRequirements": [
+    {
+      "schemes": {
+        "spire": {
+          "list": []
+        }
+      }
+    }
+  ]
+}

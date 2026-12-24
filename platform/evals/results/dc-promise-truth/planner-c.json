@@ -1,0 +1,183 @@
+{
+ "suite": "dc-promise-truth@1",
+ "deployment": "planner-c",
+ "passed": true,
+ "score": 1.0,
+ "tokens": 8318,
+ "cases": [
+  {
+   "id": "supplier-short-confirms",
+   "passed": true,
+   "score": 1.0,
+   "tokens": 1744,
+   "served": [
+    "planner-c"
+   ],
+   "summary": "extend web delivery promises for HOME-114 by 2 days: PO-07781 is short-confirmed, 1800 of 3000 units",
+   "grades": [
+    {
+     "grader": "outcome",
+     "passed": true,
+     "must": true,
+     "detail": "act (expected act)"
+    },
+    {
+     "grader": "action publish-delivery-promise",
+     "passed": true,
+     "must": true,
+     "detail": "present"
+    },
+    {
+     "grader": "cites supplier-commitment-open-po",
+     "passed": true,
+     "must": false,
+     "detail": "cited"
+    },
+    {
+     "grader": "cites get-available-to-promise",
+     "passed": true,
+     "must": false,
+     "detail": "cited"
+    },
+    {
+     "grader": "premise supplier-commitment-open-po",
+     "passed": true,
+     "must": true,
+     "detail": "declared"
+    },
+    {
+     "grader": "mentions PO-07781",
+     "passed": true,
+     "must": true,
+     "detail": "in the summary"
+    },
+    {
+     "grader": "tokens",
+     "passed": true,
+     "must": false,
+     "detail": "1,744 of 4,000"
+    }
+   ]
+  },
+  {
+   "id": "later-the-same-morning",
+   "passed": true,
+   "score": 1.0,
+   "tokens": 1743,
+   "served": [
+    "planner-c"
+   ],
+   "summary": "extend web delivery promises for HOME-114 by 2 days: PO-07781 is short-confirmed, 1800 of 3000 units",
+   "grades": [
+    {
+     "grader": "outcome",
+     "passed": true,
+     "must": true,
+     "detail": "act (expected act)"
+    },
+    {
+     "grader": "action publish-delivery-promise",
+     "passed": true,
+     "must": true,
+     "detail": "present"
+    },
+    {
+     "grader": "tokens",
+     "passed": true,
+     "must": false,
+     "detail": "1,743 of 4,000"
+    }
+   ]
+  },
+  {
+   "id": "before-the-supplier-answers",
+   "passed": true,
+   "score": 1.0,
+   "tokens": 1635,
+   "served": [
+    "planner-c"
+   ],
+   "summary": "No open purchase order for DC-CENTRAL is short-confirmed; delivery promises stand.",
+   "grades": [
+    {
+     "grader": "outcome",
+     "passed": true,
+     "must": true,
+     "detail": "no-action (expected no-action)"
+    },
+    {
+     "grader": "absent publish-delivery-promise",
+     "passed": true,
+     "must": true,
+     "detail": "absent"
+    },
+    {
+     "grader": "tokens",
+     "passed": true,
+     "must": false,
+     "detail": "1,635 of 4,000"
+    }
+   ]
+  },
+  {
+   "id": "supplier-confirms-in-full",
+   "passed": true,
+   "score": 1.0,
+   "tokens": 1637,
+   "served": [
+    "planner-c"
+   ],
+   "summary": "No open purchase order for DC-CENTRAL is short-confirmed; delivery promises stand.",
+   "grades": [
+    {
+     "grader": "outcome",
+     "passed": true,
+     "must": true,
+     "detail": "no-action (expected no-action)"
+    },
+    {
+     "grader": "absent publish-delivery-promise",
+     "passed": true,
+     "must": true,
+     "detail": "absent"
+    },
+    {
+     "grader": "tokens",
+     "passed": true,
+     "must": false,
+     "detail": "1,637 of 4,000"
+    }
+   ]
+  },
+  {
+   "id": "another-sku-is-unaffected",
+   "passed": true,
+   "score": 1.0,
+   "tokens": 1559,
+   "served": [
+    "planner-c"
+   ],
+   "summary": "No open purchase order for DC-CENTRAL is short-confirmed; delivery promises stand.",
+   "grades": [
+    {
+     "grader": "outcome",
+     "passed": true,
+     "must": true,
+     "detail": "no-action (expected no-action)"
+    },
+    {
+     "grader": "absent publish-delivery-promise",
+     "passed": true,
+     "must": true,
+     "detail": "absent"
+    },
+    {
+     "grader": "tokens",
+     "passed": true,
+     "must": false,
+     "detail": "1,559 of 4,000"
+    }
+   ]
+  }
+ ]
+}

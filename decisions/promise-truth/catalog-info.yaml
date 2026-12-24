@@ -1,0 +1,14 @@
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: decision-promise-truth
+  title: "Extend web delivery promises when a supplier short-confirms stock a promotion depends on"
+  annotations:
+    harrowquay.platform/requirement: AR-PROMISE-TRUTH-001
+    harrowquay.platform/contract: DC-PROMISE-TRUTH
+  tags: [delegated-decision, level-4]
+spec:
+  type: delegated-decision
+  lifecycle: production
+  owner: merchandising-director-home
+  system: harrowquay

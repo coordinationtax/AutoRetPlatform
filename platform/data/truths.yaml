@@ -1,0 +1,62 @@
+# Chapter 7: which truth every table holds, and how its changes travel.
+# Generators read this file: make truths writes Kafka topics, the Debezium connector and the
+# Iceberg tables from it, and the tests check it against the estate's own schema and events.
+apiVersion: harrowquay.platform/v1
+kind: TruthCatalog
+metadata:
+  name: retail-estate
+  version: 0.10.0
+
+truths:
+  transactional:
+    question: What is true right now, and what may happen next?
+    answeredBy: the system of record that owns the row
+    changedBy: business transactions, through the capability gateway only
+  master:
+    question: What is this thing, and how is it identified?
+    answeredBy: the master record for the entity
+    changedBy: the entity's data owner; matched and governed in Chapter 8
+  analytical:
+    question: What happened, when, and what does it suggest?
+    answeredBy: the event history in the lakehouse
+    changedBy: nobody; rebuilt from events, never edited
+
+tables:
+  - {name: locations,       system: wms,         truth: master,        owner: network-planning}
+  - {name: products,        system: oms,         truth: master,        owner: merchandising}
+  - {name: suppliers,       system: procurement, truth: master,        owner: procurement}
+  - {name: supplier_items,  system: procurement, truth: master,        owner: procurement}
+  - {name: lanes,           system: tms,         truth: master,        owner: transportation}
+  - {name: stock,           system: wms,         truth: transactional, owner: distribution}
+  - {name: transfers,       system: wms,         truth: transactional, owner: distribution}
+  - {name: orders,          system: oms,         truth: transactional, owner: ecommerce}
+  - {name: purchase_orders, system: procurement, truth: transactional, owner: procurement}
+  - {name: dock_capacity,   system: tms,         truth: transactional, owner: transportation}
+  - {name: bookings,        system: tms,         truth: transactional, owner: transportation}
+  - {name: delivery_promises, system: oms,       truth: transactional, owner: ecommerce}
+  - {name: outbox,          system: all,         truth: capture,       owner: platform-team}
+
+topics:
+  - name: retail.oms
+    partitions: 6
+    retentionDays: 7
+    events: [retail.oms.order.reserved, retail.oms.order.backordered, retail.oms.promise.published]
+  - name: retail.wms
+    partitions: 6
+    retentionDays: 7
+    events: [retail.wms.stock.snapshot, retail.wms.stock.held, retail.wms.stock.released,
+             retail.wms.transfer.shipped, retail.wms.transfer.received]
+  - name: retail.procurement
+    partitions: 3
+    retentionDays: 30
+    events: [retail.procurement.po.snapshot, retail.procurement.po.created,
+             retail.procurement.po.confirmed, retail.procurement.po.short-confirmed]
+  - name: retail.tms
+    partitions: 3
+    retentionDays: 30
+    events: [retail.tms.booking.created, retail.tms.booking.cancelled]
+
+history:
+  catalog: iceberg
+  schema: retail_raw
+  table: events

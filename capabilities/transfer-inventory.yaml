@@ -1,0 +1,33 @@
+apiVersion: harrowquay.platform/v1
+kind: Capability
+metadata: {name: transfer-inventory, version: 1.0.0, owner: distribution, system: wms, status: active}
+spec:
+  description: Move stock from one distribution center to another, with freight booked for it.
+  summary: "move {units} units of {sku} from {from} to {to} by {service} freight"   # how a person reads one call (Chapter 15)
+  parameters:
+    type: object
+    required: [sku, units, from, to, service]
+    additionalProperties: false
+    properties:
+      sku: {type: string}
+      units: {type: integer, minimum: 1}
+      from: {type: string}
+      to: {type: string}
+      service: {enum: [contract, premium]}
+      freightCostUSD: {type: number, minimum: 0}
+  limitable: [units, freightCostUSD]
+  classes:
+    prepare:
+      effects: Holds the units at the origin and quotes the freight. Nothing moves.
+      events: [retail.wms.stock.held]
+      expires: PT2H
+      release: The hold is released when the preparation expires or is abandoned.
+    commit:
+      effects: Books the freight, then ships the held units on a transfer, as one business step.
+      requires: prepare
+      idempotency: required
+      events: [retail.tms.booking.created, retail.wms.stock.released, retail.wms.transfer.shipped]
+      irreversible: Once the truck leaves, the units are in transit; bringing them back is a new transfer.
+      steps:
+        - {do: book freight, compensate: cancel the booking}
+        - {do: ship the held units, compensate: none, note: last, so nothing after it can fail}

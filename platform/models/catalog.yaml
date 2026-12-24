@@ -1,0 +1,47 @@
+# The models Harrowquay serves, and the aliases agents call them by. Chapter 17.
+# Agents name an alias (platform/agents/agents.yaml); only this file names deployments.
+# A deployment is one model at one revision, served by vLLM on KServe in hq-models.
+# Changing a model's weights is a new deployment, evaluated (Chapter 21) before any alias routes to it.
+# `evaluation` lists every decision suite (platform/evals) and whether the deployment passed them all; `benchmark` is the model-level
+# test the deployment passed before that, kept for history. `make evals-check` ties each to its result.
+apiVersion: harrowquay.platform/v1
+kind: ModelCatalog
+gateway:
+  failuresToOpen: 3          # consecutive failures before a deployment is taken out of rotation
+  openSeconds: 120           # how long it stays out before one trial request
+deployments:
+  planner-a:
+    model: open-weights-planner-32b      # placeholder: the open-weight model your evaluation chose; check its licence
+    revision: "2026-11-30"               # the weights' revision; a new revision is a new deployment
+    gpus: 2
+    maxContextTokens: 32768
+    benchmark: {suite: planner-v3, passed: true, at: "2026-12-02"}
+    evaluation: {suites: [dc-promise-truth@1, dc-promo-rebal@1], passed: true, at: "2026-12-22"}
+  planner-b:
+    model: open-weights-planner-14b      # smaller, cheaper; the fallback
+    revision: "2026-10-14"
+    gpus: 1
+    maxContextTokens: 32768
+    benchmark: {suite: planner-v3, passed: true, at: "2026-11-05"}
+    evaluation: {suites: [dc-promise-truth@1, dc-promo-rebal@1], passed: true, at: "2026-12-22"}
+  planner-c:
+    model: open-weights-planner-32b
+    revision: "2026-12-15"               # the candidate: same model, newer weights
+    gpus: 2
+    maxContextTokens: 32768
+    benchmark: {suite: planner-v3, passed: true, at: "2026-12-18"}
+    evaluation: {suites: [dc-promise-truth@1, dc-promo-rebal@1], passed: false, at: "2026-12-22"}   # drops the delivery promise; see platform/evals/results
+aliases:
+  planner:
+    description: Plans decisions as structured proposals (Chapter 16).
+    routes:
+      - {deployment: planner-a, weight: 100}
+      - {deployment: planner-c, weight: 0}      # set to 10 to canary the new weights on one case in ten
+    fallbacks: [planner-b]
+    callers:                                    # agent names; each gets its own budget
+      promo-rebalance-agent:   {requestsPerMinute: 30, tokensPerDay: 400000}
+      replenishment-agent:     {requestsPerMinute: 30, tokensPerDay: 400000}
+      promise-truth-agent:     {requestsPerMinute: 30, tokensPerDay: 100000}   # Chapter 23
+      freight-agent:           {requestsPerMinute: 30, tokensPerDay: 100000}   # a helper has its own budget (Chapter 18)
+    maxOutputTokens: 2048
+    timeoutSeconds: 30

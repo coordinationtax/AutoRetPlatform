@@ -1,0 +1,300 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://harrowquay.platform/schemas/decision-contract/v1",
+  "title": "DecisionContract",
+  "description": "What one delegated decision may do: the eleven parts of a decision contract, in a form the platform compiles and enforces. Chapter 3.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "apiVersion",
+    "kind",
+    "metadata",
+    "spec"
+  ],
+  "properties": {
+    "apiVersion": {
+      "const": "harrowquay.platform/v1"
+    },
+    "kind": {
+      "const": "DecisionContract"
+    },
+    "metadata": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "version",
+        "requirement",
+        "owner",
+        "approvals"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^DC-[A-Z0-9]+(-[A-Z0-9]+)*$"
+        },
+        "version": {
+          "type": "string",
+          "pattern": "^(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)$"
+        },
+        "requirement": {
+          "type": "string",
+          "pattern": "^AR-[A-Z0-9]+(-[A-Z0-9]+)*$"
+        },
+        "owner": {
+          "$ref": "#/$defs/slug"
+        },
+        "approvals": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "role",
+              "by",
+              "at"
+            ],
+            "properties": {
+              "role": {
+                "enum": [
+                  "business-owner",
+                  "risk",
+                  "platform-architecture"
+                ]
+              },
+              "by": {
+                "type": "string",
+                "minLength": 2
+              },
+              "at": {
+                "$ref": "#/$defs/timestamp"
+              }
+            }
+          }
+        }
+      }
+    },
+    "spec": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "purpose",
+        "scope",
+        "contextMinimums",
+        "policy",
+        "authority",
+        "tools",
+        "caseLimits",
+        "verification",
+        "escalation",
+        "audit"
+      ],
+      "properties": {
+        "purpose": {
+          "type": "string",
+          "minLength": 20
+        },
+        "scope": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "categories",
+            "locations",
+            "horizon"
+          ],
+          "properties": {
+            "categories": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "string"
+              }
+            },
+            "locations": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "string"
+              }
+            },
+            "channels": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "horizon": {
+              "$ref": "#/$defs/duration"
+            }
+          }
+        },
+        "contextMinimums": {
+          "type": "object",
+          "description": "Facts that must be present at commit, with the minimum value each must reach.",
+          "additionalProperties": {
+            "type": "number"
+          }
+        },
+        "policy": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "prohibitions"
+          ],
+          "properties": {
+            "prohibitions": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 10
+              }
+            }
+          }
+        },
+        "authority": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "autonomyLevel",
+            "approvers"
+          ],
+          "properties": {
+            "autonomyLevel": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 5
+            },
+            "approvers": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "$ref": "#/$defs/slug"
+              }
+            }
+          }
+        },
+        "tools": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "capability",
+              "classes"
+            ],
+            "properties": {
+              "capability": {
+                "$ref": "#/$defs/slug"
+              },
+              "classes": {
+                "type": "array",
+                "minItems": 1,
+                "uniqueItems": true,
+                "items": {
+                  "enum": [
+                    "read",
+                    "recommend",
+                    "prepare",
+                    "commit"
+                  ]
+                }
+              },
+              "limits": {
+                "type": "object",
+                "description": "Per-call ceilings on named parameters. A call above any ceiling is outside this decision.",
+                "additionalProperties": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                }
+              },
+              "via": {
+                "type": "string",
+                "description": "Only this helper agent may make these calls, when the decision's agent delegates to it (Chapter 18). The decision's own agent does not see the tool."
+              }
+            }
+          }
+        },
+        "caseLimits": {
+          "type": "object",
+          "description": "Ceilings on the sum of a parameter over every commit in one case.",
+          "additionalProperties": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          }
+        },
+        "verification": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "event",
+            "within"
+          ],
+          "properties": {
+            "event": {
+              "type": "string"
+            },
+            "within": {
+              "$ref": "#/$defs/duration"
+            }
+          }
+        },
+        "escalation": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "queue",
+            "respondWithin",
+            "triggers"
+          ],
+          "properties": {
+            "queue": {
+              "$ref": "#/$defs/slug"
+            },
+            "respondWithin": {
+              "$ref": "#/$defs/duration"
+            },
+            "triggers": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "audit": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "ledger",
+            "retainYears"
+          ],
+          "properties": {
+            "ledger": {
+              "const": "required"
+            },
+            "retainYears": {
+              "type": "integer",
+              "minimum": 1
+            }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "slug": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+    },
+    "duration": {
+      "type": "string",
+      "pattern": "^P(?=\\d|T\\d)(\\d+D)?(T(?=\\d)(\\d+H)?(\\d+M)?(\\d+S)?)?$"
+    },
+    "timestamp": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}(:\\d{2}(\\.\\d+)?)?(Z|[+-]\\d{2}:\\d{2})$"
+    }
+  }
+}

@@ -1,0 +1,10 @@
+name: markdown-release
+decision: Release clearance markdowns for slow-moving seasonal items
+owner: pricing-director
+purpose: Clear seasonal stock before it loses value, without giving away margin on items that are still selling.
+capability: publish-markdown
+limitParameter: markdownPercent
+limitValue: 40
+contextFact: sell-through-by-sku
+contextAuthority: order-management
+fallbackQueue: pricing-analysts

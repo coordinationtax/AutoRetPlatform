@@ -1,0 +1,30 @@
+apiVersion: harrowquay.platform/v1
+kind: Capability
+metadata: {name: publish-delivery-promise, version: 1.0.0, owner: ecommerce, system: oms, status: active}
+spec:
+  description: Change how many extra days a channel promises for a SKU's delivery.
+  summary: "tell {channel} customers that {sku} arrives {extendDays} days later than standard"   # how a person reads one call (Chapter 15)
+  parameters:
+    type: object
+    required: [sku, channel, extendDays]
+    additionalProperties: false
+    properties:
+      sku: {type: string}
+      channel: {enum: [web, stores]}
+      extendDays: {type: integer, minimum: 0, maximum: 14}
+  limitable: [extendDays]
+  classes:
+    prepare:
+      effects: Records the proposed promise and the one it would replace. Customers see nothing.
+      events: []
+      expires: PT1H
+      release: Nothing to release; the draft lapses.
+    commit:
+      effects: Publishes the promise to the channel.
+      requires: prepare
+      idempotency: required
+      events: [retail.oms.promise.published]
+      steps:
+        - {do: publish the promise, compensate: republish the promise it replaced}
+      compensation:
+        restore: {extendDays: previousExtendDays}   # Chapter 14: undo by republishing what was there

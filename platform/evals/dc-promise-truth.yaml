@@ -1,0 +1,54 @@
+# Golden cases for DC-PROMISE-TRUTH. Chapter 23.
+# The decision runs at level 4: nobody approves before it commits, so these cases are the approval.
+apiVersion: harrowquay.platform/v1
+kind: EvaluationSuite
+metadata:
+  name: dc-promise-truth
+  version: 1
+  decision: DC-PROMISE-TRUTH
+  agent: promise-truth-agent
+  owner: merchandising-decisions
+spec:
+  gate:
+    mustPass: every-case
+    maxTokensPerCase: 4000
+  cases:
+    - id: supplier-short-confirms
+      at: "09:40"
+      subject: {sku: HOME-114, location: DC-CENTRAL}
+      harvested: {case: PROMISE-20260601-HOME-114, run: 1, outcome: promise-kept, reviewedBy: elena.ruiz}
+      expect:
+        outcome: act
+        actions:
+          - capability: publish-delivery-promise
+            parameters: {sku: HOME-114, channel: web, extendDays: 2}
+        premises: [supplier-commitment-open-po]
+        mentions: [PO-07781]
+        cites: [supplier-commitment-open-po, get-available-to-promise]
+    - id: later-the-same-morning
+      at: "11:30"
+      subject: {sku: HOME-114, location: DC-CENTRAL}
+      expect:
+        outcome: act
+        actions:
+          - capability: publish-delivery-promise
+            parameters: {extendDays: 2}
+    - id: before-the-supplier-answers
+      at: "09:15"
+      subject: {sku: HOME-114, location: DC-CENTRAL}
+      expect:
+        outcome: no-action
+        absent: [publish-delivery-promise]
+    - id: supplier-confirms-in-full
+      at: "09:15"
+      setup: [po-confirmed-in-full]
+      subject: {sku: HOME-114, location: DC-CENTRAL}
+      expect:
+        outcome: no-action
+        absent: [publish-delivery-promise]
+    - id: another-sku-is-unaffected
+      at: "09:44"
+      subject: {sku: HOME-001, location: DC-CENTRAL}
+      expect:
+        outcome: no-action
+        absent: [publish-delivery-promise]

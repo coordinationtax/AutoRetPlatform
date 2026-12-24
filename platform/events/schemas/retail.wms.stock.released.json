@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.harrowquay.platform/events/retail.wms.stock.released/v1.json",
+  "title": "retail.wms.stock.released",
+  "description": "Held units were released, to be available again or to ship on a transfer.",
+  "type": "object",
+  "required": [
+    "sku",
+    "location",
+    "units",
+    "reason"
+  ],
+  "properties": {
+    "sku": {
+      "type": "string"
+    },
+    "location": {
+      "type": "string"
+    },
+    "units": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "reason": {
+      "type": "string"
+    }
+  }
+}

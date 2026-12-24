@@ -1,0 +1,17 @@
+# What the workflow sent to the capability gateway after both approvals, at 9:05.
+apiVersion: harrowquay.platform/v1
+kind: ActionRequest
+metadata:
+  caseId: PROMO-20260601-HOME-114-REPLAY
+  requirement: AR-PROMO-REBAL-001
+  contractVersion: 2.0.0
+  idempotencyKey: PROMO-20260601-HOME-114-REPLAY/transfer-inventory/1
+  requestedBy: spiffe://harrowquay.platform/ns/hq-execution/sa/promo-rebalance-workflow
+spec:
+  capability: transfer-inventory
+  class: commit
+  parameters: {sku: HOME-114, units: 500, from: DC-EAST, to: DC-CENTRAL, service: premium, freightCostUSD: 15000}
+  intentRef: PROMO-20260601-HOME-114-REPLAY/intent/1
+  approvals:
+    - {role: transportation-approver, by: tom.becker, at: "2026-06-01T08:58:00-05:00"}
+    - {role: merchandising-approver, by: elena.ruiz, at: "2026-06-01T09:03:00-05:00"}

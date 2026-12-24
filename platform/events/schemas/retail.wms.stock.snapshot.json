@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.harrowquay.platform/events/retail.wms.stock.snapshot/v1.json",
+  "title": "retail.wms.stock.snapshot",
+  "description": "The stock position for a SKU at a location when change capture started.",
+  "type": "object",
+  "required": [
+    "sku",
+    "location",
+    "onHand",
+    "reserved",
+    "held",
+    "inTransit"
+  ],
+  "properties": {
+    "sku": {
+      "type": "string"
+    },
+    "location": {
+      "type": "string"
+    },
+    "onHand": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "reserved": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "held": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "inTransit": {
+      "type": "integer",
+      "minimum": 0
+    }
+  }
+}

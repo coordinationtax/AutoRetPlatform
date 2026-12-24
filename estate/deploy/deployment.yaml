@@ -1,0 +1,62 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: retail-estate
+  namespace: hq-estate
+  labels: {app.kubernetes.io/name: retail-estate, app.kubernetes.io/part-of: harrowquay}
+spec:
+  replicas: 1                      # one writer: the lab database is a local file
+  selector:
+    matchLabels: {app.kubernetes.io/name: retail-estate}
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: retail-estate
+        app.kubernetes.io/part-of: harrowquay
+        harrowquay.platform/component: systems-of-record
+    spec:
+      serviceAccountName: systems-of-record
+      automountServiceAccountToken: false
+      nodeSelector: {harrowquay.platform/pool: estate}
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        fsGroup: 10001
+        seccompProfile: {type: RuntimeDefault}
+      initContainers:
+        - name: seed
+          image: harrowquay/retail-estate:0.4.0
+          imagePullPolicy: IfNotPresent
+          args: ["seed", "--db", "/data/estate.db"]
+          resources:
+            requests: {cpu: 50m, memory: 64Mi}
+            limits: {memory: 256Mi}
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: {drop: [ALL]}
+          volumeMounts: [{name: data, mountPath: /data}, {name: tmp, mountPath: /tmp}]
+      containers:
+        - name: estate
+          image: harrowquay/retail-estate:0.4.0
+          imagePullPolicy: IfNotPresent
+          ports: [{name: http, containerPort: 8080}]
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: {drop: [ALL]}
+          readinessProbe:
+            httpGet: {path: /healthz, port: http}
+            periodSeconds: 5
+          livenessProbe:
+            httpGet: {path: /healthz, port: http}
+            periodSeconds: 20
+          resources:
+            requests: {cpu: 50m, memory: 64Mi}
+            limits: {memory: 256Mi}
+          volumeMounts: [{name: data, mountPath: /data}, {name: tmp, mountPath: /tmp}]
+      volumes:
+        - name: data
+          emptyDir: {}
+        - name: tmp                  # SQLite's temporary files; the root filesystem is read-only
+          emptyDir: {}

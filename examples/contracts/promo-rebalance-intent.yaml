@@ -1,0 +1,31 @@
+# What the rebalancing agent proposed on the Monday replay, at 8:31.
+apiVersion: harrowquay.platform/v1
+kind: StructuredIntent
+metadata:
+  caseId: PROMO-20260601-HOME-114-REPLAY
+  requirement: AR-PROMO-REBAL-001
+  agent: spiffe://harrowquay.platform/ns/hq-intelligence/sa/promo-rebalance-agent
+  createdAt: "2026-06-01T08:31:00-05:00"
+spec:
+  summary: >-
+    Move 500 units from the east DC to the central DC on premium freight today, and
+    extend the web delivery promise by two days for orders beyond central DC stock.
+  proposedActions:
+    - capability: transfer-inventory
+      class: prepare
+      parameters: {sku: HOME-114, units: 500, from: DC-EAST, to: DC-CENTRAL, service: premium}
+    - capability: publish-delivery-promise
+      class: prepare
+      parameters: {sku: HOME-114, channel: web, extendDays: 2, appliesAfterUnits: 700}
+  evidence:
+    - {fact: on-hand-and-reserved-by-dc, value: {DC-EAST: 900, DC-CENTRAL: 200}, source: warehouse-management, asOf: "2026-06-01T08:24:00-05:00", confidence: 0.98}
+    - {fact: available-to-promise-by-location, value: {web: 158}, source: order-management, asOf: "2026-06-01T08:25:00-05:00", confidence: 0.97}
+    - {fact: supplier-commitment-open-po, value: {due: "2026-06-05", expectedFillRate: 0.6}, source: procurement, asOf: "2026-06-01T07:55:00-05:00", confidence: 0.6}
+  assumptions:
+    - Promotion demand holds at the 8:17 projection of 14,000 units for the week.
+  alternativesConsidered:
+    - summary: Wait for the supplier's Friday shipment
+      reasonNotChosen: Expected fill rate of 60% leaves central DC short from Wednesday.
+    - summary: Transfer on contracted carrier
+      reasonNotChosen: Earliest arrival Thursday, after the projected stock-out.
+  confidence: 0.82

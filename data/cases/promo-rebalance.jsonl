@@ -1,0 +1,5 @@
+{"case_id": "PROMO-20260601-HOME-114", "requirement": "AR-PROMO-REBAL-001", "event": "change_observed", "at": "2026-06-01T08:02:00-05:00", "note": "Promotion demand runs ahead of plan"}
+{"case_id": "PROMO-20260601-HOME-114", "requirement": "AR-PROMO-REBAL-001", "event": "event_registered", "at": "2026-06-01T08:17:00-05:00", "note": "Merchandising dashboard projects 14,000 units against 10,000"}
+{"case_id": "PROMO-20260601-HOME-114", "requirement": "AR-PROMO-REBAL-001", "event": "context_ready", "at": "2026-06-02T10:30:00-05:00", "note": "Both DC positions, supplier shortfall and web feed reconciled"}
+{"case_id": "PROMO-20260601-HOME-114", "requirement": "AR-PROMO-REBAL-001", "event": "decision_made", "at": "2026-06-03T15:10:00-05:00", "note": "Premium freight approved; transfer chosen"}
+{"case_id": "PROMO-20260601-HOME-114", "requirement": "AR-PROMO-REBAL-001", "event": "actions_committed", "at": "2026-06-03T19:45:00-05:00", "note": "Transfer and freight booked; web promise extended"}

@@ -1,0 +1,40 @@
+# Who may call the capability gateway, for which decisions, and with which classes of call.
+# A caller is a workload identity (a SPIFFE ID), never a shared service account.
+# Chapter 11. Checked by `make gateway-check`.
+apiVersion: harrowquay.platform/v1
+kind: GatewayCallers
+kinds:
+  agent: [read, recommend, prepare]      # agents never commit (boundary rule 1)
+  workflow: [read, prepare, commit, abandon]   # the durable workflow commits, after any approvals; abandons what it will not commit (Chapter 14)
+  reader: [read]
+  helper: [read]                         # answers other agents' questions; reads only its listed capabilities (Chapter 18)
+  delegate: []                           # calls only on behalf of another caller (Chapter 12)
+callers:
+  - id: spiffe://harrowquay.platform/ns/hq-intelligence/sa/promo-rebalance-agent
+    kind: agent
+    decisions: [DC-PROMO-REBAL]
+  - id: spiffe://harrowquay.platform/ns/hq-execution/sa/promo-rebalance-workflow
+    kind: workflow
+    decisions: [DC-PROMO-REBAL]
+  - id: spiffe://harrowquay.platform/ns/hq-intelligence/sa/replenishment-agent
+    kind: agent
+    decisions: [DC-REPLEN-RELEASE]
+  - id: spiffe://harrowquay.platform/ns/hq-execution/sa/replenishment-workflow
+    kind: workflow
+    decisions: [DC-REPLEN-RELEASE]
+  - id: spiffe://harrowquay.platform/ns/hq-intelligence/sa/promise-truth-agent
+    kind: agent
+    decisions: [DC-PROMISE-TRUTH]            # Chapter 23
+  - id: spiffe://harrowquay.platform/ns/hq-execution/sa/promise-truth-workflow
+    kind: workflow
+    decisions: [DC-PROMISE-TRUTH]
+  - id: spiffe://harrowquay.platform/ns/hq-intelligence/sa/context-service
+    kind: reader
+    decisions: [DC-PROMO-REBAL, DC-REPLEN-RELEASE, DC-PROMISE-TRUTH]
+  - id: spiffe://harrowquay.platform/ns/hq-intelligence/sa/freight-agent
+    kind: helper
+    decisions: [DC-PROMO-REBAL]          # it reads in the cases of these decisions, when their agents ask
+    capabilities: [get-freight-options]  # and only these capabilities
+  - id: spiffe://harrowquay.platform/ns/hq-capability/sa/tool-server
+    kind: delegate
+    actsFor: [agent, helper]             # the tool server calls for agents and helpers, never for workflows

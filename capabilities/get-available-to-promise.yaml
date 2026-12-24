@@ -1,0 +1,15 @@
+apiVersion: harrowquay.platform/v1
+kind: Capability
+metadata: {name: get-available-to-promise, version: 1.0.0, owner: ecommerce, system: oms, status: active}
+spec:
+  description: Units a channel can promise now, at the location that serves it.
+  summary: "read what {channel} can promise for {sku}"   # how a person reads one call (Chapter 15)
+  parameters:
+    type: object
+    required: [sku, channel]
+    additionalProperties: false
+    properties:
+      sku: {type: string}
+      channel: {enum: [web, stores]}
+  classes:
+    read: {effects: none}

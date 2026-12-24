@@ -1,0 +1,697 @@
+# Generated from the blueprint and decisions/ by `make catalog`. Do not edit by hand.
+apiVersion: backstage.io/v1alpha1
+kind: System
+metadata:
+  name: harrowquay
+  description: The Harrowquay reference platform
+spec:
+  owner: platform-team
+---
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: container-platform
+  description: Declarative, portable runtime for every component
+  tags:
+  - foundation
+  - container-platform
+  annotations:
+    harrowquay.platform/default: Kubernetes
+spec:
+  type: platform-component
+  lifecycle: production
+  owner: platform-team
+  system: harrowquay
+  dependsOn: []
+---
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: infrastructure-as-code
+  description: Clusters and networks reproducible from code
+  tags:
+  - foundation
+  - infrastructure-as-code
+  annotations:
+    harrowquay.platform/default: OpenTofu
+spec:
+  type: platform-component
+  lifecycle: production
+  owner: platform-team
+  system: harrowquay
+  dependsOn: []
+---
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: gitops
+  description: Cluster state equals the repository; Drift is detected and corrected
+  tags:
+  - foundation
+  - gitops
+  annotations:
+    harrowquay.platform/default: Argo CD
+spec:
+  type: platform-component
+  lifecycle: production
+  owner: platform-team
+  system: harrowquay
+  dependsOn:
+  - component:container-platform
+---
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: service-mesh
+  description: Mutual TLS between all workloads; Traffic policy by workload identity
+  tags:
+  - foundation
+  - service-mesh
+  annotations:
+    harrowquay.platform/default: Istio
+spec:
+  type: platform-component
+  lifecycle: production
+  owner: platform-team
+  system: harrowquay
+  dependsOn:
+  - component:container-platform
+  - component:workload-identity
+---
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: cluster-policy
+  description: No workload deploys outside platform rules; Admission rules generated from the blueprint
+  tags:
+  - foundation
+  - cluster-policy
+  annotations:
+    harrowquay.platform/default: Kubernetes ValidatingAdmissionPolicy
+spec:
+  type: platform-component
+  lifecycle: production
+  owner: platform-team
+  system: harrowquay
+  dependsOn:
+  - component:container-platform
+---
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: developer-portal
+  description: Golden paths for new agents and capabilities; An ownership catalog for every component; A journey every decision team can check its place on; A scorecard for every decision; Ninety days' notice before anything a decision uses is removed
+  tags:
+  - foundation
+  - developer-portal
+  annotations:
+    harrowquay.platform/default: Backstage
+spec:
+  type: platform-component
+  lifecycle: production
+  owner: platform-team
+  system: harrowquay
+  dependsOn:
+  - component:human-identity
+---
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: systems-of-record
+  description: Authoritative business state; Domain rules on every transaction
+  tags:
+  - enterprise
+  - system-of-record
+  annotations:
+    harrowquay.platform/default: Harrowquay simulated retail estate
+spec:
+  type: platform-component
+  lifecycle: production
+  owner: platform-team
+  system: harrowquay
+  dependsOn: []
+---
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: change-capture
+  description: Every committed change in a system of record becomes an event; Read-only access to change logs
+  tags:
+  - enterprise
+  - change-capture
+  annotations:
+    harrowquay.platform/default: Debezium
+spec:
+  type: platform-component
+  lifecycle: production
+  owner: platform-team
+  system: harrowquay
+  dependsOn:
+  - component:systems-of-record
+  - component:event-backbone
+---
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: streaming
+  description: Live aggregates and joins over events
+  tags:
+  - enterprise
+  - stream-processing
+  annotations:
+    harrowquay.platform/default: Apache Flink
+spec:
+  type: platform-component
+  lifecycle: production
+  owner: platform-team
+  system: harrowquay
+  dependsOn:
+  - component:event-backbone
+  - component:lakehouse
+---
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: lakehouse
+  description: History and features in an open table format; SQL over all history
+  tags:
+  - enterprise
+  - lakehouse
+  annotations:
+    harrowquay.platform/default: Apache Iceberg, Trino
+spec:
+  type: platform-component
+  lifecycle: production
+  owner: platform-team
+  system: harrowquay
+  dependsOn:
+  - component:event-backbone
+---
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: semantic-layer
+  description: One definition per business measure; The same answer for every consumer
+  tags:
+  - enterprise
+  - semantic-layer
+  annotations:
+    harrowquay.platform/default: Cube Core, dbt Core
+spec:
+  type: platform-component
+  lifecycle: production
+  owner: platform-team
+  system: harrowquay
+  dependsOn:
+  - component:lakehouse
+---
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: metadata
+  description: Every dataset has an owner; Every fact traceable to its source
+  tags:
+  - enterprise
+  - metadata-and-lineage
+  annotations:
+    harrowquay.platform/default: OpenMetadata
+spec:
+  type: platform-component
+  lifecycle: production
+  owner: platform-team
+  system: harrowquay
+  dependsOn:
+  - component:lakehouse
+---
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: data-quality
+  description: Data contracts tested on every load
+  tags:
+  - enterprise
+  - data-quality
+  annotations:
+    harrowquay.platform/default: Great Expectations
+spec:
+  type: platform-component
+  lifecycle: production
+  owner: platform-team
+  system: harrowquay
+  dependsOn:
+  - component:lakehouse
+---
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: capability-gateway
+  description: The only path to systems of record; Policy decision on every prepare and commit call; A ledger entry for every commit
+  tags:
+  - capability
+  - capability-gateway
+  annotations:
+    harrowquay.platform/default: Envoy Gateway, Harrowquay capability gate (Python)
+spec:
+  type: platform-component
+  lifecycle: production
+  owner: platform-team
+  system: harrowquay
+  dependsOn:
+  - component:systems-of-record
+  - component:policy-engine
+  - component:decision-ledger
+  - component:workload-identity
+---
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: tool-server
+  description: Agents discover capabilities as tools; Every tool call goes through the gateway
+  tags:
+  - capability
+  - tool-server
+  annotations:
+    harrowquay.platform/default: MCP Python SDK, Harrowquay tool server (Python)
+spec:
+  type: platform-component
+  lifecycle: production
+  owner: platform-team
+  system: harrowquay
+  dependsOn:
+  - component:capability-gateway
+---
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: event-backbone
+  description: Durable, ordered, replayable events
+  tags:
+  - capability
+  - event-backbone
+  annotations:
+    harrowquay.platform/default: Apache Kafka
+spec:
+  type: platform-component
+  lifecycle: production
+  owner: platform-team
+  system: harrowquay
+  dependsOn:
+  - component:schema-registry
+---
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: schema-registry
+  description: Every schema versioned; Compatibility checked before publish
+  tags:
+  - capability
+  - schema-registry
+  annotations:
+    harrowquay.platform/default: Apicurio Registry
+spec:
+  type: platform-component
+  lifecycle: production
+  owner: platform-team
+  system: harrowquay
+  dependsOn: []
+---
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: agent-protocol
+  description: Agents delegate to agents through a standard, inspectable protocol; A delegation carries a question, never a permission; Every question is journaled with its case
+  tags:
+  - capability
+  - agent-protocol
+  annotations:
+    harrowquay.platform/default: Agent2Agent (A2A) protocol
+spec:
+  type: platform-component
+  lifecycle: production
+  owner: platform-team
+  system: harrowquay
+  dependsOn:
+  - component:workload-identity
+---
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: durable-workflows
+  description: Workflow state survives process and network failure; Timers, retries and compensation
+  tags:
+  - execution
+  - durable-workflows
+  annotations:
+    harrowquay.platform/default: Temporal
+spec:
+  type: platform-component
+  lifecycle: production
+  owner: platform-team
+  system: harrowquay
+  dependsOn:
+  - component:case-service
+  - component:human-tasks
+  - component:agent-runtime
+  - component:capability-gateway
+  - component:workload-identity
+---
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: case-service
+  description: One case per business event; The six decision-clock timestamps on every case
+  tags:
+  - execution
+  - case-service
+  annotations:
+    harrowquay.platform/default: Harrowquay case service (Go), PostgreSQL
+spec:
+  type: platform-component
+  lifecycle: production
+  owner: platform-team
+  system: harrowquay
+  dependsOn:
+  - component:decision-ledger
+  - component:event-backbone
+---
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: human-tasks
+  description: Approvals with evidence attached; A named fallback queue for every decision; An approval given faster than its evidence can be read is refused
+  tags:
+  - execution
+  - human-tasks
+  annotations:
+    harrowquay.platform/default: Harrowquay task service (Go)
+spec:
+  type: platform-component
+  lifecycle: production
+  owner: platform-team
+  system: harrowquay
+  dependsOn:
+  - component:case-service
+  - component:human-identity
+---
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: agent-runtime
+  description: Agents emit structured intent and never write business state; The platform quotes the evidence an intent cites; An agent run resumes from its last checkpoint
+  tags:
+  - intelligence
+  - agent-runtime
+  annotations:
+    harrowquay.platform/default: LangGraph
+spec:
+  type: platform-component
+  lifecycle: production
+  owner: platform-team
+  system: harrowquay
+  dependsOn:
+  - component:model-gateway
+  - component:context-service
+  - component:tool-server
+  - component:agent-memory
+  - component:guardrails
+  - component:agent-protocol
+---
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: model-gateway
+  description: One interface to every model; Routing, quotas and metering per decision; Each agent held to its own budget; A case keeps its model across runs
+  tags:
+  - intelligence
+  - model-gateway
+  annotations:
+    harrowquay.platform/default: LiteLLM
+spec:
+  type: platform-component
+  lifecycle: production
+  owner: platform-team
+  system: harrowquay
+  dependsOn:
+  - component:model-serving
+---
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: model-serving
+  description: Self-hosted open-weight models at production throughput
+  tags:
+  - intelligence
+  - model-serving
+  annotations:
+    harrowquay.platform/default: vLLM, KServe
+spec:
+  type: platform-component
+  lifecycle: production
+  owner: platform-team
+  system: harrowquay
+  dependsOn: []
+---
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: context-service
+  description: Every fact carries source, as-of time and confidence; Stale facts revalidated before use
+  tags:
+  - intelligence
+  - context-service
+  annotations:
+    harrowquay.platform/default: Harrowquay context service (Python), pgvector, OpenSearch
+spec:
+  type: platform-component
+  lifecycle: production
+  owner: platform-team
+  system: harrowquay
+  dependsOn:
+  - component:semantic-layer
+  - component:lakehouse
+  - component:metadata
+  - component:capability-gateway
+---
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: agent-memory
+  description: Memory scoped to a case or decision; Expiry on every entry
+  tags:
+  - intelligence
+  - agent-memory
+  annotations:
+    harrowquay.platform/default: PostgreSQL, Valkey
+spec:
+  type: platform-component
+  lifecycle: production
+  owner: platform-team
+  system: harrowquay
+  dependsOn: []
+---
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: registry
+  description: Every agent and capability has an owner and a version
+  tags:
+  - intelligence
+  - registry
+  annotations:
+    harrowquay.platform/default: Backstage software catalog
+spec:
+  type: platform-component
+  lifecycle: production
+  owner: platform-team
+  system: harrowquay
+  dependsOn:
+  - component:developer-portal
+---
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: workload-identity
+  description: Short-lived, verifiable identity for every workload; A pod not registered gets no identity
+  tags:
+  - trust
+  - workload-identity
+  annotations:
+    harrowquay.platform/default: SPIRE
+spec:
+  type: platform-component
+  lifecycle: production
+  owner: platform-team
+  system: harrowquay
+  dependsOn: []
+---
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: human-identity
+  description: Every person signs in with their own identity and roles; Roles are checked when an action happens; not when it was approved
+  tags:
+  - trust
+  - human-identity
+  annotations:
+    harrowquay.platform/default: Keycloak
+spec:
+  type: platform-component
+  lifecycle: production
+  owner: platform-team
+  system: harrowquay
+  dependsOn: []
+---
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: policy-engine
+  description: Authorization decided outside the model; Autonomy levels enforced as policy
+  tags:
+  - trust
+  - policy-engine
+  annotations:
+    harrowquay.platform/default: Open Policy Agent, OpenFGA
+spec:
+  type: platform-component
+  lifecycle: production
+  owner: platform-team
+  system: harrowquay
+  dependsOn: []
+---
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: secrets
+  description: No long-lived credentials in any workload; Every secret has an owner; its readers and a lifetime
+  tags:
+  - trust
+  - secrets
+  annotations:
+    harrowquay.platform/default: OpenBao
+spec:
+  type: platform-component
+  lifecycle: production
+  owner: platform-team
+  system: harrowquay
+  dependsOn:
+  - component:workload-identity
+---
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: guardrails
+  description: Input and output checks on every model call; Personal data detected and masked; Instructions from outside withheld before a model sees them
+  tags:
+  - trust
+  - guardrails
+  annotations:
+    harrowquay.platform/default: NeMo Guardrails, Presidio
+spec:
+  type: platform-component
+  lifecycle: production
+  owner: platform-team
+  system: harrowquay
+  dependsOn: []
+---
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: decision-ledger
+  description: An append-only record of every decision and its evidence; One verifiable record per case; assembled from every journal; The ledger head anchored where the platform cannot rewrite it
+  tags:
+  - trust
+  - decision-ledger
+  annotations:
+    harrowquay.platform/default: Harrowquay decision ledger (Go), PostgreSQL
+spec:
+  type: platform-component
+  lifecycle: production
+  owner: platform-team
+  system: harrowquay
+  dependsOn: []
+---
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: evaluation
+  description: Evaluation gates before any promotion of autonomy; No model deployment takes decision traffic without passing the decision's suite; Golden cases come only from decisions whose outcome held
+  tags:
+  - trust
+  - evaluation
+  annotations:
+    harrowquay.platform/default: promptfoo, Ragas
+spec:
+  type: platform-component
+  lifecycle: production
+  owner: platform-team
+  system: harrowquay
+  dependsOn:
+  - component:decision-ledger
+---
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: observability
+  description: One trace from signal to outcome; Metrics and logs for every component; Service levels measured on the decision clock; Outcomes measured after every closed case; No prompt or completion in any trace
+  tags:
+  - trust
+  - observability
+  annotations:
+    harrowquay.platform/default: OpenTelemetry, Prometheus, Grafana, Grafana Tempo, Langfuse
+spec:
+  type: platform-component
+  lifecycle: production
+  owner: platform-team
+  system: harrowquay
+  dependsOn: []
+---
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: decision-promise-truth
+  description: Tell customers the truth about delivery dates when supply changes after a decision has been made.
+  tags:
+  - delegated-decision
+  - level-4
+  annotations:
+    harrowquay.platform/requirement: AR-PROMISE-TRUTH-001
+    harrowquay.platform/contract: DC-PROMISE-TRUTH@1.0.0
+spec:
+  type: delegated-decision
+  lifecycle: production
+  owner: merchandising-director-home
+  system: harrowquay
+---
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: decision-promo-rebalance
+  description: Protect promotion sales by moving stock between distribution centers when demand runs ahead of plan.
+  tags:
+  - delegated-decision
+  - level-3
+  annotations:
+    harrowquay.platform/requirement: AR-PROMO-REBAL-001
+    harrowquay.platform/contract: DC-PROMO-REBAL@2.0.0
+spec:
+  type: delegated-decision
+  lifecycle: production
+  owner: merchandising-director-home
+  system: harrowquay
+---
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: decision-replenishment-release
+  description: Keep seasonal outdoor categories in stock by releasing replenishment orders to approved suppliers.
+  tags:
+  - delegated-decision
+  - level-4
+  annotations:
+    harrowquay.platform/requirement: AR-REPLEN-RELEASE-001
+    harrowquay.platform/contract: DC-REPLEN-RELEASE@1.0.0
+spec:
+  type: delegated-decision
+  lifecycle: production
+  owner: merchandising-director-outdoor
+  system: harrowquay

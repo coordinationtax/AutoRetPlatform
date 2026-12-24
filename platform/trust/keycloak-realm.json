@@ -1,0 +1,44 @@
+{
+  "realm": "harrowquay",
+  "enabled": true,
+  "accessTokenLifespan": 300,
+  "ssoSessionIdleTimeout": 1800,
+  "ssoSessionMaxLifespan": 36000,
+  "roles": {
+    "realm": [
+      {
+        "name": "merchandising-approver",
+        "description": "approves decisions under contracts that name this role"
+      },
+      {
+        "name": "platform-admin",
+        "description": "changes the platform's rules; may not approve decisions (Chapter 19)"
+      },
+      {
+        "name": "suspend-decisions",
+        "description": "suspends or resumes a decision (Chapter 11)"
+      },
+      {
+        "name": "transportation-approver",
+        "description": "approves decisions under contracts that name this role"
+      }
+    ]
+  },
+  "clients": [
+    {
+      "clientId": "harrowquay-tasks",
+      "publicClient": true,
+      "standardFlowEnabled": true,
+      "redirectUris": [
+        "https://tasks.harrowquay.platform/*"
+      ],
+      "attributes": {
+        "pkce.code.challenge.method": "S256"
+      }
+    },
+    {
+      "clientId": "harrowquay-gateway",
+      "bearerOnly": true
+    }
+  ]
+}

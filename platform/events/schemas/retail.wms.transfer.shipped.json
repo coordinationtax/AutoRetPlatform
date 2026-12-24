@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.harrowquay.platform/events/retail.wms.transfer.shipped/v1.json",
+  "title": "retail.wms.transfer.shipped",
+  "description": "A transfer left its origin and its units are in transit.",
+  "type": "object",
+  "required": [
+    "transfer",
+    "sku",
+    "from",
+    "to",
+    "units",
+    "booking"
+  ],
+  "properties": {
+    "transfer": {
+      "type": "string"
+    },
+    "sku": {
+      "type": "string"
+    },
+    "from": {
+      "type": "string"
+    },
+    "to": {
+      "type": "string"
+    },
+    "units": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "booking": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  }
+}

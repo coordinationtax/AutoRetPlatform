@@ -1,0 +1,8 @@
+apiVersion: harrowquay.platform/v1
+kind: Capability
+metadata: {name: get-purchase-order-status, version: 0.1.0, owner: procurement, system: procurement, status: planned}
+spec:
+  description: Where a purchase order stands with its supplier, including confirmations and ship notices.
+  parameters: {type: object, required: [po], properties: {po: {type: string}}}
+  classes:
+    read: {effects: none}

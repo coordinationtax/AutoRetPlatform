@@ -1,0 +1,11 @@
+# Register this file once in the developer portal; it points at everything else.
+apiVersion: backstage.io/v1alpha1
+kind: Location
+metadata:
+  name: harrowquay
+  description: The Harrowquay platform, its decisions and its golden paths
+spec:
+  targets:
+    - ./platform.yaml
+    - ../templates/new-decision/template.yaml
+    - ../templates/new-agent/template.yaml

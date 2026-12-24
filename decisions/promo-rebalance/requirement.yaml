@@ -1,0 +1,34 @@
+# Architecture requirement for the decision that cost $48,000 on Monday.
+# Clock targets are assumptions until shadow mode produces a baseline.
+apiVersion: harrowquay.platform/v1
+kind: ArchitectureRequirement
+metadata:
+  id: AR-PROMO-REBAL-001
+  decision: Rebalance promotional inventory between distribution centers
+  businessOwner: merchandising-director-home
+spec:
+  clockTargets:
+    detection: PT15M
+    context: PT30M
+    decision: PT1H
+    execution: PT4H
+    verification: PT24H
+  authority:
+    autonomyLevel: 3            # agent prepares, human approves
+    capabilityClasses: [read, recommend, prepare]
+    commitRequires: [transportation-approver, merchandising-approver]
+  context:
+    - fact: available-to-promise-by-location
+      authority: order-management
+      maxAge: PT15M
+    - fact: on-hand-and-reserved-by-dc
+      authority: warehouse-management
+      maxAge: PT15M
+    - fact: supplier-commitment-open-po
+      authority: procurement
+      maxAge: PT4H
+  fallback:
+    queue: merchandising-planners
+  evidence:
+    ledger: required
+    clockTimestamps: required

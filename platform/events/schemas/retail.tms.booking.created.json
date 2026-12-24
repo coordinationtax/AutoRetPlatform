@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.harrowquay.platform/events/retail.tms.booking.created/v1.json",
+  "title": "retail.tms.booking.created",
+  "description": "Freight was booked on a lane, at a quoted cost and arrival.",
+  "type": "object",
+  "required": [
+    "booking",
+    "origin",
+    "destination",
+    "service",
+    "units",
+    "costUSD",
+    "eta"
+  ],
+  "properties": {
+    "booking": {
+      "type": "string"
+    },
+    "origin": {
+      "type": "string"
+    },
+    "destination": {
+      "type": "string"
+    },
+    "service": {
+      "type": "string"
+    },
+    "units": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "costUSD": {
+      "type": "number",
+      "minimum": 0
+    },
+    "eta": {
+      "type": "string",
+      "format": "date-time"
+    }
+  }
+}

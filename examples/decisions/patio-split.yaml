@@ -1,0 +1,20 @@
+# The same order split into sixteen orders of $23,750, each under the per-order
+# limit, with a forecast confident enough to pass. The case limit stops the third.
+policyData: build/decisions/DC-REPLEN-RELEASE/policy-data.json
+context:
+  forecastConfidence: 0.85
+repeat: 16
+request:
+  apiVersion: harrowquay.platform/v1
+  kind: ActionRequest
+  metadata:
+    caseId: REPLEN-20260607-PATIO-SET-4
+    requirement: AR-REPLEN-RELEASE-001
+    contractVersion: 1.0.0
+    idempotencyKey: REPLEN-20260607-PATIO-SET-4/create-purchase-order
+    requestedBy: spiffe://harrowquay.platform/ns/hq-execution/sa/replenishment-workflow
+  spec:
+    capability: create-purchase-order
+    class: commit
+    parameters: {supplier: SUP-OUTDOOR-07, sku: PATIO-SET-4, quantity: 95, orderValueUSD: 23750}
+    intentRef: REPLEN-20260607-PATIO-SET-4/intent/1

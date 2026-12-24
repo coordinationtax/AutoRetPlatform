@@ -1,0 +1,84 @@
+# Chapter 9: every fact an agent may receive, where it comes from, and how far to trust it.
+# The context service answers only questions listed here. A fact that is not in this file
+# cannot appear in a context package, which is how the legacy inventory feed is kept out.
+apiVersion: harrowquay.platform/v1
+kind: FactCatalog
+metadata:
+  name: retail
+  version: 0.9.0
+
+# Question types route to the truth that may answer them (Chapter 7).
+questionTypes:
+  current-state: {truth: transactional, retrieval: live read through the capability gateway}
+  history:       {truth: analytical,    retrieval: a named measure from the semantic layer}
+  identity:      {truth: master,        retrieval: master records and the crosswalk}
+  guidance:      {truth: reference,     retrieval: search over approved reference documents}
+
+facts:
+  - name: available-to-promise-by-location
+    questionType: current-state
+    authority: order-management
+    owner: ecommerce
+    maxAge: PT15M
+    # Base confidence for a live read is the share of positions that matched in the last
+    # thirty nightly reconciliations (Chapter 7). Chapter 21 measures it continuously.
+    confidence: {base: 0.97}
+    feeds: inventoryConfidence
+    changeTolerance: 0.10
+    compareOn: web
+    invalidatedBy: [retail.oms.order.reserved, retail.wms.stock.held, retail.wms.stock.released,
+                    retail.wms.transfer.received]
+    description: Units the web channel can promise now, at the location that serves it.
+
+  - name: on-hand-and-reserved-by-dc
+    questionType: current-state
+    authority: warehouse-management
+    owner: distribution
+    maxAge: PT15M
+    confidence: {base: 0.98}
+    feeds: inventoryConfidence
+    changeTolerance: 0.10
+    compareOn: available
+    invalidatedBy: [retail.oms.order.reserved, retail.wms.stock.held, retail.wms.stock.released,
+                    retail.wms.transfer.shipped, retail.wms.transfer.received]
+    description: On hand, reserved, held and available at every distribution center.
+
+  - name: supplier-commitment-open-po
+    questionType: current-state
+    authority: procurement
+    owner: procurement
+    maxAge: PT4H
+    # A commitment is only as good as its status: an unconfirmed order is a hope.
+    confidence: {byStatus: {open: 0.6, short-confirmed: 0.9, confirmed: 0.95}}
+    changeTolerance: 0.0
+    compareOn: confirmed
+    invalidatedBy: [retail.procurement.po.created, retail.procurement.po.confirmed,
+                    retail.procurement.po.short-confirmed]
+    description: Open purchase orders for the SKU, with due date, ordered and confirmed units.
+
+  - name: demand-since-open
+    questionType: history
+    authority: semantic-layer
+    owner: merchandising
+    maxAge: PT30M
+    measures: [units_demanded, units_sold, units_backordered]
+    # Analytical facts lose confidence as the history falls behind the present.
+    confidence: {base: 0.95, lagLimit: PT15M}
+    description: Units demanded, sold and backordered today, from the event history.
+
+  - name: product-economics
+    questionType: identity
+    authority: product-master
+    owner: merchandising
+    maxAge: P1D
+    confidence: {base: 0.99}
+    description: Name, category, unit cost and unit price from the product master.
+
+  - name: promotion-guidance
+    questionType: guidance
+    authority: reference-library
+    owner: merchandising
+    maxAge: P7D
+    # Only approved documents are served; drafts are never context.
+    confidence: {byStatus: {approved: 0.9}}
+    description: Passages from approved promotion briefs, supplier terms and freight policy.

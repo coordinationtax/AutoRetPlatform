@@ -1,0 +1,14 @@
+# What the platform is retiring, what replaces it, and when. Chapter 22.
+# `make product-check` fails if a change gives less notice than the policy, or if anything still
+# uses a surface after its removal date. It warns while a replacement cannot yet do the job.
+apiVersion: harrowquay.platform/v1
+kind: Deprecations
+policy:
+  minimumNoticeDays: 90
+deprecations:
+  - surface: deployment
+    name: planner-b
+    replacedBy: planner-c
+    announced: "2026-12-21"
+    removeAfter: "2027-03-31"
+    reason: The 14b weights from October no longer receive fixes; the fallback moves to the newer 32b weights.

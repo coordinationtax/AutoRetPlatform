@@ -1,0 +1,15 @@
+# The one Application applied by hand. Everything else in the cluster comes from Git.
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: harrowquay-root
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/your-org/harrowquay.git   # replace with your fork
+    targetRevision: main
+    path: platform/gitops/apps
+  destination: {server: https://kubernetes.default.svc, namespace: argocd}
+  syncPolicy:
+    automated: {prune: true, selfHeal: true}

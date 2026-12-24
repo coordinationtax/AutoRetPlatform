@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.harrowquay.platform/events/retail.oms.promise.published/v1.json",
+  "title": "retail.oms.promise.published",
+  "description": "A channel now promises delivery this many days later than standard.",
+  "type": "object",
+  "required": [
+    "sku",
+    "channel",
+    "extendDays"
+  ],
+  "properties": {
+    "sku": {
+      "type": "string"
+    },
+    "channel": {
+      "type": "string"
+    },
+    "extendDays": {
+      "type": "integer",
+      "minimum": 0
+    }
+  }
+}

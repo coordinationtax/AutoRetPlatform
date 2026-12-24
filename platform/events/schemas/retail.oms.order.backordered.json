@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.harrowquay.platform/events/retail.oms.order.backordered/v1.json",
+  "title": "retail.oms.order.backordered",
+  "description": "An order could not be reserved and waits for stock.",
+  "type": "object",
+  "required": [
+    "order",
+    "channel",
+    "sku",
+    "quantity",
+    "location"
+  ],
+  "properties": {
+    "order": {
+      "type": "string"
+    },
+    "channel": {
+      "type": "string"
+    },
+    "sku": {
+      "type": "string"
+    },
+    "quantity": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "location": {
+      "type": "string"
+    }
+  }
+}

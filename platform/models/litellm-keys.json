@@ -1,0 +1,66 @@
+[
+  {
+    "key_alias": "promo-rebalance-agent",
+    "models": [
+      "planner-a",
+      "planner-c",
+      "planner-b"
+    ],
+    "rpm_limit": 30,
+    "tpm_limit": null,
+    "max_budget": null,
+    "budget_duration": "1d",
+    "metadata": {
+      "tokensPerDay": 400000,
+      "spiffe": "spiffe://harrowquay.platform/ns/hq-intelligence/sa/promo-rebalance-agent"
+    }
+  },
+  {
+    "key_alias": "replenishment-agent",
+    "models": [
+      "planner-a",
+      "planner-c",
+      "planner-b"
+    ],
+    "rpm_limit": 30,
+    "tpm_limit": null,
+    "max_budget": null,
+    "budget_duration": "1d",
+    "metadata": {
+      "tokensPerDay": 400000,
+      "spiffe": "spiffe://harrowquay.platform/ns/hq-intelligence/sa/replenishment-agent"
+    }
+  },
+  {
+    "key_alias": "promise-truth-agent",
+    "models": [
+      "planner-a",
+      "planner-c",
+      "planner-b"
+    ],
+    "rpm_limit": 30,
+    "tpm_limit": null,
+    "max_budget": null,
+    "budget_duration": "1d",
+    "metadata": {
+      "tokensPerDay": 100000,
+      "spiffe": "spiffe://harrowquay.platform/ns/hq-intelligence/sa/promise-truth-agent"
+    }
+  },
+  {
+    "key_alias": "freight-agent",
+    "models": [
+      "planner-a",
+      "planner-c",
+      "planner-b"
+    ],
+    "rpm_limit": 30,
+    "tpm_limit": null,
+    "max_budget": null,
+    "budget_duration": "1d",
+    "metadata": {
+      "tokensPerDay": 100000,
+      "spiffe": "spiffe://harrowquay.platform/ns/hq-intelligence/sa/freight-agent"
+    }
+  }
+]

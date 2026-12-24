@@ -1,0 +1,31 @@
+apiVersion: harrowquay.platform/v1
+kind: Capability
+metadata: {name: create-purchase-order, version: 1.0.0, owner: procurement, system: procurement, status: active}
+spec:
+  description: Order stock from a supplier at its current terms.
+  summary: "order {quantity} of {sku} from {supplier} for {destination}"   # how a person reads one call (Chapter 15)
+  parameters:
+    type: object
+    required: [supplier, sku, quantity, destination]
+    additionalProperties: false
+    properties:
+      supplier: {type: string}
+      sku: {type: string}
+      quantity: {type: integer, minimum: 1}
+      destination: {type: string}
+      orderValueUSD: {type: number, minimum: 0}
+  limitable: [orderValueUSD]
+  classes:
+    prepare:
+      effects: Prices the order at the supplier's terms and sets its due date. Nothing is sent.
+      events: []
+      expires: PT24H
+      release: Nothing to release; the draft lapses.
+    commit:
+      effects: Sends the purchase order to the supplier.
+      requires: prepare
+      idempotency: required
+      events: [retail.procurement.po.created]
+      irreversible: Once sent, cancelling is a new negotiation with the supplier, not an undo.
+      steps:
+        - {do: send the purchase order, compensate: none}

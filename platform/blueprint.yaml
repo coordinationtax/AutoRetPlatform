@@ -1,0 +1,295 @@
+# The Harrowquay reference platform, as data. Chapter 2.
+# Every component, the plane it belongs to, what it guarantees, what it depends on,
+# and the open-source default that fills its slot. Fitness checks read this file
+# on every change: `make blueprint`.
+apiVersion: harrowquay.platform/v1
+kind: PlatformBlueprint
+metadata:
+  name: harrowquay
+  version: 1.0.0
+planes:
+  - id: foundation
+    tide: none
+    namespace: hq-foundation
+  - id: enterprise
+    tide: Enterprise
+    namespace: hq-enterprise
+  - id: capability
+    tide: Deliver
+    namespace: hq-capability
+  - id: execution
+    tide: Initiate
+    namespace: hq-execution
+  - id: intelligence
+    tide: Think
+    namespace: hq-intelligence
+  - id: trust
+    tide: Governance
+    namespace: hq-trust
+components:
+  # ---------------------------------------------------------------- foundation
+  - id: container-platform
+    plane: foundation
+    role: container-platform
+    runtime: false
+    guarantees: ["Declarative, portable runtime for every component"]
+    default: {projects: [{name: Kubernetes, license: Apache-2.0}]}
+    alternatives: [Any conformant Kubernetes distribution]
+    dependsOn: []
+  - id: infrastructure-as-code
+    plane: foundation
+    role: infrastructure-as-code
+    runtime: false
+    guarantees: [Clusters and networks reproducible from code]
+    default: {projects: [{name: OpenTofu, license: MPL-2.0}]}
+    alternatives: [Crossplane]
+    dependsOn: []
+  - id: gitops
+    plane: foundation
+    role: gitops
+    namespace: argocd
+    upstreamNamespace: true
+    guarantees: [Cluster state equals the repository, Drift is detected and corrected]
+    default: {projects: [{name: Argo CD, license: Apache-2.0}]}
+    alternatives: [Flux]
+    dependsOn: [container-platform]
+  - id: service-mesh
+    plane: foundation
+    role: service-mesh
+    namespace: istio-system
+    upstreamNamespace: true
+    guarantees: [Mutual TLS between all workloads, Traffic policy by workload identity]
+    default: {projects: [{name: Istio, license: Apache-2.0}]}
+    alternatives: [Cilium service mesh]
+    dependsOn: [container-platform, workload-identity]
+  - id: cluster-policy
+    plane: foundation
+    role: cluster-policy
+    runtime: false
+    guarantees: [No workload deploys outside platform rules, Admission rules generated from the blueprint]
+    default: {projects: [{name: Kubernetes ValidatingAdmissionPolicy, license: Apache-2.0}]}
+    alternatives: [Kyverno, OPA Gatekeeper]
+    notes: Built into the Kubernetes API server. Kyverno is added in Chapter 19 for image signature verification.
+    dependsOn: [container-platform]
+  - id: developer-portal
+    plane: foundation
+    role: developer-portal
+    guarantees: [Golden paths for new agents and capabilities, An ownership catalog for every component, A journey every decision team can check its place on, A scorecard for every decision, Ninety days' notice before anything a decision uses is removed]
+    default: {projects: [{name: Backstage, license: Apache-2.0}]}
+    alternatives: []
+    dependsOn: [human-identity]
+  # ---------------------------------------------------------------- enterprise
+  - id: systems-of-record
+    plane: enterprise
+    role: system-of-record
+    namespace: hq-estate
+    guarantees: [Authoritative business state, Domain rules on every transaction]
+    default: {projects: [{name: Harrowquay simulated retail estate, license: Apache-2.0}]}
+    alternatives: ["Your order management, warehouse, procurement and transportation systems"]
+    dependsOn: []
+  - id: change-capture
+    plane: enterprise
+    role: change-capture
+    guarantees: [Every committed change in a system of record becomes an event, Read-only access to change logs]
+    default: {projects: [{name: Debezium, license: Apache-2.0}]}
+    alternatives: [Database logical replication]
+    dependsOn: [systems-of-record, event-backbone]
+  - id: streaming
+    plane: enterprise
+    role: stream-processing
+    guarantees: [Live aggregates and joins over events]
+    default: {projects: [{name: Apache Flink, license: Apache-2.0}]}
+    alternatives: [Kafka Streams]
+    dependsOn: [event-backbone, lakehouse]
+  - id: lakehouse
+    plane: enterprise
+    role: lakehouse
+    guarantees: [History and features in an open table format, SQL over all history]
+    default: {projects: [{name: Apache Iceberg, license: Apache-2.0}, {name: Trino, license: Apache-2.0}]}
+    alternatives: [Delta Lake with Apache Spark]
+    dependsOn: [event-backbone]
+  - id: semantic-layer
+    plane: enterprise
+    role: semantic-layer
+    guarantees: [One definition per business measure, The same answer for every consumer]
+    default: {projects: [{name: Cube Core, license: Apache-2.0}, {name: dbt Core, license: Apache-2.0}]}
+    alternatives: [dbt semantic models]
+    notes: Cube Core's server is Apache-2.0; its client libraries are MIT.
+    dependsOn: [lakehouse]
+  - id: metadata
+    plane: enterprise
+    role: metadata-and-lineage
+    guarantees: [Every dataset has an owner, Every fact traceable to its source]
+    default: {projects: [{name: OpenMetadata, license: Apache-2.0}]}
+    alternatives: [DataHub]
+    dependsOn: [lakehouse]
+  - id: data-quality
+    plane: enterprise
+    role: data-quality
+    guarantees: [Data contracts tested on every load]
+    default: {projects: [{name: Great Expectations, license: Apache-2.0}]}
+    alternatives: [Soda Core]
+    dependsOn: [lakehouse]
+  # ---------------------------------------------------------------- capability
+  - id: capability-gateway
+    plane: capability
+    role: capability-gateway
+    guarantees: [The only path to systems of record, Policy decision on every prepare and commit call, A ledger entry for every commit]
+    default: {projects: [{name: Envoy Gateway, license: Apache-2.0}, {name: Harrowquay capability gate (Python), license: Apache-2.0}]}
+    alternatives: [Apache APISIX]
+    notes: Envoy Gateway verifies each caller's JWT-SVID and routes; the gate runs the checks and writes the ledger (Chapter 11).
+    dependsOn: [systems-of-record, policy-engine, decision-ledger, workload-identity]
+  - id: tool-server
+    plane: capability
+    role: tool-server
+    guarantees: [Agents discover capabilities as tools, Every tool call goes through the gateway]
+    default: {projects: [{name: MCP Python SDK, license: MIT}, {name: Harrowquay tool server (Python), license: Apache-2.0}]}
+    alternatives: []
+    notes: Agents call capabilities as Model Context Protocol tools; the server calls the gateway as the agents' delegate (Chapter 12).
+    dependsOn: [capability-gateway]
+  - id: event-backbone
+    plane: capability
+    role: event-backbone
+    guarantees: ["Durable, ordered, replayable events"]
+    default: {projects: [{name: Apache Kafka, license: Apache-2.0}]}
+    alternatives: [Apache Pulsar]
+    notes: Events use the CloudEvents envelope; topics are described in AsyncAPI.
+    dependsOn: [schema-registry]
+  - id: schema-registry
+    plane: capability
+    role: schema-registry
+    guarantees: [Every schema versioned, Compatibility checked before publish]
+    default: {projects: [{name: Apicurio Registry, license: Apache-2.0}]}
+    alternatives: []
+    dependsOn: []
+  - id: agent-protocol
+    plane: capability
+    role: agent-protocol
+    guarantees: ["Agents delegate to agents through a standard, inspectable protocol", "A delegation carries a question, never a permission", "Every question is journaled with its case"]
+    default: {projects: [{name: Agent2Agent (A2A) protocol, license: Apache-2.0}]}
+    alternatives: []
+    dependsOn: [workload-identity]
+  # ---------------------------------------------------------------- execution
+  - id: durable-workflows
+    plane: execution
+    role: durable-workflows
+    guarantees: [Workflow state survives process and network failure, "Timers, retries and compensation"]
+    default: {projects: [{name: Temporal, license: MIT}]}
+    alternatives: [Conductor]
+    dependsOn: [case-service, human-tasks, agent-runtime, capability-gateway, workload-identity]
+  - id: case-service
+    plane: execution
+    role: case-service
+    guarantees: [One case per business event, The six decision-clock timestamps on every case]
+    default: {projects: [{name: Harrowquay case service (Go), license: Apache-2.0}, {name: PostgreSQL, license: PostgreSQL}]}
+    alternatives: []
+    dependsOn: [decision-ledger, event-backbone]
+  - id: human-tasks
+    plane: execution
+    role: human-tasks
+    guarantees: [Approvals with evidence attached, A named fallback queue for every decision, An approval given faster than its evidence can be read is refused]
+    default: {projects: [{name: Harrowquay task service (Go), license: Apache-2.0}]}
+    alternatives: []
+    dependsOn: [case-service, human-identity]
+  # ---------------------------------------------------------------- intelligence
+  - id: agent-runtime
+    plane: intelligence
+    role: agent-runtime
+    guarantees: [Agents emit structured intent and never write business state, The platform quotes the evidence an intent cites, An agent run resumes from its last checkpoint]
+    default: {projects: [{name: LangGraph, license: MIT}]}
+    alternatives: []
+    dependsOn: [model-gateway, context-service, tool-server, agent-memory, guardrails, agent-protocol]
+  - id: model-gateway
+    plane: intelligence
+    role: model-gateway
+    guarantees: [One interface to every model, "Routing, quotas and metering per decision", Each agent held to its own budget, A case keeps its model across runs]
+    default: {projects: [{name: LiteLLM, license: MIT}]}
+    alternatives: [Envoy AI Gateway]
+    notes: Use only the MIT-licensed core; the enterprise/ directory is under a commercial license.
+    dependsOn: [model-serving]
+  - id: model-serving
+    plane: intelligence
+    role: model-serving
+    guarantees: [Self-hosted open-weight models at production throughput]
+    default: {projects: [{name: vLLM, license: Apache-2.0}, {name: KServe, license: Apache-2.0}]}
+    alternatives: [llama.cpp for small and edge models]
+    dependsOn: []
+  - id: context-service
+    plane: intelligence
+    role: context-service
+    guarantees: ["Every fact carries source, as-of time and confidence", Stale facts revalidated before use]
+    default: {projects: [{name: Harrowquay context service (Python), license: Apache-2.0}, {name: pgvector, license: PostgreSQL}, {name: OpenSearch, license: Apache-2.0}]}
+    alternatives: [Qdrant]
+    dependsOn: [semantic-layer, lakehouse, metadata, capability-gateway]
+  - id: agent-memory
+    plane: intelligence
+    role: agent-memory
+    guarantees: [Memory scoped to a case or decision, Expiry on every entry]
+    default: {projects: [{name: PostgreSQL, license: PostgreSQL}, {name: Valkey, license: BSD-3-Clause}]}
+    alternatives: []
+    dependsOn: []
+  - id: registry
+    plane: intelligence
+    role: registry
+    guarantees: [Every agent and capability has an owner and a version]
+    default: {projects: [{name: Backstage software catalog, license: Apache-2.0}]}
+    alternatives: []
+    dependsOn: [developer-portal]
+  # ---------------------------------------------------------------- trust
+  - id: workload-identity
+    plane: trust
+    role: workload-identity
+    guarantees: ["Short-lived, verifiable identity for every workload", A pod not registered gets no identity]
+    default: {projects: [{name: SPIRE, license: Apache-2.0}]}
+    alternatives: []
+    dependsOn: []
+  - id: human-identity
+    plane: trust
+    role: human-identity
+    guarantees: [Every person signs in with their own identity and roles, Roles are checked when an action happens, not when it was approved]
+    default: {projects: [{name: Keycloak, license: Apache-2.0}]}
+    alternatives: []
+    dependsOn: []
+  - id: policy-engine
+    plane: trust
+    role: policy-engine
+    guarantees: [Authorization decided outside the model, Autonomy levels enforced as policy]
+    default: {projects: [{name: Open Policy Agent, license: Apache-2.0}, {name: OpenFGA, license: Apache-2.0}]}
+    alternatives: [Cedar]
+    dependsOn: []
+  - id: secrets
+    plane: trust
+    role: secrets
+    guarantees: [No long-lived credentials in any workload, Every secret has an owner, its readers and a lifetime]
+    default: {projects: [{name: OpenBao, license: MPL-2.0}]}
+    alternatives: []
+    dependsOn: [workload-identity]
+  - id: guardrails
+    plane: trust
+    role: guardrails
+    guarantees: [Input and output checks on every model call, Personal data detected and masked, Instructions from outside withheld before a model sees them]
+    default: {projects: [{name: NeMo Guardrails, license: Apache-2.0}, {name: Presidio, license: MIT}]}
+    alternatives: [Guardrails AI]
+    dependsOn: []
+  - id: decision-ledger
+    plane: trust
+    role: decision-ledger
+    guarantees: [An append-only record of every decision and its evidence, One verifiable record per case, assembled from every journal, The ledger head anchored where the platform cannot rewrite it]
+    default: {projects: [{name: Harrowquay decision ledger (Go), license: Apache-2.0}, {name: PostgreSQL, license: PostgreSQL}]}
+    alternatives: []
+    dependsOn: []
+  - id: evaluation
+    plane: trust
+    role: evaluation
+    guarantees: [Evaluation gates before any promotion of autonomy, No model deployment takes decision traffic without passing the decision's suite, Golden cases come only from decisions whose outcome held]
+    default: {projects: [{name: promptfoo, license: MIT}, {name: Ragas, license: Apache-2.0}]}
+    alternatives: []
+    dependsOn: [decision-ledger]
+  - id: observability
+    plane: trust
+    role: observability
+    guarantees: [One trace from signal to outcome, Metrics and logs for every component, Service levels measured on the decision clock, Outcomes measured after every closed case, No prompt or completion in any trace]
+    default: {projects: [{name: OpenTelemetry, license: Apache-2.0}, {name: Prometheus, license: Apache-2.0}, {name: Grafana, license: AGPL-3.0-only}, {name: Grafana Tempo, license: AGPL-3.0-only}, {name: Langfuse, license: MIT}]}
+    alternatives: [Jaeger]
+    notes: Use only Langfuse's MIT-licensed core; the ee/ directories need a commercial key.
+    dependsOn: []

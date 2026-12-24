@@ -1,0 +1,19 @@
+# Sunday, 2:14 a.m.: the request that released the $380,000 patio order,
+# replayed against the replenishment contract.
+policyData: build/decisions/DC-REPLEN-RELEASE/policy-data.json
+context:
+  forecastConfidence: 0.62
+requests:
+  - apiVersion: harrowquay.platform/v1
+    kind: ActionRequest
+    metadata:
+      caseId: REPLEN-20260607-PATIO-SET-4
+      requirement: AR-REPLEN-RELEASE-001
+      contractVersion: 1.0.0
+      idempotencyKey: REPLEN-20260607-PATIO-SET-4/create-purchase-order/1
+      requestedBy: spiffe://harrowquay.platform/ns/hq-execution/sa/replenishment-workflow
+    spec:
+      capability: create-purchase-order
+      class: commit
+      parameters: {supplier: SUP-OUTDOOR-07, sku: PATIO-SET-4, quantity: 1520, orderValueUSD: 380000}
+      intentRef: REPLEN-20260607-PATIO-SET-4/intent/1

@@ -1,0 +1,427 @@
+# Generated from platform/blueprint.yaml by `make mesh`. Do not edit by hand.
+apiVersion: security.istio.io/v1
+kind: PeerAuthentication
+metadata:
+  name: default
+  namespace: istio-system
+spec:
+  mtls:
+    mode: STRICT
+---
+apiVersion: security.istio.io/v1
+kind: AuthorizationPolicy
+metadata:
+  name: allow-nothing
+  namespace: hq-capability
+spec: {}
+---
+apiVersion: security.istio.io/v1
+kind: AuthorizationPolicy
+metadata:
+  name: allow-nothing
+  namespace: hq-enterprise
+spec: {}
+---
+apiVersion: security.istio.io/v1
+kind: AuthorizationPolicy
+metadata:
+  name: allow-nothing
+  namespace: hq-estate
+spec: {}
+---
+apiVersion: security.istio.io/v1
+kind: AuthorizationPolicy
+metadata:
+  name: allow-nothing
+  namespace: hq-execution
+spec: {}
+---
+apiVersion: security.istio.io/v1
+kind: AuthorizationPolicy
+metadata:
+  name: allow-nothing
+  namespace: hq-foundation
+spec: {}
+---
+apiVersion: security.istio.io/v1
+kind: AuthorizationPolicy
+metadata:
+  name: allow-nothing
+  namespace: hq-intelligence
+spec: {}
+---
+apiVersion: security.istio.io/v1
+kind: AuthorizationPolicy
+metadata:
+  name: allow-nothing
+  namespace: hq-trust
+spec: {}
+---
+apiVersion: security.istio.io/v1
+kind: AuthorizationPolicy
+metadata:
+  name: allow-callers-of-agent-memory
+  namespace: hq-intelligence
+spec:
+  selector:
+    matchLabels:
+      harrowquay.platform/component: agent-memory
+  action: ALLOW
+  rules:
+  - from:
+    - source:
+        principals:
+        - harrowquay.platform/ns/hq-intelligence/sa/agent-runtime
+---
+apiVersion: security.istio.io/v1
+kind: AuthorizationPolicy
+metadata:
+  name: allow-callers-of-agent-protocol
+  namespace: hq-capability
+spec:
+  selector:
+    matchLabels:
+      harrowquay.platform/component: agent-protocol
+  action: ALLOW
+  rules:
+  - from:
+    - source:
+        principals:
+        - harrowquay.platform/ns/hq-intelligence/sa/agent-runtime
+---
+apiVersion: security.istio.io/v1
+kind: AuthorizationPolicy
+metadata:
+  name: allow-callers-of-agent-runtime
+  namespace: hq-intelligence
+spec:
+  selector:
+    matchLabels:
+      harrowquay.platform/component: agent-runtime
+  action: ALLOW
+  rules:
+  - from:
+    - source:
+        principals:
+        - harrowquay.platform/ns/hq-execution/sa/durable-workflows
+---
+apiVersion: security.istio.io/v1
+kind: AuthorizationPolicy
+metadata:
+  name: allow-callers-of-capability-gateway
+  namespace: hq-capability
+spec:
+  selector:
+    matchLabels:
+      harrowquay.platform/component: capability-gateway
+  action: ALLOW
+  rules:
+  - from:
+    - source:
+        principals:
+        - harrowquay.platform/ns/hq-capability/sa/tool-server
+        - harrowquay.platform/ns/hq-execution/sa/durable-workflows
+        - harrowquay.platform/ns/hq-intelligence/sa/context-service
+---
+apiVersion: security.istio.io/v1
+kind: AuthorizationPolicy
+metadata:
+  name: allow-callers-of-case-service
+  namespace: hq-execution
+spec:
+  selector:
+    matchLabels:
+      harrowquay.platform/component: case-service
+  action: ALLOW
+  rules:
+  - from:
+    - source:
+        principals:
+        - harrowquay.platform/ns/hq-execution/sa/durable-workflows
+        - harrowquay.platform/ns/hq-execution/sa/human-tasks
+---
+apiVersion: security.istio.io/v1
+kind: AuthorizationPolicy
+metadata:
+  name: allow-callers-of-context-service
+  namespace: hq-intelligence
+spec:
+  selector:
+    matchLabels:
+      harrowquay.platform/component: context-service
+  action: ALLOW
+  rules:
+  - from:
+    - source:
+        principals:
+        - harrowquay.platform/ns/hq-intelligence/sa/agent-runtime
+---
+apiVersion: security.istio.io/v1
+kind: AuthorizationPolicy
+metadata:
+  name: allow-callers-of-decision-ledger
+  namespace: hq-trust
+spec:
+  selector:
+    matchLabels:
+      harrowquay.platform/component: decision-ledger
+  action: ALLOW
+  rules:
+  - from:
+    - source:
+        principals:
+        - harrowquay.platform/ns/hq-capability/sa/capability-gateway
+        - harrowquay.platform/ns/hq-execution/sa/case-service
+        - harrowquay.platform/ns/hq-trust/sa/evaluation
+---
+apiVersion: security.istio.io/v1
+kind: AuthorizationPolicy
+metadata:
+  name: allow-callers-of-developer-portal
+  namespace: hq-foundation
+spec:
+  selector:
+    matchLabels:
+      harrowquay.platform/component: developer-portal
+  action: ALLOW
+  rules:
+  - from:
+    - source:
+        principals:
+        - harrowquay.platform/ns/hq-intelligence/sa/registry
+---
+apiVersion: security.istio.io/v1
+kind: AuthorizationPolicy
+metadata:
+  name: allow-callers-of-event-backbone
+  namespace: hq-capability
+spec:
+  selector:
+    matchLabels:
+      harrowquay.platform/component: event-backbone
+  action: ALLOW
+  rules:
+  - from:
+    - source:
+        principals:
+        - harrowquay.platform/ns/hq-enterprise/sa/change-capture
+        - harrowquay.platform/ns/hq-enterprise/sa/lakehouse
+        - harrowquay.platform/ns/hq-enterprise/sa/streaming
+        - harrowquay.platform/ns/hq-execution/sa/case-service
+---
+apiVersion: security.istio.io/v1
+kind: AuthorizationPolicy
+metadata:
+  name: allow-callers-of-guardrails
+  namespace: hq-trust
+spec:
+  selector:
+    matchLabels:
+      harrowquay.platform/component: guardrails
+  action: ALLOW
+  rules:
+  - from:
+    - source:
+        principals:
+        - harrowquay.platform/ns/hq-intelligence/sa/agent-runtime
+---
+apiVersion: security.istio.io/v1
+kind: AuthorizationPolicy
+metadata:
+  name: allow-callers-of-human-identity
+  namespace: hq-trust
+spec:
+  selector:
+    matchLabels:
+      harrowquay.platform/component: human-identity
+  action: ALLOW
+  rules:
+  - from:
+    - source:
+        principals:
+        - harrowquay.platform/ns/hq-execution/sa/human-tasks
+        - harrowquay.platform/ns/hq-foundation/sa/developer-portal
+---
+apiVersion: security.istio.io/v1
+kind: AuthorizationPolicy
+metadata:
+  name: allow-callers-of-human-tasks
+  namespace: hq-execution
+spec:
+  selector:
+    matchLabels:
+      harrowquay.platform/component: human-tasks
+  action: ALLOW
+  rules:
+  - from:
+    - source:
+        principals:
+        - harrowquay.platform/ns/hq-execution/sa/durable-workflows
+---
+apiVersion: security.istio.io/v1
+kind: AuthorizationPolicy
+metadata:
+  name: allow-callers-of-lakehouse
+  namespace: hq-enterprise
+spec:
+  selector:
+    matchLabels:
+      harrowquay.platform/component: lakehouse
+  action: ALLOW
+  rules:
+  - from:
+    - source:
+        principals:
+        - harrowquay.platform/ns/hq-enterprise/sa/data-quality
+        - harrowquay.platform/ns/hq-enterprise/sa/metadata
+        - harrowquay.platform/ns/hq-enterprise/sa/semantic-layer
+        - harrowquay.platform/ns/hq-enterprise/sa/streaming
+        - harrowquay.platform/ns/hq-intelligence/sa/context-service
+---
+apiVersion: security.istio.io/v1
+kind: AuthorizationPolicy
+metadata:
+  name: allow-callers-of-metadata
+  namespace: hq-enterprise
+spec:
+  selector:
+    matchLabels:
+      harrowquay.platform/component: metadata
+  action: ALLOW
+  rules:
+  - from:
+    - source:
+        principals:
+        - harrowquay.platform/ns/hq-intelligence/sa/context-service
+---
+apiVersion: security.istio.io/v1
+kind: AuthorizationPolicy
+metadata:
+  name: allow-callers-of-model-gateway
+  namespace: hq-intelligence
+spec:
+  selector:
+    matchLabels:
+      harrowquay.platform/component: model-gateway
+  action: ALLOW
+  rules:
+  - from:
+    - source:
+        principals:
+        - harrowquay.platform/ns/hq-intelligence/sa/agent-runtime
+---
+apiVersion: security.istio.io/v1
+kind: AuthorizationPolicy
+metadata:
+  name: allow-callers-of-model-serving
+  namespace: hq-intelligence
+spec:
+  selector:
+    matchLabels:
+      harrowquay.platform/component: model-serving
+  action: ALLOW
+  rules:
+  - from:
+    - source:
+        principals:
+        - harrowquay.platform/ns/hq-intelligence/sa/model-gateway
+---
+apiVersion: security.istio.io/v1
+kind: AuthorizationPolicy
+metadata:
+  name: allow-callers-of-policy-engine
+  namespace: hq-trust
+spec:
+  selector:
+    matchLabels:
+      harrowquay.platform/component: policy-engine
+  action: ALLOW
+  rules:
+  - from:
+    - source:
+        principals:
+        - harrowquay.platform/ns/hq-capability/sa/capability-gateway
+---
+apiVersion: security.istio.io/v1
+kind: AuthorizationPolicy
+metadata:
+  name: allow-callers-of-schema-registry
+  namespace: hq-capability
+spec:
+  selector:
+    matchLabels:
+      harrowquay.platform/component: schema-registry
+  action: ALLOW
+  rules:
+  - from:
+    - source:
+        principals:
+        - harrowquay.platform/ns/hq-capability/sa/event-backbone
+---
+apiVersion: security.istio.io/v1
+kind: AuthorizationPolicy
+metadata:
+  name: allow-callers-of-semantic-layer
+  namespace: hq-enterprise
+spec:
+  selector:
+    matchLabels:
+      harrowquay.platform/component: semantic-layer
+  action: ALLOW
+  rules:
+  - from:
+    - source:
+        principals:
+        - harrowquay.platform/ns/hq-intelligence/sa/context-service
+---
+apiVersion: security.istio.io/v1
+kind: AuthorizationPolicy
+metadata:
+  name: allow-callers-of-systems-of-record
+  namespace: hq-estate
+spec:
+  selector:
+    matchLabels:
+      harrowquay.platform/component: systems-of-record
+  action: ALLOW
+  rules:
+  - from:
+    - source:
+        principals:
+        - harrowquay.platform/ns/hq-capability/sa/capability-gateway
+        - harrowquay.platform/ns/hq-enterprise/sa/change-capture
+---
+apiVersion: security.istio.io/v1
+kind: AuthorizationPolicy
+metadata:
+  name: allow-callers-of-tool-server
+  namespace: hq-capability
+spec:
+  selector:
+    matchLabels:
+      harrowquay.platform/component: tool-server
+  action: ALLOW
+  rules:
+  - from:
+    - source:
+        principals:
+        - harrowquay.platform/ns/hq-intelligence/sa/agent-runtime
+---
+apiVersion: security.istio.io/v1
+kind: AuthorizationPolicy
+metadata:
+  name: allow-callers-of-workload-identity
+  namespace: hq-trust
+spec:
+  selector:
+    matchLabels:
+      harrowquay.platform/component: workload-identity
+  action: ALLOW
+  rules:
+  - from:
+    - source:
+        principals:
+        - harrowquay.platform/ns/hq-capability/sa/agent-protocol
+        - harrowquay.platform/ns/hq-capability/sa/capability-gateway
+        - harrowquay.platform/ns/hq-execution/sa/durable-workflows
+        - harrowquay.platform/ns/hq-trust/sa/secrets

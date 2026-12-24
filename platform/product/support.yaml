@@ -1,0 +1,23 @@
+# What a decision team can expect from the platform team, by the decision's autonomy level. Chapter 22.
+apiVersion: harrowquay.platform/v1
+kind: Support
+tiers:
+  - name: tier-1
+    when: {autonomyLevelAtLeast: 4}       # nobody approves before commit, so the platform must answer fast
+    hours: 24x7
+    respond: PT15M
+    channel: page the platform on-call through Alertmanager
+  - name: tier-2
+    when: {autonomyLevelAtLeast: 3}
+    hours: business hours in the decision owner's time zone
+    respond: PT1H
+    channel: the platform team's support queue
+  - name: tier-3
+    when: {autonomyLevelAtLeast: 0}
+    hours: business hours
+    respond: P1D
+    channel: the platform team's support queue
+promises:
+  - The platform team owns every SLO labelled platform-team in platform/observability/slos.yaml.
+  - Breaking changes to anything a decision uses are announced 90 days ahead in platform/product/deprecations.yaml.
+  - Every decision gets a scorecard, refreshed nightly, that its owner can read without asking.

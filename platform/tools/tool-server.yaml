@@ -1,0 +1,12 @@
+# The tool server: how agents see business capabilities as tools. Chapter 12.
+apiVersion: harrowquay.platform/v1
+kind: ToolServer
+identity: spiffe://harrowquay.platform/ns/hq-capability/sa/tool-server
+audience: tool-server                 # agents present a JWT-SVID for this audience
+limits:
+  callsPerRun: 40                     # every tool call an agent run may make
+  openPreparationsPerRun: 3           # distinct preparations one run may hold at once
+  resultCharacters: 8000              # longer results are cut, and the model is told
+meta:                                 # keys an agent runtime puts in each tools/call _meta
+  case: harrowquay.platform/caseId
+  run: harrowquay.platform/runId

@@ -1,0 +1,36 @@
+# What the platform promises about its decisions, measured from its own journals. Chapter 21.
+# Each SLO counts cases (or calls) that were good against all that were measured, over a window.
+# `make observe` evaluates them against the lab; `make observability` renders the Prometheus rules
+# and the OpenTelemetry Collector configuration the cluster runs.
+apiVersion: harrowquay.platform/v1
+kind: ServiceLevels
+window: 28d
+slos:
+  - name: proposal-time
+    description: An agent proposes within five minutes of the change it reacts to.
+    sli: {from: change_observed, to: first_proposal}
+    threshold: 5m
+    objective: 0.99
+    owner: platform-team
+  - name: decision-time
+    description: A decision is made (approved and ready to commit) within the contract's approval window.
+    sli: {from: change_observed, to: decision_made}
+    threshold: 60m
+    objective: 0.95
+    owner: decision-owners
+  - name: commit-time
+    description: Once decided, actions are committed within five minutes.
+    sli: {from: decision_made, to: actions_committed}
+    threshold: 5m
+    objective: 0.99
+    owner: platform-team
+  - name: model-availability
+    description: Model requests are served, by the routed deployment or a fallback.
+    sli: {calls: served}
+    objective: 0.995
+    owner: platform-team
+  - name: promise-kept
+    description: Customers are told the truth; no order is backordered while its promise says it will arrive on time.
+    sli: {outcome: promise-kept}
+    objective: 0.98
+    owner: decision-owners

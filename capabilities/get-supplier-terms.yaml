@@ -1,0 +1,15 @@
+apiVersion: harrowquay.platform/v1
+kind: Capability
+metadata: {name: get-supplier-terms, version: 1.0.0, owner: procurement, system: procurement, status: active}
+spec:
+  description: Unit cost and lead time a supplier offers for a SKU.
+  summary: "read {supplier}'s terms for {sku}"   # how a person reads one call (Chapter 15)
+  parameters:
+    type: object
+    required: [supplier, sku]
+    additionalProperties: false
+    properties:
+      supplier: {type: string}
+      sku: {type: string}
+  classes:
+    read: {effects: none}

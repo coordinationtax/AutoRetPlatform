@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.harrowquay.platform/events/retail.wms.transfer.received/v1.json",
+  "title": "retail.wms.transfer.received",
+  "description": "A transfer's units were received at its destination.",
+  "type": "object",
+  "required": [
+    "transfer",
+    "sku",
+    "location",
+    "units"
+  ],
+  "properties": {
+    "transfer": {
+      "type": "string"
+    },
+    "sku": {
+      "type": "string"
+    },
+    "location": {
+      "type": "string"
+    },
+    "units": {
+      "type": "integer",
+      "minimum": 1
+    }
+  }
+}

@@ -1,0 +1,15 @@
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: ${{ values.name }}
+  annotations:
+    harrowquay.platform/decision: ${{ values.decision }}
+  tags: [agent]
+spec:
+  type: agent
+  lifecycle: experimental
+  owner: ${{ values.owner }}
+  system: harrowquay
+  dependsOn:
+    - component:decision-${{ values.decision }}
+    - component:agent-runtime

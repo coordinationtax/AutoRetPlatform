@@ -1,0 +1,19 @@
+# How long each record is kept, and whether it may hold personal data. Chapter 20.
+# `make record-check` fails when the platform writes a journal that is not listed here.
+apiVersion: harrowquay.platform/v1
+kind: Retention
+records:
+  ledger.jsonl:                  {keep: 7y,  personalData: false, why: the decision record auditors and regulators read}
+  anchors.jsonl:                 {keep: 7y,  personalData: false, why: proves the ledger was not rewritten}
+  cases.jsonl:                   {keep: 7y,  personalData: false, why: the decision clock and case history}
+  tasks.jsonl:                   {keep: 7y,  personalData: false, why: evidence packs and who approved what}
+  workflows/*.jsonl:             {keep: 1y,  personalData: false, why: replay and incident investigation}
+  agents/intents/*.json:         {keep: 7y,  personalData: false, why: what each agent proposed and why}
+  agents/checkpoints.jsonl:      {keep: 180d, personalData: false, why: agent traces; masked before they are written}
+  models/usage.jsonl:            {keep: 2y,  personalData: false, why: cost and model provenance}
+  a2a/delegations.jsonl:         {keep: 7y,  personalData: false, why: which agents were consulted}
+  guardrails/events.jsonl:       {keep: 2y,  personalData: false, why: what was masked, withheld or blocked}
+  guardrails/pii-vault.jsonl:    {keep: 90d, personalData: true,  why: the only place masked values live; erasable}
+  outcomes.jsonl:                {keep: 7y,  personalData: false, why: what each decision achieved; read with the ledger (Chapter 21)}
+  topics/*.jsonl:                {keep: 30d, personalData: false, why: event streams; the systems of record keep the truth}
+  relay.json:                    {keep: 30d, personalData: false, why: the outbox relay's position}

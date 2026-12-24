@@ -1,0 +1,46 @@
+# Decision contract for the decision that released the $380,000 patio order.
+# Level 4 within the limits finance set; anything else goes to a buyer.
+apiVersion: harrowquay.platform/v1
+kind: DecisionContract
+metadata:
+  id: DC-REPLEN-RELEASE
+  version: 1.0.0
+  requirement: AR-REPLEN-RELEASE-001
+  owner: merchandising-director-outdoor
+  approvals:
+    - {role: business-owner, by: outdoor-director, at: "2026-06-12T15:00:00-05:00"}
+    - {role: platform-architecture, by: priya.nair, at: "2026-06-12T15:10:00-05:00"}
+    - {role: risk, by: grace.lin, at: "2026-06-12T16:00:00-05:00"}
+spec:
+  purpose: Keep seasonal outdoor categories in stock by releasing replenishment orders to approved suppliers.
+  scope:
+    categories: [outdoor-furniture, outdoor-living]
+    locations: [DC-EAST, DC-CENTRAL, DC-WEST]
+    horizon: P21D
+  contextMinimums:
+    forecastConfidence: 0.8
+  policy:
+    prohibitions:
+      - Never order from a supplier that is not approved for the item and destination.
+      - Never release an order during a category buying freeze.
+  authority:
+    autonomyLevel: 4
+    approvers: []
+  tools:
+    - capability: get-supplier-terms
+      classes: [read]
+    - capability: create-purchase-order
+      classes: [prepare, commit]
+      limits: {orderValueUSD: 25000}
+  caseLimits:
+    orderValueUSD: 50000
+  verification:
+    event: purchase-order-acknowledged
+    within: P1D
+  escalation:
+    queue: buyers-outdoor
+    respondWithin: PT4H
+    triggers: [any limit exceeded, forecast confidence below minimum, policy refusal]
+  audit:
+    ledger: required
+    retainYears: 7

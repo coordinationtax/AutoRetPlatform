@@ -1,0 +1,19 @@
+apiVersion: harrowquay.platform/v1
+kind: Capability
+metadata: {name: create-store-replenishment, version: 0.1.0, owner: distribution, system: wms, status: planned}
+spec:
+  description: Send stock from a distribution center to a store.
+  parameters:
+    type: object
+    required: [sku, store, units]
+    properties: {sku: {type: string}, store: {type: string}, units: {type: integer, minimum: 1}}
+  limitable: [units]
+  classes:
+    prepare: {effects: Holds the units at the distribution center., events: [retail.wms.stock.held], expires: PT4H, release: The hold is released.}
+    commit:
+      effects: Picks and ships the held units to the store.
+      requires: prepare
+      idempotency: required
+      events: [retail.wms.stock.released]
+      irreversible: Once picked and shipped, stock in a store comes back only on a return transfer.
+      steps: [{do: ship the held units, compensate: none}]

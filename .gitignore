@@ -1,0 +1,7 @@
+build/
+__pycache__/
+.pytest_cache/
+*.db
+monday-events.jsonl
+.venv/
+*.egg-info/

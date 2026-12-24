@@ -1,0 +1,195 @@
+# Chapter 12: every business event type, its owner and the schema of its data.
+# `make events` writes one JSON Schema per type and the AsyncAPI description of the topics;
+# `make events-check` compares this file with what was last released (registry.lock.json).
+# Compatibility rule: a new version may add optional fields. It may not remove a field,
+# change a field's type, make a field required, or narrow what a field accepts.
+apiVersion: harrowquay.platform/v1
+kind: EventCatalog
+metadata:
+  name: retail-estate-events
+  version: 1.0.0
+events:
+  retail.oms.order.reserved:
+    version: 1
+    owner: ecommerce
+    subject: order id
+    description: An order reserved stock at the location that serves its channel.
+    data:
+      required: [order, channel, sku, quantity, location]
+      properties:
+        order: {type: string}
+        channel: {type: string}
+        sku: {type: string}
+        quantity: {type: integer, minimum: 1}
+        location: {type: string}
+  retail.oms.order.backordered:
+    version: 1
+    owner: ecommerce
+    subject: order id
+    description: An order could not be reserved and waits for stock.
+    data:
+      required: [order, channel, sku, quantity, location]
+      properties:
+        order: {type: string}
+        channel: {type: string}
+        sku: {type: string}
+        quantity: {type: integer, minimum: 1}
+        location: {type: string}
+  retail.oms.promise.published:
+    version: 1
+    owner: ecommerce
+    subject: SKU
+    description: A channel now promises delivery this many days later than standard.
+    data:
+      required: [sku, channel, extendDays]
+      properties:
+        sku: {type: string}
+        channel: {type: string}
+        extendDays: {type: integer, minimum: 0}
+  retail.wms.stock.snapshot:
+    version: 1
+    owner: distribution
+    subject: SKU@location
+    description: The stock position for a SKU at a location when change capture started.
+    data:
+      required: [sku, location, onHand, reserved, held, inTransit]
+      properties:
+        sku: {type: string}
+        location: {type: string}
+        onHand: {type: integer, minimum: 0}
+        reserved: {type: integer, minimum: 0}
+        held: {type: integer, minimum: 0}
+        inTransit: {type: integer, minimum: 0}
+  retail.wms.stock.held:
+    version: 1
+    owner: distribution
+    subject: SKU
+    description: Units at a location were set aside and no longer count as available.
+    data:
+      required: [sku, location, units, reason]
+      properties:
+        sku: {type: string}
+        location: {type: string}
+        units: {type: integer, minimum: 1}
+        reason: {type: string}
+  retail.wms.stock.released:
+    version: 1
+    owner: distribution
+    subject: SKU
+    description: Held units were released, to be available again or to ship on a transfer.
+    data:
+      required: [sku, location, units, reason]
+      properties:
+        sku: {type: string}
+        location: {type: string}
+        units: {type: integer, minimum: 1}
+        reason: {type: string}
+  retail.wms.transfer.shipped:
+    version: 1
+    owner: distribution
+    subject: transfer id
+    description: A transfer left its origin and its units are in transit.
+    data:
+      required: [transfer, sku, from, to, units, booking]
+      properties:
+        transfer: {type: string}
+        sku: {type: string}
+        from: {type: string}
+        to: {type: string}
+        units: {type: integer, minimum: 1}
+        booking: {type: [string, "null"]}
+  retail.wms.transfer.received:
+    version: 1
+    owner: distribution
+    subject: transfer id
+    description: A transfer's units were received at its destination.
+    data:
+      required: [transfer, sku, location, units]
+      properties:
+        transfer: {type: string}
+        sku: {type: string}
+        location: {type: string}
+        units: {type: integer, minimum: 1}
+  retail.procurement.po.snapshot:
+    version: 1
+    owner: procurement
+    subject: purchase order id
+    description: A purchase order as it stood when change capture started.
+    data:
+      required: [po, sku, destination, ordered, confirmed, status, due]
+      properties:
+        po: {type: string}
+        sku: {type: string}
+        destination: {type: string}
+        ordered: {type: integer, minimum: 1}
+        confirmed: {type: [integer, "null"], minimum: 0}
+        status: {type: string}
+        due: {type: string, format: date}
+  retail.procurement.po.created:
+    version: 1
+    owner: procurement
+    subject: purchase order id
+    description: A purchase order was sent to a supplier.
+    data:
+      required: [po, supplier, sku, quantity, valueUSD, destination, due]
+      properties:
+        po: {type: string}
+        supplier: {type: string}
+        sku: {type: string}
+        quantity: {type: integer, minimum: 1}
+        valueUSD: {type: number, minimum: 0}
+        destination: {type: string}
+        due: {type: string, format: date}
+  retail.procurement.po.confirmed:
+    version: 1
+    owner: procurement
+    subject: purchase order id
+    description: The supplier confirmed the full quantity ordered.
+    data:
+      required: [po, sku, ordered, confirmed, fillRate, due]
+      properties:
+        po: {type: string}
+        sku: {type: string}
+        ordered: {type: integer, minimum: 1}
+        confirmed: {type: integer, minimum: 0}
+        fillRate: {type: number, minimum: 0, maximum: 1}
+        due: {type: string, format: date}
+  retail.procurement.po.short-confirmed:
+    version: 1
+    owner: procurement
+    subject: purchase order id
+    description: The supplier confirmed less than the quantity ordered.
+    data:
+      required: [po, sku, ordered, confirmed, fillRate, due]
+      properties:
+        po: {type: string}
+        sku: {type: string}
+        ordered: {type: integer, minimum: 1}
+        confirmed: {type: integer, minimum: 0}
+        fillRate: {type: number, minimum: 0, maximum: 1}
+        due: {type: string, format: date}
+  retail.tms.booking.created:
+    version: 1
+    owner: transportation
+    subject: booking id
+    description: Freight was booked on a lane, at a quoted cost and arrival.
+    data:
+      required: [booking, origin, destination, service, units, costUSD, eta]
+      properties:
+        booking: {type: string}
+        origin: {type: string}
+        destination: {type: string}
+        service: {type: string}
+        units: {type: integer, minimum: 1}
+        costUSD: {type: number, minimum: 0}
+        eta: {type: string, format: date-time}
+  retail.tms.booking.cancelled:
+    version: 1
+    owner: transportation
+    subject: booking id
+    description: A freight booking was cancelled, usually as a compensation.
+    data:
+      required: [booking, reason]
+      properties:
+        booking: {type: string}
+        reason: {type: string}

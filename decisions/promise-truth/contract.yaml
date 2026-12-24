@@ -1,0 +1,48 @@
+# Decision contract for telling customers the truth when supply changes. Chapter 23.
+# Level 4 within one limit: the agent may extend web delivery promises by up to three days,
+# and nothing else. Every customer-facing change it makes is reversible (Chapter 14).
+apiVersion: harrowquay.platform/v1
+kind: DecisionContract
+metadata:
+  id: DC-PROMISE-TRUTH
+  version: 1.0.0                 # 0.1.0 was the golden path's shadow-mode draft; 1.0.0 raises it to level 4 on evidence
+  requirement: AR-PROMISE-TRUTH-001
+  owner: merchandising-director-home
+  approvals:
+    - {role: business-owner, by: elena.ruiz, at: "2026-12-22T10:00:00-06:00"}
+    - {role: platform-architecture, by: priya.nair, at: "2026-12-22T10:20:00-06:00"}
+    - {role: risk, by: risk-office, at: "2026-12-22T14:00:00-06:00"}
+spec:
+  purpose: Tell customers the truth about delivery dates when supply changes after a decision has been made.
+  scope:
+    categories: [home]
+    locations: [DC-EAST, DC-CENTRAL, DC-WEST]
+    channels: [web]
+    horizon: P7D
+  contextMinimums:
+    inventoryConfidence: 0.9
+  policy:
+    prohibitions:
+      - Never shorten a delivery promise; only people restore one.
+      - Never change a promise for a SKU outside the promotion's categories.
+  authority:
+    autonomyLevel: 4
+    approvers: []
+  tools:
+    - capability: get-available-to-promise
+      classes: [read]
+    - capability: publish-delivery-promise
+      classes: [prepare, commit]
+      limits: {extendDays: 3}
+  caseLimits:
+    extendDays: 3
+  verification:
+    event: promise-published
+    within: PT1H
+  escalation:
+    queue: merchandising-planners
+    respondWithin: PT1H
+    triggers: [any limit exceeded, policy refusal]
+  audit:
+    ledger: required
+    retainYears: 7

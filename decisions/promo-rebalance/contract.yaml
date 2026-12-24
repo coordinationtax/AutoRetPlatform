@@ -1,0 +1,59 @@
+# Decision contract for promotional inventory rebalancing. Level 3: the agent
+# prepares, two named roles approve, the workflow commits.
+apiVersion: harrowquay.platform/v1
+kind: DecisionContract
+metadata:
+  id: DC-PROMO-REBAL
+  version: 2.0.0                 # 2.0.0: adds a capability (freight options, read by the freight agent), a major change under Chapter 3's rules (Chapter 18)
+  requirement: AR-PROMO-REBAL-001
+  owner: merchandising-director-home
+  approvals:
+    - {role: business-owner, by: elena.ruiz, at: "2026-06-10T10:00:00-05:00"}
+    - {role: platform-architecture, by: priya.nair, at: "2026-06-10T10:05:00-05:00"}
+    - {role: risk, by: risk-office, at: "2026-06-10T11:30:00-05:00"}
+    # 2.0.0 (Chapter 18): re-approved for the freight agent's read
+    - {role: business-owner, by: elena.ruiz, at: "2026-06-24T09:00:00-05:00"}
+    - {role: platform-architecture, by: priya.nair, at: "2026-06-24T09:20:00-05:00"}
+    - {role: risk, by: risk-office, at: "2026-06-24T14:00:00-05:00"}
+spec:
+  purpose: Protect promotion sales by moving stock between distribution centers when demand runs ahead of plan.
+  scope:
+    categories: [home]
+    locations: [DC-EAST, DC-CENTRAL, DC-WEST]
+    channels: [web, stores]
+    horizon: P7D
+  contextMinimums:
+    inventoryConfidence: 0.9
+  policy:
+    prohibitions:
+      - Never move stock that is reserved for a confirmed customer order.
+      - Never move stock under a quality hold or recall.
+  authority:
+    autonomyLevel: 3
+    approvers: [transportation-approver, merchandising-approver]
+  tools:
+    - capability: get-available-to-promise
+      classes: [read]
+    - capability: get-on-hand-by-dc
+      classes: [read]
+    - capability: transfer-inventory
+      classes: [prepare, commit]
+      limits: {units: 1000, freightCostUSD: 20000}
+    - capability: publish-delivery-promise
+      classes: [prepare, commit]
+      limits: {extendDays: 3}
+    - capability: get-freight-options
+      classes: [read]
+      via: freight-agent           # read only by the freight agent, when this decision's agent asks it (Chapter 18)
+  caseLimits:
+    freightCostUSD: 30000
+  verification:
+    event: inventory-received
+    within: P2D
+  escalation:
+    queue: merchandising-planners
+    respondWithin: PT1H
+    triggers: [any limit exceeded, approval not given within the decision interval, policy refusal]
+  audit:
+    ledger: required
+    retainYears: 7

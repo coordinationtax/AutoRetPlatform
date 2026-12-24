@@ -1,0 +1,33 @@
+# Architecture requirement for telling customers the truth when supply changes. Chapter 23.
+# Started from the new-decision golden path at level 1; raised to level 4 with the evidence
+# Chapter 22's journey asks for: an outcome measure and a passing decision suite.
+apiVersion: harrowquay.platform/v1
+kind: ArchitectureRequirement
+metadata:
+  id: AR-PROMISE-TRUTH-001
+  decision: "Extend web delivery promises when a supplier short-confirms stock a promotion depends on"
+  businessOwner: merchandising-director-home
+spec:
+  clockTargets:
+    detection: PT15M
+    context: PT15M
+    decision: PT5M            # level 4: nobody waits for an approval
+    execution: PT5M
+    verification: PT1H
+  authority:
+    autonomyLevel: 4
+    capabilityClasses: [read, recommend, prepare, commit]
+    limits:
+      maxExtendDays: 3
+  context:
+    - fact: supplier-commitment-open-po
+      authority: procurement
+      maxAge: PT4H
+    - fact: available-to-promise-by-location
+      authority: order-management
+      maxAge: PT15M
+  fallback:
+    queue: merchandising-planners
+  evidence:
+    ledger: required
+    clockTimestamps: required

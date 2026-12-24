@@ -1,0 +1,39 @@
+# The journey a decision team takes onto the platform, as steps the repository can check. Chapter 22.
+# `make journey` shows where every decision stands; `make product-check` fails on a gap nobody has
+# waived. A waiver is debt with an owner and a date, not a permission.
+apiVersion: harrowquay.platform/v1
+kind: Journey
+steps:
+  - id: requirement
+    says: An architecture requirement record names the decision, its owner and its clock targets (Chapter 1).
+  - id: contract
+    says: A decision contract, approved by the business owner, platform architecture and risk (Chapter 3).
+  - id: capabilities
+    says: Every capability the contract names exists and is active (Chapter 10).
+  - id: agent
+    says: An agent is registered for the decision with instructions and a model alias (Chapters 6 and 16).
+  - id: triggers
+    says: An event opens the decision's cases and another verifies them (Chapter 13).
+  - id: outcome-measure
+    says: The outcomes job knows what a good result is for this decision (Chapter 21).
+  - id: decision-suite
+    says: A suite of at least five golden cases, passed by every deployment the decision's alias routes to (Chapter 21).
+  - id: autonomy-evidence
+    says: A decision running at autonomy level 4 or above has an outcome measure and a passing suite behind it.
+waivers:
+  - decision: DC-REPLEN-RELEASE
+    steps: [outcome-measure, decision-suite, autonomy-evidence]
+    owner: merchandising-director-outdoor
+    agreedWith: priya.nair
+    until: "2027-03-31"
+    reason: >-
+      The replenishment decision went live at level 4 in June, before Chapter 21's evaluation existed.
+      Its outcome is the purchase order acknowledged in full and on time; the suite is due before the
+      spring outdoor season.
+autonomy:
+  # What a decision must show before its owner may propose the next autonomy level (Chapter 3 decides it).
+  nextLevelNeeds:
+    closedCases: 30
+    promiseKept: 0.98           # the outcome SLO's objective
+    rejectionRate: 0.02
+    suitePassed: true

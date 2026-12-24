@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.harrowquay.platform/events/retail.wms.stock.held/v1.json",
+  "title": "retail.wms.stock.held",
+  "description": "Units at a location were set aside and no longer count as available.",
+  "type": "object",
+  "required": [
+    "sku",
+    "location",
+    "units",
+    "reason"
+  ],
+  "properties": {
+    "sku": {
+      "type": "string"
+    },
+    "location": {
+      "type": "string"
+    },
+    "units": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "reason": {
+      "type": "string"
+    }
+  }
+}

@@ -1,0 +1,8 @@
+apiVersion: harrowquay.platform/v1
+kind: Capability
+metadata: {name: request-shelf-check, version: 0.1.0, owner: stores, system: stores, status: planned}
+spec:
+  description: Ask a store team to count a SKU on the shelf and in the back room.
+  parameters: {type: object, required: [sku, store], properties: {sku: {type: string}, store: {type: string}}}
+  classes:
+    recommend: {effects: Creates a task for the store team; no stock changes.}

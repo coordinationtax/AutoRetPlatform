@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.harrowquay.platform/events/retail.tms.booking.cancelled/v1.json",
+  "title": "retail.tms.booking.cancelled",
+  "description": "A freight booking was cancelled, usually as a compensation.",
+  "type": "object",
+  "required": [
+    "booking",
+    "reason"
+  ],
+  "properties": {
+    "booking": {
+      "type": "string"
+    },
+    "reason": {
+      "type": "string"
+    }
+  }
+}
